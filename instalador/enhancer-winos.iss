@@ -24,21 +24,21 @@ ArchitecturesInstallIn64BitMode=x64compatible
 CloseApplications=no
 
 [Languages]
-Name: "pt"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
+Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
 
 [Messages]
-pt.SelectTasksLabel2=Escolha o que o Enhancer WinOS vai mudar no seu Windows. Tudo pode ser alterado depois no painel e desfeito com um clique.
+es.SelectTasksLabel2=Elige qué cambios aplicará Enhancer WinOS en Windows. Podrás modificarlos después desde el panel y revertirlos con un clic.
 
 [Tasks]
-Name: "barra"; Description: "Barra de tarefas estilo Dock (lupa ao passar o mouse, vidro e animações)"; GroupDescription: "Barra de tarefas:"
-Name: "barra\visao"; Description: "Esconder o botão Visão de Tarefas"; GroupDescription: "Barra de tarefas:"; Flags: unchecked
-Name: "menu"; Description: "Menu Iniciar novo em tela cheia, com apps por categoria (botão Iniciar e tecla Windows)"; GroupDescription: "Menu Iniciar e central:"
-Name: "central"; Description: "Central de controle e Central de notificações novas (Wi-Fi, som, música, notificações e calendário; bandeja, relógio, Win+A e Win+N)"; GroupDescription: "Menu Iniciar e central:"
-Name: "tema"; Description: "Modo escuro e transparência"; GroupDescription: "Aparência:"
-Name: "fundo"; Description: "Plano de fundo gamer do Enhancer (16 fundos 4K para escolher no painel)"; GroupDescription: "Aparência:"
-Name: "widgets"; Description: "Widgets na área de trabalho (hora, clima, cotações e outros; dá para adicionar mais no painel)"; GroupDescription: "Widgets:"
-Name: "iniciar"; Description: "Iniciar junto com o Windows"; GroupDescription: "Outros:"
-Name: "atalho"; Description: "Atalho do painel na área de trabalho"; GroupDescription: "Outros:"; Flags: unchecked
+Name: "barra"; Description: "Barra de tareas estilo Dock (efecto lupa, cristal y animaciones)"; GroupDescription: "Barra de tareas:"
+Name: "barra\visao"; Description: "Ocultar el botón Vista de tareas"; GroupDescription: "Barra de tarefas:"; Flags: unchecked
+Name: "menu"; Description: "Nuevo menú Inicio a pantalla completa, con aplicaciones por categorías (botón Inicio y tecla Windows)"; GroupDescription: "Menú Inicio y centros:"
+Name: "central"; Description: "Nuevos Centro de control y Centro de notificaciones (Wi-Fi, sonido, música, notificaciones y calendario; área de notificación, reloj, Win+A y Win+N)"; GroupDescription: "Menu Iniciar e central:"
+Name: "tema"; Description: "Modo oscuro y transparencia"; GroupDescription: "Apariencia:"
+Name: "fundo"; Description: "Fondo gaming de Enhancer (16 fondos 4K para elegir desde el panel)"; GroupDescription: "Aparência:"
+Name: "widgets"; Description: "Widgets en el escritorio (hora, tiempo, cotizaciones y otros; puedes añadir más desde el panel)"; GroupDescription: "Widgets:"
+Name: "iniciar"; Description: "Iniciar con Windows"; GroupDescription: "Otros:"
+Name: "atalho"; Description: "Acceso directo al panel en el escritorio"; GroupDescription: "Outros:"; Flags: unchecked
 
 [Files]
 Source: "{#Raiz}\barra\target\release\enhancer-barra.exe"; DestDir: "{app}\bin"; Flags: ignoreversion
@@ -69,13 +69,13 @@ Source: "{#Raiz}\restaurar.ps1"; DestDir: "{app}"; Flags: ignoreversion
 Type: files; Name: "{app}\bin\enhancer_barra_*.dll"
 
 [Icons]
-Name: "{group}\Enhancer WinOS"; Filename: "{app}\app\node_modules\electron\dist\electron.exe"; Parameters: """{app}\app"" --painel"; IconFilename: "{app}\app\icone.ico"; Comment: "Configurações do Enhancer WinOS"
+Name: "{group}\Enhancer WinOS"; Filename: "{app}\app\node_modules\electron\dist\electron.exe"; Parameters: """{app}\app"" --painel"; IconFilename: "{app}\app\icone.ico"; Comment: "Configuración de Enhancer WinOS"
 Name: "{group}\Voltar ao Windows original"; Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File ""{app}\restaurar.ps1"""; IconFilename: "{app}\app\icone.ico"
 Name: "{autodesktop}\Enhancer WinOS"; Filename: "{app}\app\node_modules\electron\dist\electron.exe"; Parameters: """{app}\app"" --painel"; IconFilename: "{app}\app\icone.ico"; Tasks: atalho
 
 [Run]
-Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File ""{app}\aplicar.ps1"" {code:Opcoes}"; StatusMsg: "Aplicando o visual no Windows..."; Flags: runhidden waituntilterminated
-Filename: "{app}\app\node_modules\electron\dist\electron.exe"; Parameters: """{app}\app"" --painel"; Description: "Abrir o painel do Enhancer WinOS"; Flags: postinstall nowait skipifsilent
+Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File ""{app}\aplicar.ps1"" {code:Opcoes}"; StatusMsg: "Aplicando los cambios visuales en Windows..."; Flags: runhidden waituntilterminated
+Filename: "{app}\app\node_modules\electron\dist\electron.exe"; Parameters: """{app}\app"" --painel"; Description: "Abrir el panel de Enhancer WinOS"; Flags: postinstall nowait skipifsilent
 
 [UninstallRun]
 Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File ""{app}\restaurar.ps1"""; RunOnceId: "Restaurar"; Flags: runhidden waituntilterminated
