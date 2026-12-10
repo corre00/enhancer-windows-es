@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="es-ES">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'">
-<title>Enhancer WinOS - Central</title>
+<title>Enhancer WinOS - Centro de control</title>
 <style>
   :root { --acento: #4cc2ff; }
   * { box-sizing: border-box; }
@@ -58,12 +58,12 @@
     <div class="bloco conexoes">
       <div class="con" id="wifi" style="--cor:#3b82f6"><div class="bola ic">&#xE701;</div><div><b>Wi‑Fi</b><small id="rede">—</small></div></div>
       <div class="con" id="bluetooth" style="--cor:#6366f1"><div class="bola ic">&#xE702;</div><div><b>Bluetooth</b><small id="btTxt">—</small></div></div>
-      <div class="con" id="escuro" style="--cor:#a855f7"><div class="bola ic">&#xE708;</div><div><b>Modo escuro</b><small id="escTxt">—</small></div></div>
+      <div class="con" id="escuro" style="--cor:#a855f7"><div class="bola ic">&#xE708;</div><div><b>Modo oscuro</b><small id="escTxt">—</small></div></div>
     </div>
     <div class="ladinho">
       <div>
-        <div class="quad fixo" id="captura" style="--cor:#ec4899"><div class="bola ic">&#xE7A8;</div>Captura</div>
-        <div class="quad fixo" id="projetar" style="--cor:#14b8a6"><div class="bola ic">&#xE7F4;</div>Projetar</div>
+        <div class="quad fixo" id="captura" style="--cor:#ec4899"><div class="bola ic">&#xE7A8;</div>Captura de pantalla</div>
+        <div class="quad fixo" id="projetar" style="--cor:#14b8a6"><div class="bola ic">&#xE7F4;</div>Proyectar</div>
       </div>
       <div>
         <div class="quad fixo" id="suspender" style="--cor:#0ea5e9"><div class="bola ic">&#xE7E8;</div>Suspender</div>
@@ -73,17 +73,17 @@
   </div>
 
   <div class="linha2">
-    <div class="quad" id="aviao" style="--cor:#f59e0b"><div class="bola ic">&#xE709;</div>Modo avião</div>
-    <div class="quad" id="naoperturbe" style="--cor:#8b5cf6"><div class="bola ic">&#xE708;</div>Não perturbe</div>
+    <div class="quad" id="aviao" style="--cor:#f59e0b"><div class="bola ic">&#xE709;</div>Modo avión</div>
+    <div class="quad" id="naoperturbe" style="--cor:#8b5cf6"><div class="bola ic">&#xE708;</div>No molestar</div>
     <div class="quad fixo" id="emoji" style="--cor:#f97316"><div class="bola ic">&#xE76E;</div>Emojis</div>
-    <div class="quad" id="desempenho" style="--cor:#ef4444"><div class="bola ic">&#xEC4A;</div>Desempenho</div>
+    <div class="quad" id="desempenho" style="--cor:#ef4444"><div class="bola ic">&#xEC4A;</div>Rendimiento</div>
   </div>
   <div class="bloco deslizador" id="blocoBrilho">
-    <b>Tela</b>
+    <b>Pantalla</b>
     <div class="faixa"><div class="cheio" id="brilhoCheio"></div><span class="ic">&#xE706;</span><span class="num" id="brilhoNum"></span><input type="range" min="0" max="100" id="brilho"></div>
   </div>
   <div class="bloco deslizador">
-    <div class="titulo-linha"><b>Som</b><div style="display:flex;gap:2px"><div class="mini ic" id="btSaida" data-dica="Saída de som">&#xE7F5;</div><div class="mini ic" id="mudo" data-dica="Sem som">&#xE74F;</div></div></div>
+    <div class="titulo-linha"><b>Som</b><div style="display:flex;gap:2px"><div class="mini ic" id="btSaida" data-dica="Salida de audio">&#xE7F5;</div><div class="mini ic" id="mudo" data-dica="Silencio">&#xE74F;</div></div></div>
     <div class="faixa"><div class="cheio" id="volCheio"></div><span class="ic" id="volIc">&#xE767;</span><span class="num" id="volNum"></span><input type="range" min="0" max="100" id="volume"></div>
     <small id="saidaNome" style="opacity:.65;font-size:11px;margin-top:-2px"></small>
     <div id="saidas"></div>
@@ -91,7 +91,7 @@
 
   <div class="bloco midia" id="blocoMidia">
     <div class="capa ic">&#xEC4F;</div>
-    <div class="txt"><b id="mTitulo">Nada tocando</b><small id="mArtista">Abra uma música ou vídeo</small></div>
+    <div class="txt"><b id="mTitulo">Nada en reproducción</b><small id="mArtista">Abre una canción o un vídeo</small></div>
     <div class="controles">
       <div class="mini ic" data-m="anterior">&#xE892;</div>
       <div class="mini ic" data-m="tocar" id="mTocar">&#xE768;</div>
@@ -101,9 +101,9 @@
 
   <div class="rodape">
     <div class="bat" id="bat"></div>
-    <div class="mini ic" id="notif" data-dica="Notificações">&#xEA8F;</div>
+    <div class="mini ic" id="notif" data-dica="Notificaciones">&#xEA8F;</div>
     <div class="mini ic" id="painel" data-dica="Enhancer WinOS">&#xE790;</div>
-    <div class="mini ic" id="config" data-dica="Configurações">&#xE713;</div>
+    <div class="mini ic" id="config" data-dica="Configuración">&#xE713;</div>
   </div>
 </div>
 <script>
@@ -134,8 +134,8 @@ function mostrar(e) {
   if ('mudo' in e) { $('#mudo').style.background = est.mudo ? 'rgba(255,255,255,.2)' : ''; $('#volIc').innerHTML = est.mudo || est.volume === 0 ? '&#xE74F;' : '&#xE767;'; }
   if ('midia' in e) {
     const m = est.midia;
-    $('#mTitulo').textContent = m && m.titulo ? m.titulo : 'Nada tocando';
-    $('#mArtista').textContent = m && m.titulo ? (m.artista || appNome(m.app)) : 'Abra uma música ou vídeo';
+    $('#mTitulo').textContent = m && m.titulo ? m.titulo : 'Nada en reproducción';
+    $('#mArtista').textContent = m && m.titulo ? (m.artista || appNome(m.app)) : 'Abre una canción o un vídeo';
     $('#mTocar').innerHTML = m && m.tocando ? '&#xE769;' : '&#xE768;';
     const cp = document.querySelector('.capa'); cp.style.backgroundImage = m && m.capa ? 'url(data:image/jpeg;base64,' + m.capa + ')' : ''; cp.innerHTML = m && m.capa ? '' : '&#xEC4F;';
   }
@@ -194,7 +194,7 @@ async function bateria() {
       if (b.level === 1 && b.charging && b.chargingTime === 0 && b.dischargingTime === Infinity && !temBateria) { $('#bat').textContent = ''; return; }
       const p = Math.round(b.level * 100);
       const ic = b.charging ? '&#xE83E;' : ['&#xE850;', '&#xE851;', '&#xE852;', '&#xE853;', '&#xE854;', '&#xE855;', '&#xE856;', '&#xE857;', '&#xE858;', '&#xE859;', '&#xE83F;'][Math.round(p / 10)];
-      $('#bat').innerHTML = `<span class="ic" style="font-size:16px">${ic}</span>${p}%${b.charging ? ' · carregando' : ''}`;
+      $('#bat').innerHTML = `<span class="ic" style="font-size:16px">${ic}</span>${p}%${b.charging ? ' · cargando' : ''}`;
     };
     b.onlevelchange = b.onchargingchange = pinta; pinta();
   } catch { }
