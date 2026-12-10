@@ -214,14 +214,13 @@ const TIPOS = {
   mundial: ['&#xE774;', 'Reloj mundial', 'Hora en otras ciudades'],
   nota: ['&#xE70B;', 'Recordatorio', 'Un aviso personal en la pantalla'],
   contagem: ['&#xE916;', 'Cuenta atrás', 'Días que faltan para un evento'],
-  noticias: ['&#xE12A;', 'Noticias', 'Titulares de G1; haz clic para abrir'],
+  noticias: ['&#xE12A;', 'Noticias', 'Titulares de noticias; haz clic para abrir'],
   tocando: ['&#xE8D6;', 'Reproducción actual', 'Música con carátula y controles de reproducción'],
   tarefas: ['&#xE73A;', 'Tareas', 'Lista de tareas; haz clic para marcarlas'],
   internet: ['&#xE701;', 'Internet', 'Estado de la conexión (tiempo de respuesta)'],
 };
-const MOEDAS = { USD: 'Dólar', EUR: 'Euro', GBP: 'Libra', ARS: 'Peso argentino', JPY: 'Yen japonés', CAD: 'Dólar canadiense', CHF: 'Franco suizo', CNY: 'Yuan', BTC: 'Bitcoin', ETH: 'Ethereum' };
-const FUSOS = [['Nueva York', 'America/New_York'], ['Los Angeles', 'America/Los_Angeles'], ['Londres', 'Europe/London'], ['Lisboa', 'Europe/Lisbon'], ['Paris', 'Europe/Paris'],
-  ['Dubai', 'Asia/Dubai'], ['Tokio', 'Asia/Tokyo'], ['Pekín', 'Asia/Shanghai'], ['Sydney', 'Australia/Sydney'], ['Buenos Aires', 'America/Argentina/Buenos_Aires'], ['Manaus', 'America/Manaus'], ['Fernando de Noronha', 'America/Noronha']];
+const MOEDAS = { USD: 'Dólar estadounidense', EUR: 'Euro', GBP: 'Libra esterlina', ARS: 'Peso argentino', JPY: 'Yen japonés', CAD: 'Dólar canadiense', CHF: 'Franco suizo', CNY: 'Yuan chino', BTC: 'Bitcoin', ETH: 'Ethereum' };
+const FUSOS = [['Nueva York', 'America/New_York'], ['Los Ángeles', 'America/Los_Angeles'], ['Londres', 'Europe/London'], ['Lisboa', 'Europe/Lisbon'], ['París', 'Europe/Paris'], ['Dubái', 'Asia/Dubai'], ['Tokio', 'Asia/Tokyo'], ['Pekín', 'Asia/Shanghai'], ['Sídney', 'Australia/Sydney'], ['Buenos Aires', 'America/Argentina/Buenos_Aires'], ['Manaos', 'America/Manaus'], ['Fernando de Noronha', 'America/Noronha']];
 let tApp;
 const salvarApp = (m, rapido) => { clearTimeout(tApp); tApp = setTimeout(async () => { await enh.salvarApp(m); salvo(); }, rapido ? 0 : 350); };
 
