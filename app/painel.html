@@ -329,7 +329,7 @@ function widgetsPainel(cfg) {
   lig.onchange = async () => { rotulo(lig); await enh.salvarApp({ widgets: lig.checked }); salvo(); };
   const CIUDAD_PREDETERMINADA = { nome: 'Agüimes, Las Palmas, Canarias, España', lat: 27.9050646, lon: -15.4453496, pais: 'España', provincia: 'Las Palmas', comunidad: 'Canarias', municipio: 'Agüimes' };
   let ciudadGuardada = cfg.cidade;
-  if (!ciudadGuardada || (ciudadGuardada.nome === 'São Paulo' && Number(ciudadGuardada.lat) < 0)) {
+  if (!ciudadGuardada || (String(ciudadGuardada.nome || '').toLowerCase().includes('são paulo') || Number(ciudadGuardada.lat) < -10 && Number(ciudadGuardada.lat) > -40 && Number(ciudadGuardada.lon) < -30 && Number(ciudadGuardada.lon) > -60)) {
     ciudadGuardada = CIUDAD_PREDETERMINADA;
     await enh.salvarApp({ cidade: ciudadGuardada });
   }
