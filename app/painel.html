@@ -227,22 +227,42 @@ let tApp;
 const salvarApp = (m, rapido) => { clearTimeout(tApp); tApp = setTimeout(async () => { await enh.salvarApp(m); salvo(); }, rapido ? 0 : 350); };
 
 function widgetsPainel(cfg) {
-  let lista = Array.isArray(cfg.widgets_lista) ? cfg.widgets_lista.filter(t => TIPOS[t]) : ['relogio', 'semana', 'clima', 'cotacoes'];
-  const desenhar = () => {
-    $('#wAtivos').innerHTML = lista.map((t, i) => `<div class="wlinha"><span class="ic">${TIPOS[t][0]}</span><div class="txt">${TIPOS[t][1]}<small>${TIPOS[t][2]}</small></div>
-      <button class="mini ${i === 0 ? 'off' : ''}" data-a="sobe" data-i="${i}" title="Subir">&#xE70E;</button><button class="mini ${i === lista.length - 1 ? 'off' : ''}" data-a="desce" data-i="${i}" title="Bajar">&#xE70D;</button><button class="mini" data-a="tira" data-i="${i}" title="Eliminar">&#xE711;</button></div>`).join('')
-      || '<div class="wlinha"><div class="txt"><small>No hay widgets. Añade uno a continuación.</small></div></div>';
-    const livres = Object.keys(TIPOS).filter(t => !lista.includes(t));
-    $('#wGaleria').innerHTML = livres.map(t => `<div data-t="${t}"><span class="ic">${TIPOS[t][0]}</span><b>${TIPOS[t][1]}</b><small>${TIPOS[t][2]}</small></div>`).join('') || '<span class="nada">Todos los widgets ya están en pantalla.</span>';
-    document.querySelectorAll('#wAtivos button').forEach(b => b.onclick = () => {
-      const i = +b.dataset.i;
-      if (b.dataset.a === 'tira') lista.splice(i, 1);
-      else { const j = b.dataset.a === 'sobe' ? i - 1 : i + 1; [lista[i], lista[j]] = [lista[j], lista[i]]; }
-      desenhar(); salvarApp({ widgets_lista: lista }, true);
+  let columnas = Array.isArray(cfg.widgets_columnas_lista)
+    ? [0,1,2].map(i => Array.isArray(cfg.widgets_columnas_lista[i]) ? cfg.widgets_columnas_lista[i].filter(t => TIPOS[t]) : [])
+    : [Array.isArray(cfg.widgets_lista) ? cfg.widgets_lista.filter(t => TIPOS[t]) : ['relogio','semana','clima','cotacoes'], [], []];
+  const guardar = () => salvarApp({ widgets_columnas_lista: columnas, widgets_lista: columnas.flat() }, true);
+  const dibujar = () => {
+    const usados = columnas.flat();
+    $('#wAtivos').innerHTML = columnas.map((grupo, ci) => {
+      const filas = grupo.map((t, i) => `<div class="wlinha"><span class="ic">${TIPOS[t][0]}</span><div class="txt">${TIPOS[t][1]}<small>${TIPOS[t][2]}</small></div>
+        <button class="mini ${i===0?'off':''}" data-a="subir" data-c="${ci}" data-i="${i}" title="Subir">&#xE70E;</button>
+        <button class="mini ${i===grupo.length-1?'off':''}" data-a="bajar" data-c="${ci}" data-i="${i}" title="Bajar">&#xE70D;</button>
+        <select data-a="mover" data-c="${ci}" data-i="${i}" title="Mover a otra columna" style="min-width:105px;width:105px"><option value="">Mover a…</option><option value="0" ${ci===0?'disabled':''}>Columna 1</option><option value="1" ${ci===1?'disabled':''}>Columna 2</option><option value="2" ${ci===2?'disabled':''}>Columna 3</option></select>
+        <button class="mini" data-a="quitar" data-c="${ci}" data-i="${i}" title="Eliminar">&#xE711;</button></div>`).join('')
+        || '<div class="wlinha"><div class="txt"><small>Columna vacía. Añade widgets aquí.</small></div></div>';
+      const libres = Object.keys(TIPOS).filter(t => !usados.includes(t));
+      const selector = libres.length ? `<div style="display:flex;gap:8px;padding:8px 0 16px"><select data-add="${ci}" style="flex:1;min-width:0"><option value="">Añadir widget a columna ${ci+1}…</option>${libres.map(t=>`<option value="${t}">${TIPOS[t][1]}</option>`).join('')}</select></div>` : '';
+      return `<h2 style="margin-top:16px">Columna ${ci+1}</h2>${filas}${selector}`;
+    }).join('');
+    $('#wGaleria').innerHTML = '';
+    document.querySelectorAll('#wAtivos [data-a]').forEach(el => {
+      el.onchange = el.dataset.a === 'mover' ? () => {
+        if (el.value === '') return;
+        const de=+el.dataset.c, i=+el.dataset.i, para=+el.value, [t]=columnas[de].splice(i,1);
+        columnas[para].push(t); guardar(); dibujar();
+      } : null;
+      el.onclick = el.tagName === 'BUTTON' ? () => {
+        const ci=+el.dataset.c, i=+el.dataset.i, a=el.dataset.a;
+        if(a==='quitar') columnas[ci].splice(i,1);
+        else { const j=a==='subir'?i-1:i+1; [columnas[ci][i],columnas[ci][j]]=[columnas[ci][j],columnas[ci][i]]; }
+        guardar(); dibujar();
+      } : null;
     });
-    document.querySelectorAll('#wGaleria [data-t]').forEach(d => d.onclick = () => { lista.push(d.dataset.t); desenhar(); salvarApp({ widgets_lista: lista }, true); });
+    document.querySelectorAll('#wAtivos [data-add]').forEach(sel => sel.onchange = () => {
+      if(!sel.value) return; columnas[+sel.dataset.add].push(sel.value); guardar(); dibujar();
+    });
   };
-  desenhar();
+  dibujar();
 
   $('#wEstilo').value = cfg.widgets_estilo || 'escuro'; $('#wEstilo').onchange = e => salvarApp({ widgets_estilo: e.target.value }, true);
   $('#wLado').value = cfg.widgets_lado || 'direita'; $('#wLado').onchange = e => salvarApp({ widgets_lado: e.target.value }, true);
@@ -262,7 +282,7 @@ function widgetsPainel(cfg) {
   const tar = Array.isArray(cfg.tarefas) ? cfg.tarefas : [];
   $('#wTarefas').value = tar.map(x => x.texto).join('\n');
   $('#wTarefas').oninput = e => { const velhas = new Map(tar.map(x => [x.texto, x.feita])); salvarApp({ tarefas: e.target.value.split('\n').map(s => s.trim()).filter(Boolean).map(s => ({ texto: s, feita: !!velhas.get(s) })) }); };
-  enh.aoConfig(n => { if (JSON.stringify(n.widgets_lista) !== JSON.stringify(lista)) { lista = Array.isArray(n.widgets_lista) ? n.widgets_lista.filter(x => TIPOS[x]) : lista; desenhar(); } const l = $('#widgetsLiga'); if (l) { l.checked = n.widgets !== false; rotulo(l); } });
+  enh.aoConfig(n => { if (JSON.stringify(n.widgets_columnas_lista) !== JSON.stringify(columnas)) { columnas = Array.isArray(n.widgets_columnas_lista) ? [0,1,2].map(i => Array.isArray(n.widgets_columnas_lista[i]) ? n.widgets_columnas_lista[i].filter(x => TIPOS[x]) : []) : columnas; dibujar(); } const l = $('#widgetsLiga'); if (l) { l.checked = n.widgets !== false; rotulo(l); } });
   $('#wNota').value = cfg.nota || ''; $('#wNota').oninput = e => salvarApp({ nota: e.target.value });
   const c = cfg.contagem || {};
   $('#wContTit').value = c.titulo || ''; $('#wContData').value = c.data || '';
