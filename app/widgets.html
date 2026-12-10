@@ -126,7 +126,7 @@ const W = {
         const j = await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + c.lat + '&longitude=' + c.lon +
           '&current=temperature_2m,weather_code&hourly=temperature_2m&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=2')).json();
         $('graus').textContent = Math.round(j.current.temperature_2m) + '°';
-        $('cond').textContent = (COND[j.current.weather_code] || 'Tempo') + ' · máx ' + Math.round(j.daily.temperature_2m_max[0]) + '° mín ' + Math.round(j.daily.temperature_2m_min[0]) + '°';
+        $('cond').textContent = (COND[j.current.weather_code] || 'Tiempo') + ' · máx ' + Math.round(j.daily.temperature_2m_max[0]) + '° mín ' + Math.round(j.daily.temperature_2m_min[0]) + '°';
         const agora = new Date().getHours(); let h = '';
         for (let i = 1; i <= 5; i++) { const k = agora + i; h += '<div><span style="opacity:.8">' + (k % 24) + 'h</span><b>' + Math.round(j.hourly.temperature_2m[k]) + '°</b></div>'; }
         $('horas').innerHTML = h;
@@ -181,7 +181,7 @@ const W = {
   contagem: { html: () => '<div class="rot"><span id="contTit">CUENTA ATRÁS</span></div><div class="cont" id="contN">–</div><div class="sub" id="contSub"></div>', cada: 60000, rodar() {
     const c = cfg.contagem || {};
     $('contTit').textContent = (c.titulo || 'Contagem regressiva').toUpperCase();
-    if (!c.data) { $('contN').textContent = '—'; $('contSub').textContent = 'Escolha a data no painel'; return; }
+    if (!c.data) { $('contN').textContent = '—'; $('contSub').textContent = 'Elige la fecha desde el panel'; return; }
     const alvo = new Date(c.data + 'T00:00:00'), hoje = new Date(); hoje.setHours(0, 0, 0, 0);
     const d = Math.round((alvo - hoje) / 864e5);
     $('contN').textContent = d > 0 ? d + (d === 1 ? ' dia' : ' dias') : d === 0 ? 'É hoje!' : 'Passou';
@@ -213,7 +213,7 @@ const W = {
   internet: { html: () => '<div class="rot"><span>INTERNET</span><span id="netRede"></span></div><div class="tempo"><div><div class="graus" id="netMs">–</div><div class="sub" id="netTxt">Midiendo…</div></div>' +
       '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1.2" fill="#fff"/></svg></div>', cada: 30000, async rodar() {
     const r = await window.enh.internet();
-    if (!r.online) { $('netMs').textContent = 'Off'; $('netTxt').textContent = 'Sem internet'; return; }
+    if (!r.online) { $('netMs').textContent = 'Off'; $('netTxt').textContent = 'Sin conexión a Internet'; return; }
     $('netMs').textContent = r.ms + ' ms';
     $('netTxt').textContent = r.ms < 60 ? 'Conexão excelente' : r.ms < 150 ? 'Conexão boa' : r.ms < 400 ? 'Conexão lenta' : 'Conexão muito lenta';
   } },
