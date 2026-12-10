@@ -242,7 +242,6 @@ function widgetsPainel(cfg) {
       const selector = libres.length ? `<div style="display:flex;gap:8px;padding:8px 0 16px"><select data-add="${ci}" style="flex:1;min-width:0"><option value="">Añadir widget a columna ${ci+1}…</option>${libres.map(t=>`<option value="${t}">${TIPOS[t][1]}</option>`).join('')}</select></div>` : '';
       return `<h2 style="margin-top:16px">Columna ${ci+1}</h2>${filas}${selector}`;
     }).join('');
-    $('#wGaleria').innerHTML = '';
     document.querySelectorAll('#wAtivos [data-a]').forEach(el => {
       el.onchange = el.dataset.a === 'mover' ? () => {
         if (el.value === '') return;
