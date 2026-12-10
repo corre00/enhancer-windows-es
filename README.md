@@ -18,8 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest/download/Enhancer-WinOS-Instalador.exe"><b>⬇ Descargar instalador</b></a> &nbsp;·&nbsp;
-  <a href="../../releases/latest">📋 Novedades de la versión</a> &nbsp;·&nbsp;
+  <a href="https://github.com/corre00/enhancer-windows-es/archive/refs/heads/desarrollo-es-5.zip"><b>⬇ Descargar código fuente (ZIP)</b></a> &nbsp;·&nbsp;
   <a href="https://www.youtube.com/@xerifetech">▶ Canal Xerife Tech</a>
 </p>
 
@@ -72,12 +71,9 @@ Los cambios se aplican **al instante**, sin reiniciar, y se pueden deshacer con 
 
 | Archivo | Descripción |
 |---|---|
-| [**Enhancer-WinOS-Instalador.exe**](../../releases/latest/download/Enhancer-WinOS-Instalador.exe) | Instalador completo (aproximadamente 100 MB). No solicita permisos de administrador. |
+| [**Código fuente en español (ZIP)**](https://github.com/corre00/enhancer-windows-es/archive/refs/heads/desarrollo-es-5.zip) | Versión de pruebas en desarrollo. Incluye el código fuente; todavía no hay instalador ejecutable validado. |
 
-1. Descarga y abre el instalador.
-2. Si Windows muestra **«Windows protegió su equipo»**, pulsa **Más información → Ejecutar de todas formas**. El programa es nuevo y todavía no dispone de una firma digital de pago.
-3. Elige qué quieres modificar: Dock, menú Inicio, centro de control, modo oscuro, fondo, widgets e inicio con Windows. **Podrás cambiarlo después desde el panel.**
-4. La barra se transforma al instante y se abre el panel para ajustar las opciones.
+**Aviso:** esta rama todavía no ofrece un instalador ejecutable validado. El ZIP permite revisar el código fuente; no basta con extraerlo para instalar el programa. Estoy preparando la compilación automatizada para generar un instalador de prueba.
 
 **Requisitos:** Windows 11 (22H2 o posterior, 64 bits). En Windows 10 la barra de tareas es diferente y el efecto Dock no funciona.
 
