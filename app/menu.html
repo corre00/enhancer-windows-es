@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="es-ES">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'">
-<title>Enhancer WinOS - Menu Iniciar</title>
+<title>Enhancer WinOS - Menú Inicio</title>
 <style>
   :root { --acento: #4cc2ff; --cw: 118px; --ch: 112px; --ic: 64px; }
   #aviso { position: fixed; left: 50%; bottom: 70px; transform: translateX(-50%); background: rgba(30,30,44,.9); border: 1px solid rgba(255,255,255,.15); padding: 9px 16px; border-radius: 10px; opacity: 0; transition: opacity .25s; pointer-events: none; }
@@ -93,31 +93,31 @@
 <body>
 <div id="fundo"></div><div id="veu"></div>
 <div id="tudo">
-  <label class="busca"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M20 20l-4-4"/></svg><input id="busca" placeholder="Pesquisar" spellcheck="false"></label>
+  <label class="busca"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M20 20l-4-4"/></svg><input id="busca" placeholder="Buscar" spellcheck="false"></label>
   <div id="usados"></div>
   <div id="area"><div id="paginas"></div><div id="resultados"></div></div>
   <div id="pontos"></div>
 </div>
-<div id="pasta"><div class="caixa"><input id="nomePasta" spellcheck="false"><div class="grade" id="gradePasta"></div></div></div>
+<div id="pasta"><div class="caixa"><input id="nomeCarpeta" spellcheck="false"><div class="grade" id="gradeCarpeta"></div></div></div>
 <div class="rodape">
   <div class="eu"><span id="inicial"></span><b id="usuario"></b></div>
-  <div class="bt" data-dica="Organizar por categorias" id="btOrganizar">&#xE8CB;</div>
-  <div class="bt" data-dica="Configurações" data-acao="config">&#xE713;</div>
+  <div class="bt" data-dica="Organizar por categorías" id="btOrganizar">&#xE8CB;</div>
+  <div class="bt" data-dica="Configuración" data-acao="config">&#xE713;</div>
   <div class="bt" data-dica="Bloquear" data-acao="bloquear">&#xE72E;</div>
   <div class="bt" data-dica="Suspender" data-acao="suspender">&#xE708;</div>
   <div class="bt" data-dica="Reiniciar" data-acao="reiniciar">&#xE777;</div>
-  <div class="bt" data-dica="Desligar" data-acao="desligar">&#xE7E8;</div>
+  <div class="bt" data-dica="Apagar" data-acao="desligar">&#xE7E8;</div>
 </div>
 <div id="ctx"></div><div id="aviso"></div>
 <div id="ajustes">
-  <h3>Aparência do menu</h3>
+  <h3>Apariencia del menú</h3>
   <div class="estilos" id="estilos"></div>
-  <label>Desfoque<input type="range" min="0" max="70" step="1" data-v="blur"><em></em></label>
-  <label>Escurecer<input type="range" min="0" max="80" step="1" data-v="escuro"><em></em></label>
-  <label>Véu (névoa)<input type="range" min="0" max="80" step="1" data-v="veu"><em></em></label>
-  <label>Cor<input type="range" min="50" max="200" step="5" data-v="sat"><em></em></label>
-  <label>Ícones<input type="range" min="75" max="150" step="5" data-v="escala"><em></em></label>
-  <div class="rod"><div id="ajOrganizar">Organizar por categorias</div><div id="ajPadrao">Restaurar padrão</div></div>
+  <label>Desenfoque<input type="range" min="0" max="70" step="1" data-v="blur"><em></em></label>
+  <label>Oscurecer<input type="range" min="0" max="80" step="1" data-v="escuro"><em></em></label>
+  <label>Velo (niebla)<input type="range" min="0" max="80" step="1" data-v="veu"><em></em></label>
+  <label>Color<input type="range" min="50" max="200" step="5" data-v="sat"><em></em></label>
+  <label>Iconos<input type="range" min="75" max="150" step="5" data-v="escala"><em></em></label>
+  <div class="rod"><div id="ajOrganizar">Organizar por categorías</div><div id="ajPadrao">Restaurar valores predeterminados</div></div>
 </div>
 <script>
 const $ = s => document.querySelector(s);
@@ -149,7 +149,7 @@ function elItem(it, idx, onde) {
     d.oncontextmenu = e => menuCtx(e, it);
   } else {
     d.innerHTML = `<div class="ic"><div class="pasta-ic">${it.itens.slice(0, 9).map(i => icone(apps.get(i))).join('')}</div></div><div class="nome">${it.nome.replace(/</g, '&lt;')}</div>`;
-    d.onclick = () => abrirPasta(idx);
+    d.onclick = () => abrirCarpeta(idx);
   }
   d.ondragstart = e => { arrasto = { de: onde, idx }; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', '' + idx); setTimeout(() => d.classList.add('arrastando'), 0); };
   d.ondragend = () => { d.classList.remove('arrastando'); limparAlvos(); arrasto = null; };
@@ -181,14 +181,14 @@ function soltar(alvo, modo) {
   const { item } = tirarArrastado();
   if (modo === 'juntar' && typeof item === 'string') {
     const t = ordem[alvo];
-    if (typeof t === 'string') ordem[alvo] = { pasta: true, nome: 'Pasta', itens: [t, item] };
+    if (typeof t === 'string') ordem[alvo] = { pasta: true, nome: 'Carpeta', itens: [t, item] };
     else if (t) t.itens.push(item);
     else ordem.push(item);
   } else {
     ordem.splice(modo === 'antes' ? alvo : alvo + 1, 0, item);
   }
   ordem = ordem.filter(x => x !== null);
-  fecharPasta(false); salvar(); desenhar();
+  fecharCarpeta(false); salvar(); desenhar();
 }
 
 function desenhar(animar) {
@@ -245,26 +245,26 @@ addEventListener('pointerup', e => {
 });
 
 // pastas
-function abrirPasta(idx) {
+function abrirCarpeta(idx) {
   pastaAberta = idx; const p = ordem[idx];
-  $('#nomePasta').value = p.nome;
-  const g = $('#gradePasta'); g.innerHTML = '';
+  $('#nomeCarpeta').value = p.nome;
+  const g = $('#gradeCarpeta'); g.innerHTML = '';
   p.itens.forEach((id, i) => { const d = elItem(id, i, 'pasta'); d.ondragstart = e => { arrasto = { de: 'pasta', idx: i, pastaIdx: idx }; e.dataTransfer.setData('text/plain', 'p'); }; g.appendChild(d); });
   $('#pasta').classList.add('aberta');
 }
-function fecharPasta(redesenhar = true) {
+function fecharCarpeta(redesenhar = true) {
   if (pastaAberta < 0) return;
-  const p = ordem[pastaAberta]; if (p && typeof p !== 'string') { p.nome = $('#nomePasta').value.trim() || 'Pasta'; salvar(); }
+  const p = ordem[pastaAberta]; if (p && typeof p !== 'string') { p.nome = $('#nomeCarpeta').value.trim() || 'Carpeta'; salvar(); }
   pastaAberta = -1; $('#pasta').classList.remove('aberta'); if (redesenhar) desenhar();
 }
-$('#pasta').onclick = e => { if (e.target.id === 'pasta') fecharPasta(); };
+$('#pasta').onclick = e => { if (e.target.id === 'pasta') fecharCarpeta(); };
 $('#pasta').ondragover = e => { if (arrasto?.de === 'pasta' && !e.target.closest('.caixa')) { $('#pasta').classList.remove('aberta'); } };
-$('#nomePasta').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
+$('#nomeCarpeta').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
 
 // busca
 const AJUSTES = [['Wi-Fi e rede', 'ms-settings:network-wifi'], ['Bluetooth e dispositivos', 'ms-settings:bluetooth'], ['Tela e resolução', 'ms-settings:display'], ['Som', 'ms-settings:sound'],
   ['Notificações', 'ms-settings:notifications'], ['Energia e bateria', 'ms-settings:powersleep'], ['Armazenamento', 'ms-settings:storagesense'], ['Personalização', 'ms-settings:personalization'],
-  ['Plano de fundo', 'ms-settings:personalization-background'], ['Cores e tema escuro', 'ms-settings:colors'], ['Barra de tarefas', 'ms-settings:taskbar'], ['Aplicativos instalados', 'ms-settings:appsfeatures'],
+  ['Plano de fundo', 'ms-settings:personalization-background'], ['Colores e tema escuro', 'ms-settings:colors'], ['Barra de tarefas', 'ms-settings:taskbar'], ['Aplicativos instalados', 'ms-settings:appsfeatures'],
   ['Aplicativos padrão', 'ms-settings:defaultapps'], ['Inicialização de apps', 'ms-settings:startupapps'], ['Contas', 'ms-settings:yourinfo'], ['Data e hora', 'ms-settings:dateandtime'],
   ['Idioma e teclado', 'ms-settings:regionlanguage'], ['Jogos e modo de jogo', 'ms-settings:gaming-gamemode'], ['Acessibilidade', 'ms-settings:easeofaccess'], ['Privacidade', 'ms-settings:privacy'],
   ['Windows Update', 'ms-settings:windowsupdate'], ['Segurança do Windows', 'ms-settings:windowsdefender'], ['Impressoras', 'ms-settings:printers'], ['Mouse', 'ms-settings:mousetouchpad'],
@@ -305,7 +305,7 @@ function buscar() {
   if (v !== null) extra.appendChild(linha('&#xE8EF;', '= ' + v.toLocaleString('pt-BR', { maximumFractionDigits: 10 }), 'Calculadora · clique para copiar', () => { navigator.clipboard.writeText(String(v)); aviso('Resultado copiado'); }));
   res.slice(0, 24).forEach(a => r.appendChild(elItem(a.id, -1, 'busca')));
   const aj = AJUSTES.filter(([n]) => norm(n).includes(q)).slice(0, 4);
-  aj.forEach(([n, u]) => extra.appendChild(linha('&#xE713;', n, 'Configurações do Windows', () => { enh.menuAcao('ajuste', u); fechar(); })));
+  aj.forEach(([n, u]) => extra.appendChild(linha('&#xE713;', n, 'Configuración do Windows', () => { enh.menuAcao('ajuste', u); fechar(); })));
   const arq = recentes.filter(n => norm(n).includes(q)).slice(0, 5);
   arq.forEach(n => extra.appendChild(linha('&#xE8A5;', n, 'Arquivo recente', () => { enh.menuAcao('arquivo', n); fechar(); })));
   extra.appendChild(linha('&#xE721;', `Pesquisar "${bruto}" no PC`, 'Busca do Windows', () => enh.menuAcao('pesquisar', bruto)));
@@ -315,7 +315,7 @@ function buscar() {
 }function marcar() { [...$('#resultados').children].forEach((c, i) => c.classList.toggle('sel', i === sel)); }
 $('#busca').oninput = buscar;
 addEventListener('keydown', e => {
-  if (e.key === 'Escape') { if (pastaAberta >= 0) fecharPasta(); else if ($('#busca').value) { $('#busca').value = ''; buscar(); } else fechar(); return; }
+  if (e.key === 'Escape') { if (pastaAberta >= 0) fecharCarpeta(); else if ($('#busca').value) { $('#busca').value = ''; buscar(); } else fechar(); return; }
   const buscando = document.body.classList.contains('buscando');
   if (buscando && ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key)) {
     const n = $('#resultados').querySelectorAll('.app').length, c = Math.max(1, Math.floor($('#resultados').clientWidth * .76 / CW));
@@ -323,14 +323,14 @@ addEventListener('keydown', e => {
   }
   if (!buscando && pastaAberta < 0 && !$('#busca').value && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { irPara(pagina + (e.key === 'ArrowRight' ? 1 : -1)); return; }
   if (e.key === 'Enter' && buscando) { const it = $('#resultados').querySelectorAll('.app')[sel] || $('#resultados .linha'); if (it) it.click(); else enh.menuAcao('pesquisar', $('#busca').value); return; }
-  if (e.key.length === 1 && !e.ctrlKey && !e.altKey && document.activeElement !== $('#busca') && document.activeElement !== $('#nomePasta')) $('#busca').focus();
+  if (e.key.length === 1 && !e.ctrlKey && !e.altKey && document.activeElement !== $('#busca') && document.activeElement !== $('#nomeCarpeta')) $('#busca').focus();
 });
 
 // menu do botão direito
 function menuCtx(e, id) {
   e.preventDefault();
   const c = $('#ctx');
-  c.innerHTML = `<div data-a="abrir">Abrir</div><div data-a="admin">Executar como administrador</div><div data-a="local">Abrir local do arquivo</div><div data-a="desinstalar">Desinstalar</div>`;
+  c.innerHTML = `<div data-a="abrir">Abrir</div><div data-a="admin">Executar como administrador</div><div data-a="local">Abrir ubicación del archivo</div><div data-a="desinstalar">Desinstalar</div>`;
   c.style.display = 'block';
   c.style.left = Math.min(e.clientX, innerWidth - 200) + 'px'; c.style.top = Math.min(e.clientY, innerHeight - 160) + 'px';
   c.querySelectorAll('div').forEach(d => d.onclick = ev => { ev.stopPropagation(); c.style.display = 'none'; enh.menuAcao(d.dataset.a, id); if (d.dataset.a !== 'local') fechar(); });
@@ -466,12 +466,12 @@ enh.aoAbrir(async ({ lista, salvo, fundo, cor, usuario, escala, estiloFundo, rec
   $('#usuario').textContent = usuario; $('#inicial').textContent = (usuario || '?')[0].toUpperCase();
   if (lista) { montar(lista, salvo); uso = salvo?.uso || uso; }
   desenharUsados();
-  $('#busca').value = ''; document.body.classList.remove('buscando'); fecharPasta(false);
+  $('#busca').value = ''; document.body.classList.remove('buscando'); fecharCarpeta(false);
   pagina = 0; desenhar(true);
   requestAnimationFrame(() => document.body.classList.add('aberto'));
   setTimeout(() => $('#busca').focus(), 50);
 });
-enh.aoFechar(() => { document.body.classList.remove('aberto'); fecharPasta(false); $('#ctx').style.display = 'none'; });
+enh.aoFechar(() => { document.body.classList.remove('aberto'); fecharCarpeta(false); $('#ctx').style.display = 'none'; });
 addEventListener('resize', () => desenhar());
 </script>
 </body>
