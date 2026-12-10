@@ -1,4 +1,4 @@
-﻿# Enhancer WinOS - aplica o visual. Cada parte pode ser desligada (o instalador passa as escolhas da pessoa).
+﻿# Enhancer WinOS: aplica los cambios visuales. Cada componente se puede desactivar desde las opciones del instalador.
 param(
   [string]$Fundo = 'gamer-guerreiro-cyberpunk',
   [switch]$SemFundo,        # não troca o plano de fundo
@@ -16,7 +16,7 @@ $bin = Join-Path $raiz 'bin'
 $app = Join-Path $raiz 'app'
 $electron = Join-Path $app 'node_modules\electron\dist\electron.exe'
 
-# 1) Backup do que vamos mudar (só na primeira vez)
+# 1) Copia de seguridad de los ajustes que se modificarán (solo la primera vez)
 $bk = Join-Path $raiz 'backup'
 if (-not (Test-Path (Join-Path $bk 'personalize.reg'))) {
   New-Item -ItemType Directory -Force $bk | Out-Null
@@ -29,19 +29,19 @@ if (-not (Test-Path (Join-Path $bk 'personalize.reg'))) {
 
 Add-Type -Name W -Namespace EnhA -MemberDefinition '[DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int SystemParametersInfo(int a, int b, string c, int d);'
 
-# 2) Plano de fundo
+# 2) Fondo de pantalla
 if (-not $SemFundo) {
   $png = @('.jpg', '.png') | ForEach-Object { Join-Path $raiz "fundos\$Fundo$_" } | Where-Object { Test-Path $_ } | Select-Object -First 1
   if (Test-Path $png) { [EnhA.W]::SystemParametersInfo(20, 0, $png, 3) | Out-Null }
 }
 
-# 3) Modo escuro + transparência (o vidro do Windows precisa da transparência ligada)
+# 3) Modo oscuro y transparencia (el efecto acrílico de Windows requiere la transparencia activada)
 if (-not $SemTema) {
   $p = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize'
   Set-ItemProperty $p AppsUseLightTheme 0 -Type DWord; Set-ItemProperty $p SystemUsesLightTheme 0 -Type DWord; Set-ItemProperty $p EnableTransparency 1 -Type DWord
 }
 
-# 4) Configuração da barra (o módulo relê este arquivo ao vivo)
+# 4) Configuración de la barra (el módulo vuelve a leer este archivo en tiempo real)
 $cfgDir = Join-Path $raiz 'config'; New-Item -ItemType Directory -Force $cfgDir | Out-Null
 $cfgBarra = Join-Path $cfgDir 'barra.json'
 if (-not (Test-Path $cfgBarra)) {
@@ -54,7 +54,7 @@ $c = if (Test-Path $cfgApp) { Get-Content $cfgApp -Raw -Encoding UTF8 | ConvertF
 $c | Add-Member -NotePropertyName widgets -NotePropertyValue (-not $SemWidgets) -Force
 [IO.File]::WriteAllText($cfgApp, ($c | ConvertTo-Json -Depth 4))
 
-# 5) Barra do Windows com cara de Dock: ícones no centro + módulo carregado na barra original
+# 5) Barra de Windows estilo Dock: iconos centrados y módulo cargado en la barra original
 Get-Process enhancer-barra -ErrorAction SilentlyContinue | Stop-Process -Force
 if (-not $SemBarra) {
   $adv = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'
@@ -64,7 +64,7 @@ if (-not $SemBarra) {
   Start-Process (Join-Path $bin 'enhancer-barra.exe') -ArgumentList '--vigiar'   # carrega agora e sempre que a barra reiniciar
 }
 
-# 6) Início junto com o Windows
+# 6) Inicio automático con Windows
 $run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
 Remove-ItemProperty $run -Name 'EnhancerWinOS','EnhancerWinOS-Widgets' -ErrorAction SilentlyContinue
 if (-not $SemIniciar) {
@@ -75,4 +75,4 @@ if (-not $SemIniciar) {
 # 7) Widgets
 Get-Process electron -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$raiz*" } | Stop-Process -Force
 if (-not $SemWidgets -or -not $SemMenu -or -not $SemCentral) { Start-Process -FilePath $electron -ArgumentList "`"$app`"" -WindowStyle Hidden }
-Write-Output "OK - Enhancer WinOS aplicado"
+Write-Output "OK: Enhancer WinOS aplicado"
