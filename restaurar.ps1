@@ -1,9 +1,9 @@
-﻿# Enhancer WinOS - desfaz tudo: fecha o Dock, volta a barra do Windows e o fundo/tema anteriores
+﻿# Enhancer WinOS: revierte los cambios, cierra el Dock y restaura la barra, el fondo y el tema anteriores.
 $raiz = $PSScriptRoot
 $app = Join-Path $raiz 'app'
 Get-Process electron -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$raiz*" } | Stop-Process -Force
 Get-Process enhancer-barra -ErrorAction SilentlyContinue | Stop-Process -Force
-Start-Sleep -Milliseconds 800   # deixa o Windows soltar os arquivos antes da desinstalação apagar a pasta
+Start-Sleep -Milliseconds 800   # espera a que Windows libere los archivos antes de que el desinstalador elimine la carpeta
 Remove-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'EnhancerWinOS','EnhancerWinOS-Widgets' -ErrorAction SilentlyContinue
 
 Add-Type @'
@@ -20,7 +20,7 @@ public class EnhWinR {
 
 $bk = Join-Path $raiz 'backup'
 if (Test-Path (Join-Path $bk 'personalize.reg')) { reg import (Join-Path $bk 'personalize.reg') 2>$null }
-# Barra de tarefas: volta os valores do backup (chaves que não existiam voltam ao padrão do Windows)
+# Barra de tareas: restaura los valores de la copia de seguridad (las claves inexistentes vuelven al valor predeterminado de Windows)
 $adv = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'
 foreach ($n in 'TaskbarAl','ShowTaskViewButton','TaskbarDa') { Remove-ItemProperty $adv $n -ErrorAction SilentlyContinue }
 if (Test-Path (Join-Path $bk 'explorer-advanced.reg')) { reg import (Join-Path $bk 'explorer-advanced.reg') 2>$null }
@@ -28,4 +28,4 @@ if (Test-Path (Join-Path $bk 'search.reg')) { reg import (Join-Path $bk 'search.
 Stop-Process -Name explorer -Force; Start-Sleep 2; if (-not (Get-Process explorer -ErrorAction SilentlyContinue)) { Start-Process explorer.exe }
 $wp = (Get-Content (Join-Path $bk 'desktop.reg') -Encoding Unicode | Select-String '^"WallPaper"=').ToString() -replace '^"WallPaper"="(.*)"$', '$1' -replace '\\\\', '\'
 if ($wp) { [EnhWinR]::SystemParametersInfo(20, 0, $wp, 3) | Out-Null }
-Write-Output "OK - visual original restaurado"
+Write-Output "OK: se ha restaurado la apariencia original"
