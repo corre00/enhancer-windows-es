@@ -177,7 +177,7 @@ $('#btSaida').onclick = async () => {
   const s = $('#saidas'); if (s.classList.toggle('aberto')) {
     const r = await enh.centralCmd({ c: 'saidas' });
     s.innerHTML = ''; (r.saidas || []).forEach(x => { const d = document.createElement('div'); d.className = x.atual ? 'atual' : ''; d.innerHTML = '<span class="ic">&#xE7F5;</span>'; d.append(x.nome); d.onclick = async () => { mostrar(await enh.centralCmd({ c: 'saida', v: x.id })); s.classList.remove('aberto'); atualizar(); }; s.appendChild(d); });
-    if (!(r.saidas || []).length) s.textContent = 'Nenhuma saída encontrada';
+    if (!(r.saidas || []).length) s.textContent = 'No se ha encontrado ninguna salida de audio';
   }
 };
 $('#bloquear').onclick = () => enh.centralAcao('bloquear');
