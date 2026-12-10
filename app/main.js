@@ -27,22 +27,55 @@ function area() {
   return { x, y: workArea.y + 14, width: W, height: workArea.height - 28 };
 }
 
+let reinicioWidgetsPendente = false;
+let widgetsCriadoEm = 0;
+function programarRecuperacaoWidgets(motivo = 'fallo') {
+  if (reinicioWidgetsPendente || lerConfig().widgets === false || app.isQuitting) return;
+  reinicioWidgetsPendente = true;
+  setTimeout(() => {
+    reinicioWidgetsPendente = false;
+    if (app.isQuitting || lerConfig().widgets === false) return;
+    if (widgets && !widgets.isDestroyed()) {
+      try { widgets.destroy(); } catch {}
+    }
+    widgets = null;
+    criarWidgets();
+  }, 1200);
+}
 function criarWidgets() {
-  if (lerConfig().widgets === false) return;
+  if (lerConfig().widgets === false || app.isQuitting) return;
+  if (widgets && !widgets.isDestroyed()) return;
   widgets = new BrowserWindow({
     ...area(),
     frame: false, transparent: true, backgroundColor: '#00000000', roundedCorners: false, thickFrame: false,
     resizable: false, minimizable: false, skipTaskbar: true, hasShadow: false, show: false, alwaysOnTop: true, focusable: false,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false }
   });
-  widgets.setIgnoreMouseEvents(true, { forward: true });
-  widgets.loadFile('widgets.html');
-  widgets.once('ready-to-show', () => {
-    widgets.showInactive();
-    // Cria por cima (para a transparência funcionar) e depois manda para trás de todas as janelas
-    setTimeout(() => { widgets.setAlwaysOnTop(false); mandarParaTras(widgets); }, 400);
+  const actual = widgets;
+  widgetsCriadoEm = Date.now();
+  actual.setIgnoreMouseEvents(true, { forward: true });
+  actual.webContents.on('render-process-gone', (_event, details) => {
+    programarRecuperacaoWidgets('proceso de renderizado terminado: ' + details.reason);
   });
-  widgets.on('closed', () => { widgets = null; });
+  actual.webContents.on('unresponsive', () => programarRecuperacionWidgets('renderizador bloqueado'));
+  actual.webContents.on('did-fail-load', (_event, code, description, url, isMainFrame) => {
+    if (isMainFrame && code !== -3) programarRecuperacionWidgets('fallo al cargar widgets.html');
+  });
+  actual.loadFile('widgets.html');
+  actual.once('ready-to-show', () => {
+    if (actual.isDestroyed()) return;
+    actual.showInactive();
+    // Crea por encima (para la transparencia) y después manda la ventana detrás de las demás.
+    setTimeout(() => {
+      if (actual.isDestroyed()) return;
+      actual.setAlwaysOnTop(false);
+      mandarParaTras(actual);
+    }, 400);
+  });
+  actual.on('closed', () => {
+    if (widgets === actual) widgets = null;
+    if (!app.isQuitting && lerConfig().widgets !== false) programarRecuperacionWidgets('ventana cerrada');
+  });
 }
 
 function mandarParaTras(win) {
@@ -145,10 +178,15 @@ app.whenReady().then(() => {
     widgets.setBounds(area()); widgets.setSkipTaskbar(true); mandarParaTras(widgets);
   });
   setInterval(() => {
-    if (!widgets || widgets.isDestroyed()) return;
-    widgets.setSkipTaskbar(true);
-    // o Windows minimiza a janela quando a barra reinicia (ou com Win+D): volta para o lugar
-    if (widgets.isMinimized() || !widgets.isVisible()) { widgets.restore(); widgets.showInactive(); widgets.setBounds(area()); mandarParaTras(widgets); }
+    if (app.isQuitting || lerConfig().widgets === false) return;
+    // Recupera também a janela se tiver sido destruída ou se o renderizador deixar de responder.
+    if (!widgets || widgets.isDestroyed()) { programarRecuperacionWidgets('ventana ausente'); return; }
+    try {
+      widgets.setSkipTaskbar(true);
+      if (widgets.isMinimized() || !widgets.isVisible()) {
+        widgets.restore(); widgets.showInactive(); widgets.setBounds(area()); mandarParaTras(widgets);
+      }
+    } catch { programarRecuperacionWidgets('error al restaurar la ventana'); }
   }, 3000);
 });
 
@@ -467,4 +505,4 @@ ipcMain.handle('sistema', async () => {
 });
 
 app.on('window-all-closed', () => app.quit());
-app.on('will-quit', () => { try { ajudante?.kill(); } catch {} });
+app.on('will-quit', () => { app.isQuitting = true; try { ajudante?.kill(); } catch {} });
