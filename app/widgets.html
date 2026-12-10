@@ -41,7 +41,7 @@ body.colorido .up{color:#d9ffe9}body.colorido .down{color:#ffe0e0}
 .medidor .t{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
 .medidor .b{height:8px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden}
 .medidor .b i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#22d3ee,#a855f7);transition:width .6s}
-.fuso{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0}
+.syssec{display:flex;justify-content:space-between;align-items:center;margin:12px 0 5px;padding-top:8px;border-top:1px solid rgba(255,255,255,.18);font-size:11px;letter-spacing:.35px}.syssec span{font-size:10px;font-weight:400;opacity:.8;text-align:right}.syscores{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}.syscores>div{display:grid;grid-template-columns:1fr auto;gap:2px;font-size:10px}.syscores i{grid-column:1/3;height:4px;border-radius:4px;background:rgba(255,255,255,.16);overflow:hidden}.syscores em{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#a855f7)}.sysrow{display:flex;justify-content:space-between;gap:8px;font-size:11px;padding:2px 0}.sysrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sysrow b{white-space:nowrap;font-size:10px}.fuso{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0}
 .fuso b{font-size:22px;font-weight:700}.fuso small{display:block;font-size:11px;opacity:.7}
 .nota{font-size:15px;line-height:1.4;white-space:pre-wrap;word-break:break-word}
 .cont{font-size:40px;font-weight:700;line-height:1.05}
@@ -145,15 +145,39 @@ const W = {
       const n = new Date(); $('cotHora').textContent = p2(n.getHours()) + ':' + p2(n.getMinutes());
     } catch (e) { $('cots').innerHTML = '<div class="sub">Sin conexión</div>'; }
   } },
-  sistema: { html: () => '<div class="rot"><span>RENDIMIENTO DEL PC</span><span id="ligado"></span></div>' +
-      '<div class="medidor"><div class="t"><span>Procesador</span><b id="cpuN">–</b></div><div class="b"><i id="cpuB" style="width:0"></i></div></div>' +
-      '<div class="medidor"><div class="t"><span>Memoria</span><b id="memN">–</b></div><div class="b"><i id="memB" style="width:0"></i></div></div>',
-    cada: 3000, async rodar() {
+  sistema: { html: () => '<div class="rot"><span>ESTADO DEL EQUIPO</span><span id="sysUp"></span></div>' +
+      '<div class="sub" id="sysHost">Consultando equipo…</div>' +
+      '<div class="syssec"><b>CPU</b><span id="sysCpuName"></span></div><div class="medidor"><div class="t"><span>Uso total</span><b id="cpuN">–</b></div><div class="b"><i id="cpuB" style="width:0"></i></div></div><div class="syscores" id="sysCores"></div><div class="sub" id="sysCpuTemp"></div>' +
+      '<div class="syssec"><b>MEMORIA RAM</b><span id="memN">–</span></div><div class="medidor"><div class="b"><i id="memB" style="width:0"></i></div></div><div class="sub" id="sysSwap"></div>' +
+      '<div class="syssec"><b>GPU</b><span id="sysGpuPct">–</span></div><div class="sub" id="sysGpuName"></div><div class="medidor"><div class="b"><i id="sysGpuB" style="width:0"></i></div></div><div class="sub" id="sysGpuMem"></div><div class="sub" id="sysGpuTemp"></div>' +
+      '<div class="syssec"><b>DISCOS</b></div><div id="sysDisks"></div>' +
+      '<div class="syssec"><b>PROCESOS PRINCIPALES</b></div><div id="sysProcs"></div>' +
+      '<div class="syssec"><b>RED</b><span id="sysNetName"></span></div><div class="sub" id="sysNetRate">–</div>',
+    cada: 5000, async rodar() {
       const s = await window.enh.sistema();
-      $('cpuN').textContent = s.cpu + '%'; $('cpuB').style.width = s.cpu + '%';
-      const p = Math.round(s.memUsada / s.memTotal * 100);
-      $('memN').textContent = (s.memUsada / 1073741824).toFixed(1).replace('.', ',') + ' de ' + Math.round(s.memTotal / 1073741824) + ' GB'; $('memB').style.width = p + '%';
-      const h = Math.floor(s.ligadoHa / 3600); $('ligado').textContent = 'LIGADO HÁ ' + (h >= 24 ? Math.floor(h / 24) + 'D ' + (h % 24) + 'H' : h + 'H ' + Math.floor(s.ligadoHa % 3600 / 60) + 'MIN');
+      const gb = n => (Number(n || 0) / 1073741824).toFixed(1).replace('.', ',') + ' GB';
+      const pct = n => Math.max(0, Math.min(100, Number(n || 0)));
+      const bar = (id, n) => { const el = $(id); if (el) el.style.width = pct(n) + '%'; };
+      $('sysHost').textContent = [s.host, s.os, s.arch].filter(Boolean).join(' · ');
+      const up = Number(s.uptime || 0), days = Math.floor(up / 86400), hours = Math.floor(up % 86400 / 3600);
+      $('sysUp').textContent = days ? days + 'd ' + hours + 'h' : hours + 'h ' + Math.floor(up % 3600 / 60) + 'm';
+      $('sysCpuName').textContent = s.cpuName || '';
+      $('cpuN').textContent = pct(s.cpu) + '%'; bar('cpuB', s.cpu);
+      $('sysCores').innerHTML = (s.cores || []).map((v,i) => '<div><span>Núcleo ' + (i+1) + '</span><b>' + pct(v) + '%</b><i><em style="width:' + pct(v) + '%"></em></i></div>').join('');
+      $('sysCpuTemp').textContent = s.temps && s.temps.length ? 'Temperatura del sensor: ' + Math.max(...s.temps).toFixed(1).replace('.', ',') + ' °C' : 'Temperatura CPU: sensor no disponible en Windows';
+      const mp = s.memTotal ? pct(s.memUsed / s.memTotal * 100) : 0;
+      $('memN').textContent = gb(s.memUsed) + ' / ' + gb(s.memTotal) + ' · ' + mp + '%'; bar('memB', mp);
+      $('sysSwap').textContent = 'Memoria virtual: ' + gb(s.swapUsed) + ' / ' + gb(s.swapTotal);
+      $('sysGpuPct').textContent = s.gpu == null ? 'Uso no disponible' : pct(s.gpu) + '%';
+      $('sysGpuName').textContent = (s.gpuNames || []).join(' · ') || 'Adaptador gráfico no identificado';
+      bar('sysGpuB', s.gpu);
+      $('sysGpuMem').textContent = s.gpuMem == null ? 'Memoria gráfica: lectura no disponible' : 'VRAM: ' + gb(s.gpuMem) + (s.gpuMemTotal ? ' / ' + gb(s.gpuMemTotal) : '');
+      $('sysGpuTemp').textContent = 'Temperatura GPU: puede requerir controlador o sensor compatible';
+      $('sysDisks').innerHTML = (s.disks || []).map(d => '<div class="sysrow"><span>' + esc(d.name) + (d.label ? ' · ' + esc(d.label) : '') + '</span><b>' + gb(d.used) + ' / ' + gb(d.total) + ' · ' + pct(d.pct) + '%</b></div><div class="medidor"><div class="b"><i style="width:' + pct(d.pct) + '%"></i></div></div>').join('') || '<div class="sub">Sin datos de discos</div>';
+      $('sysProcs').innerHTML = (s.processes || []).map(p => '<div class="sysrow"><span>' + esc(p.name) + '</span><b>' + gb(p.ram) + '</b></div>').join('') || '<div class="sub">Sin datos de procesos</div>';
+      $('sysNetName').textContent = s.networkName || '';
+      const rate = Number(s.networkBps || 0);
+      $('sysNetRate').textContent = rate >= 1048576 ? (rate/1048576).toFixed(2).replace('.', ',') + ' MB/s' : (rate/1024).toFixed(0) + ' KB/s';
     } },
   bateria: { html: () => '<div class="rot"><span>BATERÍA</span><span id="batEst"></span></div><div class="bat"><div class="pilha"><i id="batB" style="width:0"></i></div><div class="graus" id="batN">–</div></div>', cada: 60000, async rodar() {
     try {
