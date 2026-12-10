@@ -160,7 +160,7 @@ const W = {
       const b = await navigator.getBattery(); const p = Math.round(b.level * 100);
       $('batN').textContent = p + '%'; $('batB').style.width = p + '%';
       $('batB').style.background = p <= 20 && !b.charging ? '#ff8a8a' : '#5cf2a0';
-      $('batEst').textContent = b.charging ? (p === 100 ? 'CARREGADA' : 'CARREGANDO') : b.dischargingTime !== Infinity ? 'CERCA DE ' + Math.max(1, Math.round(b.dischargingTime / 3600)) + 'H RESTANTES' : 'NA BATERÍA';
+      $('batEst').textContent = b.charging ? (p === 100 ? 'CARGADA' : 'CARGANDO') : b.dischargingTime !== Infinity ? 'APROX. ' + Math.max(1, Math.round(b.dischargingTime / 3600)) + 'H RESTANTES' : 'CON BATERÍA';
       b.onlevelchange = b.onchargingchange = () => W.bateria.rodar();
     } catch { $('batN').textContent = '—'; }
   } },
@@ -176,7 +176,7 @@ const W = {
     }).join('');
   } },
   nota: { html: () => '<div class="rot"><span>RECORDATORIO</span></div><div class="nota" id="notaTxt"></div>', cada: 0, rodar() {
-    $('notaTxt').textContent = cfg.nota || 'Escreva seu lembrete no painel do Enhancer WinOS.';
+    $('notaTxt').textContent = cfg.nota || 'Escribe tu recordatorio en el panel de Enhancer WinOS.';
   } },
   contagem: { html: () => '<div class="rot"><span id="contTit">CUENTA ATRÁS</span></div><div class="cont" id="contN">–</div><div class="sub" id="contSub"></div>', cada: 60000, rodar() {
     const c = cfg.contagem || {};
