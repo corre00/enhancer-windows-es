@@ -81,8 +81,8 @@ body.editando #barraEd{display:flex}
 const $ = (id) => document.getElementById(id);
 const p2 = (n) => String(n).padStart(2, '0');
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const COND = { 0: 'Céu limpo', 1: 'Poucas nuvens', 2: 'Parcialmente nublado', 3: 'Nublado', 45: 'Neblina', 48: 'Neblina', 51: 'Garoa', 53: 'Garoa', 55: 'Garoa forte', 61: 'Chuva fraca', 63: 'Chuva', 65: 'Chuva forte', 80: 'Pancadas de chuva', 81: 'Pancadas de chuva', 82: 'Temporal', 95: 'Trovoadas', 96: 'Trovoadas', 99: 'Trovoadas' };
-const MOEDAS = { USD: ['Dólar', 2], EUR: ['Euro', 2], GBP: ['Libra', 2], ARS: ['Peso argentino', 3], JPY: ['Iene', 3], CAD: ['Dólar canadense', 2], CHF: ['Franco suíço', 2], CNY: ['Yuan', 2], BTC: ['Bitcoin', 0], ETH: ['Ethereum', 0] };
+const COND = { 0: 'Despejado', 1: 'Principalmente despejado', 2: 'Parcialmente nublado', 3: 'Nublado', 45: 'Niebla', 48: 'Niebla', 51: 'Llovizna débil', 53: 'Llovizna', 55: 'Llovizna intensa', 61: 'Lluvia débil', 63: 'Lluvia', 65: 'Lluvia intensa', 80: 'Chubascos', 81: 'Chubascos moderados', 82: 'Chubascos fuertes', 95: 'Tormenta', 96: 'Tormenta con granizo débil', 99: 'Tormenta con granizo fuerte' };
+const MOEDAS = { USD: ['Dólar estadounidense', 2], EUR: ['Euro', 2], GBP: ['Libra esterlina', 2], ARS: ['Peso argentino', 3], JPY: ['Yen japonés', 3], CAD: ['Dólar canadiense', 2], CHF: ['Franco suizo', 2], CNY: ['Yuan chino', 2], BTC: ['Bitcoin', 0], ETH: ['Ethereum', 0] };
 let cfg = {};
 const timers = [];
 
@@ -91,7 +91,7 @@ const W = {
   relogio: { html: () => '<div class="hora" id="hora">--:--</div><div class="data" id="data"></div>', cada: 1000, rodar() {
     const n = new Date();
     $('hora').innerHTML = p2(n.getHours()) + ':' + p2(n.getMinutes()) + '<small>' + p2(n.getSeconds()) + '</small>';
-    $('data').textContent = n.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+    $('data').textContent = n.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
   } },
   semana: { html: () => '<div class="rot"><span id="semana">SEMANA</span><span id="mes"></span></div><div class="sem" id="dias"></div>', cada: 60000, rodar() {
     const n = new Date();
@@ -103,7 +103,7 @@ const W = {
     const th = new Date(n); th.setDate(n.getDate() + 3 - ((n.getDay() + 6) % 7));
     const y1 = new Date(th.getFullYear(), 0, 4);
     $('semana').textContent = 'SEMANA ' + (1 + Math.round(((th - y1) / 864e5 - 3 + ((y1.getDay() + 6) % 7)) / 7));
-    $('mes').textContent = n.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }).toUpperCase();
+    $('mes').textContent = n.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' }).toUpperCase();
   } },
   calendario: { html: () => '<div class="rot"><span id="calMes"></span><span id="calAno"></span></div><div class="mes" id="calDias"></div>', cada: 60000, rodar() {
     const n = new Date(), ini = new Date(n.getFullYear(), n.getMonth(), 1);
@@ -115,12 +115,12 @@ const W = {
       h += '<span class="' + (d.toDateString() === n.toDateString() ? 'hoje' : d.getMonth() !== n.getMonth() ? 'fora' : '') + '">' + d.getDate() + '</span>';
     }
     $('calDias').innerHTML = h;
-    $('calMes').textContent = n.toLocaleDateString('pt-BR', { month: 'long' }).toUpperCase(); $('calAno').textContent = n.getFullYear();
+    $('calMes').textContent = n.toLocaleDateString('es-ES', { month: 'long' }).toUpperCase(); $('calAno').textContent = n.getFullYear();
   } },
   clima: { html: () => '<div class="tempo"><div><div style="font-size:14px;font-weight:600" id="cidade"></div><div class="graus" id="graus">--°</div><div class="sub" id="cond">Cargando el tiempo…</div></div>' +
       '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="M8 3v1.5M3.5 8H2M4.8 4.8l1 1M12.2 4.8l-1 1" stroke="#ffd166"/><circle cx="8.5" cy="8.5" r="3" stroke="#ffd166"/><path d="M8 20h10a4 4 0 0 0 0-8a5.5 5.5 0 0 0-10.4 1.8A3.2 3.2 0 0 0 8 20z" stroke="#fff" fill="rgba(255,255,255,.15)"/></svg></div><div class="horas" id="horas"></div>',
     cada: 20 * 60000, async rodar() {
-      const c = cfg.cidade || { nome: 'São Paulo', lat: -23.55, lon: -46.63 };
+      const c = cfg.cidade || { nome: 'Agüimes, Las Palmas, Canarias, España', lat: 27.9050646, lon: -15.4453496 };
       $('cidade').textContent = c.nome;
       try {
         const j = await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + c.lat + '&longitude=' + c.lon +
@@ -139,7 +139,7 @@ const W = {
       $('cots').innerHTML = lista.map(m => {
         const x = j[m + 'BRL']; if (!x) return '';
         const [nome, d] = MOEDAS[m], v = Number(x.bid), p = Number(x.pctChange);
-        const val = d === 0 ? 'R$ ' + Math.round(v / 1000).toLocaleString('pt-BR') + ' mil' : 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+        const val = d === 0 ? 'R$ ' + Math.round(v / 1000).toLocaleString('es-ES') + ' mil' : 'R$ ' + v.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
         return '<div class="cot"><span style="font-weight:600">' + nome + '</span><span>' + val + ' <b class="' + (p >= 0 ? 'up' : 'down') + '">' + (p >= 0 ? '▲ ' : '▼ ') + Math.abs(p).toFixed(2).replace('.', ',') + '%</b></span></div>';
       }).join('');
       const n = new Date(); $('cotHora').textContent = p2(n.getHours()) + ':' + p2(n.getMinutes());
@@ -193,8 +193,8 @@ const W = {
     const n = new Date();
     $('fusos').innerHTML = lista.map(f => {
       try {
-        const h = n.toLocaleTimeString('pt-BR', { timeZone: f.tz, hour: '2-digit', minute: '2-digit' });
-        const dia = n.toLocaleDateString('pt-BR', { timeZone: f.tz, weekday: 'short' });
+        const h = n.toLocaleTimeString('es-ES', { timeZone: f.tz, hour: '2-digit', minute: '2-digit' });
+        const dia = n.toLocaleDateString('es-ES', { timeZone: f.tz, weekday: 'short' });
         return '<div class="fuso"><div>' + esc(f.nome) + '<small>' + dia + '</small></div><b>' + h + '</b></div>';
       } catch { return ''; }
     }).join('');
@@ -209,7 +209,7 @@ const W = {
     const alvo = new Date(c.data + 'T00:00:00'), hoje = new Date(); hoje.setHours(0, 0, 0, 0);
     const d = Math.round((alvo - hoje) / 864e5);
     $('contN').textContent = d > 0 ? d + (d === 1 ? ' dia' : ' dias') : d === 0 ? 'É hoje!' : 'Passou';
-    $('contSub').textContent = alvo.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    $('contSub').textContent = alvo.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   } },
   noticias: { html: () => '<div class="rot"><span>NOTICIAS · G1</span><span id="notHora"></span></div><div id="nots"><div class="sub">Cargando…</div></div>', cada: 15 * 60000, async rodar() {
     const l = await window.enh.noticias();
