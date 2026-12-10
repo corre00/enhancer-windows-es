@@ -145,7 +145,7 @@ const W = {
       const n = new Date(); $('cotHora').textContent = p2(n.getHours()) + ':' + p2(n.getMinutes());
     } catch (e) { $('cots').innerHTML = '<div class="sub">Sin conexión</div>'; }
   } },
-  sistema: { html: () => '<div class="rot"><span>ESTADO DEL EQUIPO</span><span id="sysUp"></span></div>' +
+  sistema: { html: () => '<div class="rot"><span>RENDIMIENTO DEL PC</span><span id="sysUp"></span></div>' +
       '<div class="sub" id="sysHost">Consultando equipo…</div>' +
       '<div class="syssec"><b>CPU</b><span id="sysCpuName"></span></div><div class="medidor"><div class="t"><span>Uso total</span><b id="cpuN">–</b></div><div class="b"><i id="cpuB" style="width:0"></i></div></div><div class="syscores" id="sysCores"></div><div class="sub" id="sysCpuTemp"></div>' +
       '<div class="syssec"><b>MEMORIA RAM</b><span id="memN">–</span></div><div class="medidor"><div class="b"><i id="memB" style="width:0"></i></div></div><div class="sub" id="sysSwap"></div>' +
@@ -159,8 +159,9 @@ const W = {
       const pct = n => Math.max(0, Math.min(100, Number(n || 0)));
       const bar = (id, n) => { const el = $(id); if (el) el.style.width = pct(n) + '%'; };
       $('sysHost').textContent = [s.host, s.os, s.arch].filter(Boolean).join(' · ');
-      const up = Number(s.uptime || 0), days = Math.floor(up / 86400), hours = Math.floor(up % 86400 / 3600);
-      $('sysUp').textContent = days ? days + 'd ' + hours + 'h' : hours + 'h ' + Math.floor(up % 3600 / 60) + 'm';
+      const up = Number(s.uptime || 0), days = Math.floor(up / 86400), hours = Math.floor(up % 86400 / 3600), minutes = Math.floor(up % 3600 / 60);
+      const duracion = days ? days + ' d ' + hours + ' h' : hours + ' h ' + minutes + ' min';
+      $('sysUp').textContent = 'Encendido hace ' + duracion;
       $('sysCpuName').textContent = s.cpuName || '';
       $('cpuN').textContent = pct(s.cpu) + '%'; bar('cpuB', s.cpu);
       $('sysCores').innerHTML = (s.cores || []).map((v,i) => '<div><span>Núcleo ' + (i+1) + '</span><b>' + pct(v) + '%</b><i><em style="width:' + pct(v) + '%"></em></i></div>').join('');
