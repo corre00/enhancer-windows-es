@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="es-ES">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src https://geocoding-api.open-meteo.com">
@@ -92,86 +92,86 @@
 <div class="corpo">
   <nav>
     <div class="perfil"><span class="logo"></span><div><b>Enhancer WinOS</b><span>Xerife Tech · versão 0.5</span></div></div>
-    <button data-p="barra" class="ativo"><span class="ic">&#xE90E;</span>Barra de tarefas</button>
-    <button data-p="animacoes"><span class="ic">&#xE945;</span>Animações</button>
-    <button data-p="aparencia"><span class="ic">&#xE790;</span>Aparência</button>
+    <button data-p="barra" class="ativo"><span class="ic">&#xE90E;</span>Barra de tareas</button>
+    <button data-p="animacoes"><span class="ic">&#xE945;</span>Animaciones</button>
+    <button data-p="aparencia"><span class="ic">&#xE790;</span>Apariencia</button>
     <button data-p="widgets"><span class="ic">&#xE9CA;</span>Widgets</button>
-    <button data-p="seguranca"><span class="ic">&#xE83D;</span>Segurança e restauração</button>
+    <button data-p="seguranca"><span class="ic">&#xE83D;</span>Seguridad y restauración</button>
   </nav>
   <main>
     <section class="pagina ativa" id="barra">
-      <h1>Barra de tarefas</h1>
+      <h1>Barra de tareas</h1>
       <div id="avisoEstado"></div>
-      <h2>Efeito Dock</h2>
-      <div class="item"><span class="ic">&#xE8E9;</span><div class="txt">Tamanho dos ícones da barra<small>Deixa os ícones maiores, mesmo sem o mouse em cima</small></div><input type="range" min="0.9" max="1.3" step="0.05" data-c="icone_tamanho"><span class="valor"></span></div>
-      <div class="item"><span class="ic">&#xE71E;</span><div class="txt">Lupa ao passar o mouse<small>Os ícones crescem perto do cursor, como no macOS</small></div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="lupa"><i></i></label></div>
-      <div class="item"><span class="ic">&#xE740;</span><div class="txt">Tamanho máximo do ícone<small>Quanto o ícone cresce sob o cursor</small></div><input type="range" min="1.1" max="1.45" step="0.05" data-c="lupa_max"><span class="valor"></span></div>
-      <div class="item"><span class="ic">&#xE7C9;</span><div class="txt">Alcance do efeito<small>Quantos ícones vizinhos também crescem</small></div><input type="range" min="60" max="220" step="10" data-c="lupa_raio"><span class="valor"></span></div>
-      <div class="item"><span class="ic">&#xE8AB;</span><div class="txt">Vizinhos abrem espaço<small>Os ícones ao lado se afastam para o ícone grande caber</small></div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="afastar"><i></i></label></div>
-      <div class="item"><span class="ic">&#xE70E;</span><div class="txt">Ícone sobe um pouco<small>Leve elevação do ícone sob o cursor</small></div><input type="range" min="0" max="4" step="1" data-c="subir"><span class="valor"></span></div>
-      <h2>Menu Iniciar</h2>
-      <div class="item"><span class="ic">&#xE8FC;</span><div class="txt">Menu Iniciar do Enhancer (tela de apps)<small>O botão Iniciar e a tecla Windows abrem a tela cheia de apps, com busca e pastas por categoria. Desligado: volta o Iniciar do Windows</small></div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="menu_iniciar"><i></i></label></div>
-      <div class="item"><span class="ic">&#xE740;</span><div class="txt">Tamanho dos ícones do menu<small>Deixa os apps da tela de início maiores ou menores</small></div><input type="range" min="0.8" max="1.4" step="0.05" id="menuEscala"><span class="valor" id="menuEscalaV"></span></div>
-      <div class="item"><span class="ic">&#xE771;</span><div class="txt">Fundo do menu<small>Como o papel de parede aparece atrás dos apps</small></div>
-        <select id="menuFundo"><option value="vidro">Vidro claro</option><option value="desfocado">Papel de parede desfocado</option><option value="escuro">Escuro elegante</option><option value="nitido">Nítido</option><option value="preto">Bem escuro</option><option value="personalizado" hidden>Personalizado</option></select></div>
-      <h2>Central de controle</h2>
-      <div class="item"><span class="ic">&#xE9E9;</span><div class="txt">Central de controle do Enhancer<small>O botão de Wi‑Fi/som/bateria da barra e Win+A abrem a central nova: Wi‑Fi, Bluetooth, modo escuro, brilho, som e música tocando. Desligado: volta a do Windows</small></div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="central"><i></i></label></div>
-      <h2>Itens da barra</h2>
-      <div class="item"><span class="ic">&#xE721;</span><div class="txt">Esconder a caixa de pesquisa</div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="esconder_pesquisa"><i></i></label></div>
-      <div class="item"><span class="ic">&#xE7C4;</span><div class="txt">Esconder Visão de Tarefas</div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="esconder_visao_tarefas"><i></i></label></div>
-      <div class="item"><span class="ic">&#xE9CA;</span><div class="txt">Esconder Widgets do Windows</div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="esconder_widgets"><i></i></label></div>
-      <div class="item"><span class="ic">&#xE73F;</span><div class="txt">Ocultar a barra automaticamente<small>Ela desliza para baixo e volta quando o mouse chega na borda</small></div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="auto_esconder"><i></i></label></div>
+      <h2>Efecto Dock</h2>
+      <div class="item"><span class="ic">&#xE8E9;</span><div class="txt">Tamaño de los iconos de la barra<small>Aumenta los iconos incluso cuando el cursor no está encima</small></div><input type="range" min="0.9" max="1.3" step="0.05" data-c="icone_tamanho"><span class="valor"></span></div>
+      <div class="item"><span class="ic">&#xE71E;</span><div class="txt">Efecto lupa al pasar el cursor<small>Los iconos aumentan de tamaño cerca del cursor, como en macOS</small></div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="lupa"><i></i></label></div>
+      <div class="item"><span class="ic">&#xE740;</span><div class="txt">Tamaño máximo del icono<small>Cuánto aumenta el icono bajo el cursor</small></div><input type="range" min="1.1" max="1.45" step="0.05" data-c="lupa_max"><span class="valor"></span></div>
+      <div class="item"><span class="ic">&#xE7C9;</span><div class="txt">Alcance del efecto<small>Cuántos iconos cercanos también aumentan</small></div><input type="range" min="60" max="220" step="10" data-c="lupa_raio"><span class="valor"></span></div>
+      <div class="item"><span class="ic">&#xE8AB;</span><div class="txt">Los iconos cercanos dejan espacio<small>Los iconos cercanos se separan para dejar espacio al icono ampliado</small></div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="afastar"><i></i></label></div>
+      <div class="item"><span class="ic">&#xE70E;</span><div class="txt">Elevación del icono<small>Pequeña elevación del icono bajo el cursor</small></div><input type="range" min="0" max="4" step="1" data-c="subir"><span class="valor"></span></div>
+      <h2>Menú Inicio</h2>
+      <div class="item"><span class="ic">&#xE8FC;</span><div class="txt">Menú Inicio do Enhancer (tela de apps)<small>El botón Inicio y la tecla Windows abren la pantalla completa de aplicaciones, con búsqueda y carpetas por categorías. Desactivado: vuelve el menú Inicio de Windows</small></div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="menu_iniciar"><i></i></label></div>
+      <div class="item"><span class="ic">&#xE740;</span><div class="txt">Tamaño de los iconos del menú<small>Aumenta o reduce el tamaño de los iconos de la pantalla de inicio</small></div><input type="range" min="0.8" max="1.4" step="0.05" id="menuEscala"><span class="valor" id="menuEscalaV"></span></div>
+      <div class="item"><span class="ic">&#xE771;</span><div class="txt">Fondo del menú<small>Cómo se muestra el fondo de pantalla detrás de las aplicaciones</small></div>
+        <select id="menuFundo"><option value="vidro">Cristal claro</option><option value="desfocado">Fondo desenfocado</option><option value="escuro">Oscuro elegante</option><option value="nitido">Nítido</option><option value="preto">Muy oscuro</option><option value="personalizado" hidden>Personalizado</option></select></div>
+      <h2>Centro de control</h2>
+      <div class="item"><span class="ic">&#xE9E9;</span><div class="txt">Centro de control do Enhancer<small>El botón de Wi‑Fi/sonido/batería de la barra y Win+A abren el nuevo centro: Wi‑Fi, Bluetooth, modo oscuro, brillo, sonido y reproducción multimedia. Desactivado: vuelve el de Windows</small></div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="central"><i></i></label></div>
+      <h2>Elementos de la barra</h2>
+      <div class="item"><span class="ic">&#xE721;</span><div class="txt">Ocultar el cuadro de búsqueda</div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="esconder_pesquisa"><i></i></label></div>
+      <div class="item"><span class="ic">&#xE7C4;</span><div class="txt">Ocultar la Vista de tareas</div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="esconder_visao_tarefas"><i></i></label></div>
+      <div class="item"><span class="ic">&#xE9CA;</span><div class="txt">Ocultar los widgets de Windows</div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="esconder_widgets"><i></i></label></div>
+      <div class="item"><span class="ic">&#xE73F;</span><div class="txt">Ocultar la barra automáticamente<small>La barra se oculta y vuelve a aparecer cuando el cursor llega al borde</small></div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="auto_esconder"><i></i></label></div>
     </section>
 
     <section class="pagina" id="animacoes">
-      <h1>Animações</h1>
-      <div class="item"><span class="ic">&#xE768;</span><div class="txt">Pulo ao abrir um app<small>O ícone quica enquanto o programa abre</small></div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="pulo"><i></i></label></div>
-      <div class="item"><span class="ic">&#xE8B3;</span><div class="txt">Animar entrada e saída de ícones<small>Ícones novos crescem com efeito de mola; os que fecham somem suavemente</small></div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="animar_icones"><i></i></label></div>
-      <div class="item"><span class="ic">&#xE915;</span><div class="txt">Indicador discreto de app aberto<small>Um traço curto, entre o do Windows e o pontinho do Mac</small></div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="ponto_discreto"><i></i></label></div>
+      <h1>Animaciones</h1>
+      <div class="item"><span class="ic">&#xE768;</span><div class="txt">Rebote al abrir una aplicación<small>El icono rebota mientras se abre el programa</small></div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="pulo"><i></i></label></div>
+      <div class="item"><span class="ic">&#xE8B3;</span><div class="txt">Animar la entrada y salida de iconos<small>Los iconos nuevos aparecen con efecto elástico; los que se cierran desaparecen suavemente</small></div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="animar_icones"><i></i></label></div>
+      <div class="item"><span class="ic">&#xE915;</span><div class="txt">Indicador discreto de aplicación abierta<small>Una línea corta, entre el estilo de Windows y el punto de Mac</small></div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="ponto_discreto"><i></i></label></div>
     </section>
 
     <section class="pagina" id="aparencia">
-      <h1>Aparência</h1>
-      <h2>Pacotes de tema <small style="font-weight:400;color:var(--sub)">— troca fundo, cor da barra, widgets e menu de uma vez</small></h2>
+      <h1>Apariencia</h1>
+      <h2>Paquetes de temas <small style="font-weight:400;color:var(--sub)">— cambia de una vez el fondo, el color de la barra, los widgets y el menú</small></h2>
       <div class="pacotes" id="pacotes"></div>
-      <h2>Fundo da barra</h2>
-      <div class="item"><span class="ic">&#xE771;</span><div class="txt">Material do vidro<small>"Windows" usa o mesmo material da barra original (Mica/Acrílico do sistema)</small></div>
-        <select data-c="vidro"><option value="windows">Windows (nativo)</option><option value="acrilico">Acrílico</option><option value="escuro">Escuro sólido</option><option value="cor">Vidro colorido</option></select></div>
-      <div class="item"><span class="ic">&#xE9A9;</span><div class="txt">Transparência do vidro<small>Quanto o papel de parede aparece através da barra (vale para Vidro colorido, Acrílico e Escuro)</small></div><input type="range" min="0" max="0.9" step="0.05" data-c="transparencia"><span class="valor"></span></div>
-      <div class="item" id="itemCor"><span class="ic">&#xE2B1;</span><div class="txt">Cor do vidro<small>Usada quando o material é "Vidro colorido"</small><div class="cores" id="cores"></div></div></div>
-      <h2>Plano de fundo da área de trabalho</h2>
+      <h2>Fondo de la barra</h2>
+      <div class="item"><span class="ic">&#xE771;</span><div class="txt">Material del cristal<small>«Windows» utiliza el mismo material que la barra original (Mica/Acrílico del sistema)</small></div>
+        <select data-c="vidro"><option value="windows">Windows (nativo)</option><option value="acrilico">Acrílico</option><option value="escuro">Oscuro sólido</option><option value="cor">Cristal de color</option></select></div>
+      <div class="item"><span class="ic">&#xE9A9;</span><div class="txt">Transparencia del cristal<small>Quanto o papel de parede aparece através da barra (vale para Cristal de color, Acrílico e Escuro)</small></div><input type="range" min="0" max="0.9" step="0.05" data-c="transparencia"><span class="valor"></span></div>
+      <div class="item" id="itemCor"><span class="ic">&#xE2B1;</span><div class="txt">Color del cristal<small>Usada quando o material é "Cristal de color"</small><div class="cores" id="cores"></div></div></div>
+      <h2>Fondo del escritorio</h2>
       <div class="fundos" id="fundos"></div>
     </section>
 
     <section class="pagina" id="widgets">
       <h1>Widgets</h1>
-      <div class="item"><span class="ic">&#xE9CA;</span><div class="txt">Mostrar widgets na área de trabalho<small>Ficam ao lado da tela, atrás das janelas</small></div><span class="estado-chave"></span><label class="chave"><input type="checkbox" id="widgetsLiga"><i></i></label></div>
-      <h2>Aparência dos widgets</h2>
+      <div class="item"><span class="ic">&#xE9CA;</span><div class="txt">Mostrar widgets en el escritorio<small>Se sitúan junto al borde de la pantalla, detrás de las ventanas</small></div><span class="estado-chave"></span><label class="chave"><input type="checkbox" id="widgetsLiga"><i></i></label></div>
+      <h2>Apariencia dos widgets</h2>
       <div class="item"><span class="ic">&#xE790;</span><div class="txt">Estilo</div>
-        <select id="wEstilo"><option value="escuro">Escuro</option><option value="vidro">Vidro claro</option><option value="colorido">Colorido</option></select></div>
+        <select id="wEstilo"><option value="escuro">Escuro</option><option value="vidro">Cristal claro</option><option value="colorido">Colorido</option></select></div>
       <div class="item"><span class="ic">&#xE740;</span><div class="txt">Tamanho</div><input type="range" min="0.8" max="1.4" step="0.05" id="wEscala"><span class="valor" id="wEscalaV"></span></div>
-      <div class="item"><span class="ic">&#xE8AB;</span><div class="txt">Lado da tela</div>
+      <div class="item"><span class="ic">&#xE8AB;</span><div class="txt">Lado de la pantalla</div>
         <select id="wLado"><option value="direita">Direita</option><option value="esquerda">Esquerda</option></select></div>
-      <h2>Seus widgets <small style="font-weight:400;color:var(--sub)">— use as setas para mudar a ordem</small></h2>
+      <h2>Tus widgets <small style="font-weight:400;color:var(--sub)">— utiliza las flechas para cambiar el orden</small></h2>
       <div id="wAtivos"></div>
-      <h2>Adicionar widget</h2>
+      <h2>Añadir widget</h2>
       <div class="galeria" id="wGaleria"></div>
-      <h2>Ajustes dos widgets</h2>
-      <div class="item"><span class="ic">&#xE707;</span><div class="txt">Cidade do clima<small id="cidadeAtual"></small><div class="lista-cidades" id="cidades"></div></div>
-        <input type="text" id="buscaCidade" placeholder="Digite a cidade"><button class="botao" id="btBuscar">Buscar</button></div>
-      <div class="item"><span class="ic">&#xE8C7;</span><div class="txt">Moedas das cotações<div class="fichas" id="wMoedas"></div></div></div>
-      <div class="item"><span class="ic">&#xE774;</span><div class="txt">Cidades do relógio mundial<div class="fichas" id="wFusos"></div></div></div>
-      <div class="item"><span class="ic">&#xE73A;</span><div class="txt">Tarefas<small>Uma por linha. No widget, clique para marcar como feita</small><textarea id="wTarefas" rows="4" placeholder="Gravar vídeo&#10;Responder comentários"></textarea></div></div>
-      <div class="item"><span class="ic">&#xE70B;</span><div class="txt">Texto do lembrete<textarea id="wNota" rows="3" placeholder="Ex.: Reunião às 15h"></textarea></div></div>
-      <div class="item"><span class="ic">&#xE787;</span><div class="txt">Contagem regressiva<small>Nome do evento e a data</small></div>
-        <input type="text" id="wContTit" placeholder="Ex.: Férias" style="min-width:140px"><input type="date" id="wContData"></div>
+      <h2>Ajustes de los widgets</h2>
+      <div class="item"><span class="ic">&#xE707;</span><div class="txt">Ciudad para el tiempo<small id="cidadeAtual"></small><div class="lista-cidades" id="cidades"></div></div>
+        <input type="text" id="buscaCidade" placeholder="Escribe una ciudad"><button class="botao" id="btBuscar">Buscar</button></div>
+      <div class="item"><span class="ic">&#xE8C7;</span><div class="txt">Monedas de las cotizaciones<div class="fichas" id="wMoedas"></div></div></div>
+      <div class="item"><span class="ic">&#xE774;</span><div class="txt">Ciudades del reloj mundial<div class="fichas" id="wFusos"></div></div></div>
+      <div class="item"><span class="ic">&#xE73A;</span><div class="txt">Tarefas<small>Una por línea. En el widget, haz clic para marcarla como completada</small><textarea id="wTarefas" rows="4" placeholder="Grabar vídeo&#10;Responder comentarios"></textarea></div></div>
+      <div class="item"><span class="ic">&#xE70B;</span><div class="txt">Texto del recordatorio<textarea id="wNota" rows="3" placeholder="Ej.: Reunión a las 15:00"></textarea></div></div>
+      <div class="item"><span class="ic">&#xE787;</span><div class="txt">Cuenta atrás<small>Nombre del evento y fecha</small></div>
+        <input type="text" id="wContTit" placeholder="Ej.: Vacaciones" style="min-width:140px"><input type="date" id="wContData"></div>
     </section>
 
     <section class="pagina" id="seguranca">
-      <h1>Segurança e restauração</h1>
+      <h1>Seguridad y restauración</h1>
       <div id="avisoEstado2"></div>
-      <div class="item"><span class="ic">&#xE83D;</span><div class="txt">Proteção automática<small>Se a barra travar 3 vezes seguidas, ou se uma atualização do Windows mudar a barra, o Enhancer se desliga sozinho em vez de dar problema.</small></div></div>
-      <div class="item"><span class="ic">&#xE777;</span><div class="txt">Voltar ao Windows original<small>Desfaz tudo: barra, tema, fundo e início automático</small></div><button class="botao perigo" id="btRestaurar">Restaurar</button></div>
+      <div class="item"><span class="ic">&#xE83D;</span><div class="txt">Protección automática<small>Si la barra se bloquea 3 veces seguidas o una actualización de Windows la modifica, Enhancer se desactiva automáticamente para evitar problemas.</small></div></div>
+      <div class="item"><span class="ic">&#xE777;</span><div class="txt">Volver al Windows original<small>Deshace todos los cambios: barra, tema, fondo e inicio automático</small></div><button class="botao perigo" id="btRestaurar">Restaurar</button></div>
     </section>
   </main>
 </div>
@@ -196,7 +196,7 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
 async function estado() {
   const e = await enh.estado();
   const html = e.desligado
-    ? `<div class="aviso"><span style="font-size:20px">⚠</span><div style="flex:1"><b>O Enhancer se desligou para proteger o Windows</b><br><small style="color:var(--sub)">${e.desligado.replace(/</g,'&lt;')}</small></div><button class="botao primario" id="btReligar">Ligar de novo</button></div>`
+    ? `<div class="aviso"><span style="font-size:20px">⚠</span><div style="flex:1"><b>O Enhancer se desligou para proteger o Windows</b><br><small style="color:var(--sub)">${e.desligado.replace(/</g,'&lt;')}</small></div><button class="botao primario" id="btReligar">Activar de nuevo</button></div>`
     : e.vigia ? `<div class="aviso ok"><span style="font-size:18px">✓</span><div>A barra está personalizada e as mudanças valem na hora.</div></div>` : '';
   $('#avisoEstado').innerHTML = html; $('#avisoEstado2').innerHTML = html;
   document.querySelectorAll('#btReligar').forEach(b => b.onclick = async () => { await enh.religar(); setTimeout(estado, 1500); });
@@ -213,7 +213,7 @@ const TIPOS = {
   bateria: ['&#xE83F;', 'Bateria', 'Carga e tempo restante'],
   mundial: ['&#xE774;', 'Relógio mundial', 'Hora em outras cidades'],
   nota: ['&#xE70B;', 'Lembrete', 'Um recado seu na tela'],
-  contagem: ['&#xE916;', 'Contagem regressiva', 'Quantos dias faltam para um evento'],
+  contagem: ['&#xE916;', 'Cuenta atrás', 'Quantos dias faltam para um evento'],
   noticias: ['&#xE12A;', 'Notícias', 'As manchetes do g1; clique para abrir'],
   tocando: ['&#xE8D6;', 'Tocando agora', 'Música com capa e botões de tocar/pular'],
   tarefas: ['&#xE73A;', 'Tarefas', 'Lista de afazeres; clique para marcar'],
@@ -229,10 +229,10 @@ function widgetsPainel(cfg) {
   let lista = Array.isArray(cfg.widgets_lista) ? cfg.widgets_lista.filter(t => TIPOS[t]) : ['relogio', 'semana', 'clima', 'cotacoes'];
   const desenhar = () => {
     $('#wAtivos').innerHTML = lista.map((t, i) => `<div class="wlinha"><span class="ic">${TIPOS[t][0]}</span><div class="txt">${TIPOS[t][1]}<small>${TIPOS[t][2]}</small></div>
-      <button class="mini ${i === 0 ? 'off' : ''}" data-a="sobe" data-i="${i}" title="Subir">&#xE70E;</button><button class="mini ${i === lista.length - 1 ? 'off' : ''}" data-a="desce" data-i="${i}" title="Descer">&#xE70D;</button><button class="mini" data-a="tira" data-i="${i}" title="Remover">&#xE711;</button></div>`).join('')
-      || '<div class="wlinha"><div class="txt"><small>Nenhum widget. Adicione abaixo.</small></div></div>';
+      <button class="mini ${i === 0 ? 'off' : ''}" data-a="sobe" data-i="${i}" title="Subir">&#xE70E;</button><button class="mini ${i === lista.length - 1 ? 'off' : ''}" data-a="desce" data-i="${i}" title="Bajar">&#xE70D;</button><button class="mini" data-a="tira" data-i="${i}" title="Eliminar">&#xE711;</button></div>`).join('')
+      || '<div class="wlinha"><div class="txt"><small>No hay widgets. Añade uno a continuación.</small></div></div>';
     const livres = Object.keys(TIPOS).filter(t => !lista.includes(t));
-    $('#wGaleria').innerHTML = livres.map(t => `<div data-t="${t}"><span class="ic">${TIPOS[t][0]}</span><b>${TIPOS[t][1]}</b><small>${TIPOS[t][2]}</small></div>`).join('') || '<span class="nada">Todos os widgets já estão na tela.</span>';
+    $('#wGaleria').innerHTML = livres.map(t => `<div data-t="${t}"><span class="ic">${TIPOS[t][0]}</span><b>${TIPOS[t][1]}</b><small>${TIPOS[t][2]}</small></div>`).join('') || '<span class="nada">Todos los widgets ya están en pantalla.</span>';
     document.querySelectorAll('#wAtivos button').forEach(b => b.onclick = () => {
       const i = +b.dataset.i;
       if (b.dataset.a === 'tira') lista.splice(i, 1);
@@ -315,13 +315,13 @@ function widgetsPainel(cfg) {
     const q = $('#buscaCidade').value.trim(); if (!q) return;
     try {
       const r = await fetch('https://geocoding-api.open-meteo.com/v1/search?count=5&language=pt&name=' + encodeURIComponent(q)).then(r => r.json());
-      $('#cidades').innerHTML = (r.results || []).map((c, i) => `<button class="botao" data-i="${i}">${c.name}${c.admin1 ? ' — ' + c.admin1 : ''}, ${c.country || ''}</button>`).join('') || '<small>Nenhuma cidade encontrada</small>';
+      $('#cidades').innerHTML = (r.results || []).map((c, i) => `<button class="botao" data-i="${i}">${c.name}${c.admin1 ? ' — ' + c.admin1 : ''}, ${c.country || ''}</button>`).join('') || '<small>No se han encontrado ciudades</small>';
       document.querySelectorAll('#cidades button').forEach(b => b.onclick = async () => {
         const c = r.results[b.dataset.i];
         await enh.salvarApp({ cidade: { nome: c.name, lat: c.latitude, lon: c.longitude } });
         $('#cidadeAtual').textContent = 'Atual: ' + c.name; $('#cidades').innerHTML = ''; salvo();
       });
-    } catch { $('#cidades').innerHTML = '<small>Sem internet para buscar agora</small>'; }
+    } catch { $('#cidades').innerHTML = '<small>No hay conexión a Internet para realizar la búsqueda ahora</small>'; }
   };
   widgetsPainel(cfg);
   $('#btBuscar').onclick = buscar; $('#buscaCidade').onkeydown = e => { if (e.key === 'Enter') buscar(); };
