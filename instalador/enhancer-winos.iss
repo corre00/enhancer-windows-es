@@ -38,7 +38,7 @@ Name: "tema"; Description: "Modo oscuro y transparencia"; GroupDescription: "Apa
 Name: "fundo"; Description: "Fondo gaming de Enhancer (16 fondos 4K para elegir desde el panel)"; GroupDescription: "Apariencia:"
 Name: "widgets"; Description: "Widgets en el escritorio (hora, tiempo, cotizaciones y otros; puedes añadir más desde el panel)"; GroupDescription: "Widgets:"
 Name: "iniciar"; Description: "Iniciar con Windows"; GroupDescription: "Otros:"
-Name: "atalho"; Description: "Acceso directo al panel en el escritorio"; GroupDescription: "Outros:"; Flags: unchecked
+Name: "atalho"; Description: "Acceso directo al panel en el escritorio"; GroupDescription: "Otros:"; Flags: unchecked
 
 [Files]
 Source: "{#Raiz}\barra\target\release\enhancer-barra.exe"; DestDir: "{app}\bin"; Flags: ignoreversion
@@ -70,7 +70,7 @@ Type: files; Name: "{app}\bin\enhancer_barra_*.dll"
 
 [Icons]
 Name: "{group}\Enhancer WinOS"; Filename: "{app}\app\node_modules\electron\dist\electron.exe"; Parameters: """{app}\app"" --painel"; IconFilename: "{app}\app\icone.ico"; Comment: "Configuración de Enhancer WinOS"
-Name: "{group}\Voltar ao Windows original"; Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File ""{app}\restaurar.ps1"""; IconFilename: "{app}\app\icone.ico"
+Name: "{group}\Volver a Windows original"; Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File ""{app}\restaurar.ps1"""; IconFilename: "{app}\app\icone.ico"
 Name: "{autodesktop}\Enhancer WinOS"; Filename: "{app}\app\node_modules\electron\dist\electron.exe"; Parameters: """{app}\app"" --painel"; IconFilename: "{app}\app\icone.ico"; Tasks: atalho
 
 [Run]
