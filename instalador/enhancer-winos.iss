@@ -57,6 +57,7 @@ Source: "{#Raiz}\app\notificacoes.html"; DestDir: "{app}\app"; Flags: ignorevers
 Source: "{#Raiz}\app\aparencia-central.js"; DestDir: "{app}\app"; Flags: ignoreversion
 Source: "{#Raiz}\app\tras.ps1"; DestDir: "{app}\app"; Flags: ignoreversion
 Source: "{#Raiz}\app\fundo.ps1"; DestDir: "{app}\app"; Flags: ignoreversion
+Source: "{#Raiz}\app\sistema.ps1"; DestDir: "{app}\app"; Flags: ignoreversion
 Source: "{#Raiz}\app\icone.ico"; DestDir: "{app}\app"; Flags: ignoreversion
 Source: "{#Raiz}\app\icone.png"; DestDir: "{app}\app"; Flags: ignoreversion
 Source: "{#Raiz}\app\node_modules\electron\dist\*"; DestDir: "{app}\app\node_modules\electron\dist"; Flags: ignoreversion recursesubdirs createallsubdirs
