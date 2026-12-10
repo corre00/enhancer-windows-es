@@ -146,11 +146,16 @@ app.whenReady().then(() => {
   // conservando todos los widgets existentes en su orden y sin redistribuirlos.
   if (!cfgInicial.widgets_tres_columnas_v1) {
     cfgInicial.widgets_columnas = 3;
-    if (!Array.isArray(cfgInicial.widgets_columnas_lista)) {
-      const lista = Array.isArray(cfgInicial.widgets_lista) ? cfgInicial.widgets_lista.slice() : ['relogio', 'semana', 'clima', 'cotacoes', 'sistema'];
-      cfgInicial.widgets_columnas_lista = [lista, [], []];
+    const grupos = Array.isArray(cfgInicial.widgets_columnas_lista)
+      ? [0, 1, 2].map(i => Array.isArray(cfgInicial.widgets_columnas_lista[i]) ? cfgInicial.widgets_columnas_lista[i].slice() : [])
+      : [Array.isArray(cfgInicial.widgets_lista) ? cfgInicial.widgets_lista.slice() : ['relogio', 'semana', 'clima', 'cotacoes', 'sistema'], [], []];
+    // Recupera el widget completo de rendimiento si la lista agrupada quedó incompleta.
+    if (!grupos.flat().includes('sistema')) {
+      const cot = grupos[0].indexOf('cotacoes');
+      grupos[0].splice(cot >= 0 ? cot + 1 : grupos[0].length, 0, 'sistema');
     }
-    cfgInicial.widgets_lista = cfgInicial.widgets_columnas_lista.flat();
+    cfgInicial.widgets_columnas_lista = grupos;
+    cfgInicial.widgets_lista = grupos.flat();
     cfgInicial.widgets_tres_columnas_v1 = true;
     fs.writeFileSync(CONFIG, JSON.stringify(cfgInicial, null, 2));
   }
@@ -414,8 +419,8 @@ ipcMain.on('notif:acao', (_e, a, x) => {
 // ================= Widgets: botão direito, edição e dados =================
 const TIPOS_WIDGET = {
   relogio: 'Hora e data', semana: 'Semana', calendario: 'Calendario del mes', clima: 'Clima', cotacoes: 'Cotizaciones',
-  sistema: 'Rendimiento del PC', bateria: 'Bateria', mundial: 'Reloj mundial', nota: 'Lembrete', contagem: 'Cuenta atrás',
-  noticias: 'Noticias', tocando: 'Reproducción actual', tarefas: 'Tarefas', internet: 'Internet',
+  sistema: 'Rendimiento del PC', bateria: 'Bateria', mundial: 'Reloj mundial', nota: 'Recordatorio', contagem: 'Cuenta atrás',
+  noticias: 'Noticias', tocando: 'Reproducción actual', tarefas: 'Tareas', internet: 'Internet',
 };
 const PADRAO_WIDGETS = ['relogio', 'semana', 'clima', 'cotacoes'];
 const columnasConfig = () => {
