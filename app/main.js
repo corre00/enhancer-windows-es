@@ -23,59 +23,29 @@ let widgets, painel;
 function area() {
   const { workArea } = screen.getPrimaryDisplay();
   const c = lerConfig(), W = Math.round(300 * Math.max(.8, Math.min(1.4, +c.widgets_escala || 1)));
-  const x = c.widgets_lado === 'esquerda' ? workArea.x + 14 : workArea.x + workArea.width - W - 14;
-  return { x, y: workArea.y + 14, width: W, height: workArea.height - 28 };
+  const lista = Array.isArray(c.widgets_lista) ? c.widgets_lista : ['relogio', 'semana', 'clima', 'cotacoes'];
+  const columnas = Math.max(1, Math.min(3, Math.min(lista.length || 1, Number(c.widgets_columnas) || 1)));
+  const ancho = Math.min(workArea.width - 28, columnas * W + (columnas - 1) * 10);
+  const x = c.widgets_lado === 'esquerda' ? workArea.x + 14 : workArea.x + workArea.width - ancho - 14;
+  return { x, y: workArea.y + 14, width: ancho, height: workArea.height - 28 };
 }
 
-let reinicioWidgetsPendente = false;
-let widgetsCriadoEm = 0;
-function programarRecuperacaoWidgets(motivo = 'fallo') {
-  if (reinicioWidgetsPendente || lerConfig().widgets === false || app.isQuitting) return;
-  reinicioWidgetsPendente = true;
-  setTimeout(() => {
-    reinicioWidgetsPendente = false;
-    if (app.isQuitting || lerConfig().widgets === false) return;
-    if (widgets && !widgets.isDestroyed()) {
-      try { widgets.destroy(); } catch {}
-    }
-    widgets = null;
-    criarWidgets();
-  }, 1200);
-}
 function criarWidgets() {
-  if (lerConfig().widgets === false || app.isQuitting) return;
-  if (widgets && !widgets.isDestroyed()) return;
+  if (lerConfig().widgets === false) return;
   widgets = new BrowserWindow({
     ...area(),
     frame: false, transparent: true, backgroundColor: '#00000000', roundedCorners: false, thickFrame: false,
     resizable: false, minimizable: false, skipTaskbar: true, hasShadow: false, show: false, alwaysOnTop: true, focusable: false,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false }
   });
-  const actual = widgets;
-  widgetsCriadoEm = Date.now();
-  actual.setIgnoreMouseEvents(true, { forward: true });
-  actual.webContents.on('render-process-gone', (_event, details) => {
-    programarRecuperacaoWidgets('proceso de renderizado terminado: ' + details.reason);
+  widgets.setIgnoreMouseEvents(true, { forward: true });
+  widgets.loadFile('widgets.html');
+  widgets.once('ready-to-show', () => {
+    widgets.showInactive();
+    // Mantiene el comportamiento original de la versión base.
+    setTimeout(() => { widgets.setAlwaysOnTop(false); mandarParaTras(widgets); }, 400);
   });
-  actual.webContents.on('unresponsive', () => programarRecuperacionWidgets('renderizador bloqueado'));
-  actual.webContents.on('did-fail-load', (_event, code, description, url, isMainFrame) => {
-    if (isMainFrame && code !== -3) programarRecuperacionWidgets('fallo al cargar widgets.html');
-  });
-  actual.loadFile('widgets.html');
-  actual.once('ready-to-show', () => {
-    if (actual.isDestroyed()) return;
-    actual.showInactive();
-    // Crea por encima (para la transparencia) y después manda la ventana detrás de las demás.
-    setTimeout(() => {
-      if (actual.isDestroyed()) return;
-      actual.setAlwaysOnTop(false);
-      mandarParaTras(actual);
-    }, 400);
-  });
-  actual.on('closed', () => {
-    if (widgets === actual) widgets = null;
-    if (!app.isQuitting && lerConfig().widgets !== false) programarRecuperacionWidgets('ventana cerrada');
-  });
+  widgets.on('closed', () => { widgets = null; });
 }
 
 function mandarParaTras(win) {
@@ -178,15 +148,10 @@ app.whenReady().then(() => {
     widgets.setBounds(area()); widgets.setSkipTaskbar(true); mandarParaTras(widgets);
   });
   setInterval(() => {
-    if (app.isQuitting || lerConfig().widgets === false) return;
-    // Recupera também a janela se tiver sido destruída ou se o renderizador deixar de responder.
-    if (!widgets || widgets.isDestroyed()) { programarRecuperacionWidgets('ventana ausente'); return; }
-    try {
-      widgets.setSkipTaskbar(true);
-      if (widgets.isMinimized() || !widgets.isVisible()) {
-        widgets.restore(); widgets.showInactive(); widgets.setBounds(area()); mandarParaTras(widgets);
-      }
-    } catch { programarRecuperacionWidgets('error al restaurar la ventana'); }
+    if (!widgets || widgets.isDestroyed()) return;
+    widgets.setSkipTaskbar(true);
+    // El sistema puede minimizar la ventana al reiniciar la barra o al usar Win+D.
+    if (widgets.isMinimized() || !widgets.isVisible()) { widgets.restore(); widgets.showInactive(); widgets.setBounds(area()); mandarParaTras(widgets); }
   }, 3000);
 });
 
