@@ -101,8 +101,8 @@ let notifs = [], abertos = new Set(), tempo, mesVisto = new Date();
 
 function relogio() {
   const d = new Date();
-  $('#hora').textContent = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-  $('#data').textContent = maiuscula(d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }));
+  $('#hora').textContent = d.toLocaleTimeString('es-ES, { hour: '2-digit', minute: '2-digit' });
+  $('#data').textContent = maiuscula(d.toLocaleDateString('es-ES, { weekday: 'long', day: 'numeric', month: 'long' }));
 }
 
 function quando(ms) {
@@ -110,7 +110,7 @@ function quando(ms) {
   if (s < 60) return 'ahora';
   if (s < 3600) return Math.floor(s / 60) + ' min';
   if (s < 86400) return Math.floor(s / 3600) + ' h';
-  const d = new Date(ms); return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+  const d = new Date(ms); return d.toLocaleDateString('es-ES, { day: '2-digit', month: '2-digit' });
 }
 const maiuscula = s => s.charAt(0).toUpperCase() + s.slice(1);
 const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -166,7 +166,7 @@ async function atualizar() {
 
 function calendario() {
   const hoje = new Date(), a = mesVisto.getFullYear(), m = mesVisto.getMonth();
-  $('#mes').textContent = maiuscula(mesVisto.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }));
+  $('#mes').textContent = maiuscula(mesVisto.toLocaleDateString('es-ES, { month: 'long', year: 'numeric' }));
   const ini = new Date(a, m, 1).getDay(), ult = new Date(a, m + 1, 0).getDate(), ultAnt = new Date(a, m, 0).getDate();
   let h = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(d => `<div class="sem">${d}</div>`).join('');
   const total = Math.ceil((ini + ult) / 7) * 7;
