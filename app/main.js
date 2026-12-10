@@ -399,16 +399,16 @@ ipcMain.on('widgets:menu', (_e, tipo) => {
   const c = lerConfig(), lista = listaWidgets(), livres = Object.keys(TIPOS_WIDGET).filter(t => !lista.includes(t));
   const radio = (rot, chave, valor, atual) => ({ label: rot, type: 'radio', checked: atual === valor, click: () => salvarApp({ [chave]: valor }) });
   const m = Menu.buildFromTemplate([
-    { label: 'Editar e mover widgets', click: () => editarWidgets(true) },
-    ...(tipo && TIPOS_WIDGET[tipo] ? [{ label: `Remover "${TIPOS_WIDGET[tipo]}"`, click: () => salvarApp({ widgets_lista: lista.filter(t => t !== tipo) }) }] : []),
-    { label: 'Adicionar widget', enabled: livres.length > 0, submenu: livres.length ? livres.map(t => ({ label: TIPOS_WIDGET[t], click: () => salvarApp({ widgets_lista: [...lista, t] }) })) : [{ label: 'Todos já estão na tela', enabled: false }] },
+    { label: 'Editar y mover widgets', click: () => editarWidgets(true) },
+    ...(tipo && TIPOS_WIDGET[tipo] ? [{ label: `Eliminar "${TIPOS_WIDGET[tipo]}"`, click: () => salvarApp({ widgets_lista: lista.filter(t => t !== tipo) }) }] : []),
+    { label: 'Añadir widget', enabled: livres.length > 0, submenu: livres.length ? livres.map(t => ({ label: TIPOS_WIDGET[t], click: () => salvarApp({ widgets_lista: [...lista, t] }) })) : [{ label: 'Todos están ya en pantalla', enabled: false }] },
     { type: 'separator' },
-    { label: 'Estilo', submenu: [radio('Escuro', 'widgets_estilo', 'escuro', c.widgets_estilo || 'escuro'), radio('Vidro claro', 'widgets_estilo', 'vidro', c.widgets_estilo), radio('Colorido', 'widgets_estilo', 'colorido', c.widgets_estilo)] },
+    { label: 'Estilo', submenu: [radio('Escuro', 'widgets_estilo', 'escuro', c.widgets_estilo || 'escuro'), radio('Cristal claro', 'widgets_estilo', 'vidro', c.widgets_estilo), radio('Colorido', 'widgets_estilo', 'colorido', c.widgets_estilo)] },
     { label: 'Tamanho', submenu: [['Pequeno', .85], ['Normal', 1], ['Grande', 1.2], ['Muito grande', 1.4]].map(([r, v]) => radio(r, 'widgets_escala', v, +(c.widgets_escala || 1))) },
     { label: 'Lado da tela', submenu: [radio('Direita', 'widgets_lado', 'direita', c.widgets_lado || 'direita'), radio('Esquerda', 'widgets_lado', 'esquerda', c.widgets_lado)] },
     { type: 'separator' },
-    { label: 'Mais opções dos widgets…', click: () => { abrirPainel(); setTimeout(() => painel?.webContents.send('painel:ir', 'widgets'), 600); } },
-    { label: 'Esconder todos os widgets', click: () => salvarApp({ widgets: false }) },
+    { label: 'Más opciones de los widgets…', click: () => { abrirPainel(); setTimeout(() => painel?.webContents.send('painel:ir', 'widgets'), 600); } },
+    { label: 'Ocultar todos los widgets', click: () => salvarApp({ widgets: false }) },
   ]);
   m.popup({ window: widgets });
 });
