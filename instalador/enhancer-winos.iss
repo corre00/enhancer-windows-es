@@ -3,7 +3,7 @@
 #define Raiz ".."
 
 [Setup]
-AppId={{6B3F1E7A-2C4D-4E8F-9A10-ENHANCERWINOS}
+AppId={{A7C9E2D1-4B63-48F0-9A25-6D8E1F3B7C40}
 AppName=Enhancer WinOS
 AppVersion={#Versao}
 AppPublisher=Xerife Tech
