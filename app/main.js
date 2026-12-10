@@ -23,8 +23,7 @@ let widgets, painel;
 function area() {
   const { workArea } = screen.getPrimaryDisplay();
   const c = lerConfig(), W = Math.round(300 * Math.max(.8, Math.min(1.4, +c.widgets_escala || 1)));
-  const lista = Array.isArray(c.widgets_lista) ? c.widgets_lista : ['relogio', 'semana', 'clima', 'cotacoes'];
-  const columnas = Math.max(1, Math.min(3, Math.min(lista.length || 1, Number(c.widgets_columnas) || 1)));
+  const columnas = Math.max(1, Math.min(3, Number(c.widgets_columnas) || 1));
   const ancho = Math.min(workArea.width - 28, columnas * W + (columnas - 1) * 10);
   const x = c.widgets_lado === 'esquerda' ? workArea.x + 14 : workArea.x + workArea.width - ancho - 14;
   return { x, y: workArea.y + 14, width: ancho, height: workArea.height - 28 };
@@ -397,11 +396,22 @@ const TIPOS_WIDGET = {
   noticias: 'Notícias', tocando: 'Tocando agora', tarefas: 'Tarefas', internet: 'Internet',
 };
 const PADRAO_WIDGETS = ['relogio', 'semana', 'clima', 'cotacoes'];
-const listaWidgets = () => { const l = lerConfig().widgets_lista; return Array.isArray(l) ? l.filter(t => TIPOS_WIDGET[t]) : PADRAO_WIDGETS.slice(); };
+const columnasConfig = () => {
+  const c = lerConfig();
+  if (Array.isArray(c.widgets_columnas_lista)) return [0,1,2].map(i => Array.isArray(c.widgets_columnas_lista[i]) ? c.widgets_columnas_lista[i].filter(t => TIPOS_WIDGET[t]) : []);
+  const l = Array.isArray(c.widgets_lista) ? c.widgets_lista.filter(t => TIPOS_WIDGET[t]) : PADRAO_WIDGETS.slice();
+  return [l, [], []];
+};
+const listaWidgets = () => columnasConfig().flat();
 
 let editandoWidgets = false;
 ipcMain.on('widgets:mouse', (_e, sobre) => { if (widgets && !widgets.isDestroyed() && !editandoWidgets) widgets.setIgnoreMouseEvents(!sobre, { forward: true }); });
-ipcMain.on('widgets:ordem', (_e, lista) => { if (Array.isArray(lista)) salvarApp({ widgets_lista: lista.filter(t => TIPOS_WIDGET[t]) }); });
+ipcMain.on('widgets:ordem', (_e, dados) => {
+  if (dados && Array.isArray(dados.columnas)) {
+    const grupos = [0,1,2].map(i => Array.isArray(dados.columnas[i]) ? dados.columnas[i].filter(t => TIPOS_WIDGET[t]) : []);
+    salvarApp({ widgets_columnas_lista: grupos, widgets_lista: grupos.flat() });
+  } else if (Array.isArray(dados)) salvarApp({ widgets_lista: dados.filter(t => TIPOS_WIDGET[t]) });
+});
 function editarWidgets(sim) {
   editandoWidgets = sim;
   if (!widgets || widgets.isDestroyed()) return;
@@ -411,12 +421,13 @@ function editarWidgets(sim) {
 }
 ipcMain.on('widgets:editar', (_e, sim) => editarWidgets(!!sim));
 ipcMain.on('widgets:menu', (_e, tipo) => {
-  const c = lerConfig(), lista = listaWidgets(), livres = Object.keys(TIPOS_WIDGET).filter(t => !lista.includes(t));
+  const c = lerConfig(), grupos = columnasConfig(), lista = grupos.flat(), livres = Object.keys(TIPOS_WIDGET).filter(t => !lista.includes(t));
   const radio = (rot, chave, valor, atual) => ({ label: rot, type: 'radio', checked: atual === valor, click: () => salvarApp({ [chave]: valor }) });
+  const guardarGrupos = g => salvarApp({ widgets_columnas_lista: g, widgets_lista: g.flat() });
   const m = Menu.buildFromTemplate([
     { label: 'Editar y mover widgets', click: () => editarWidgets(true) },
-    ...(tipo && TIPOS_WIDGET[tipo] ? [{ label: `Eliminar "${TIPOS_WIDGET[tipo]}"`, click: () => salvarApp({ widgets_lista: lista.filter(t => t !== tipo) }) }] : []),
-    { label: 'Añadir widget', enabled: livres.length > 0, submenu: livres.length ? livres.map(t => ({ label: TIPOS_WIDGET[t], click: () => salvarApp({ widgets_lista: [...lista, t] }) })) : [{ label: 'Todos están ya en pantalla', enabled: false }] },
+    ...(tipo && TIPOS_WIDGET[tipo] ? [{ label: `Eliminar "${TIPOS_WIDGET[tipo]}"`, click: () => guardarGrupos(grupos.map(g => g.filter(t => t !== tipo))) }] : []),
+    { label: 'Añadir widget', enabled: livres.length > 0, submenu: livres.length ? livres.map(t => ({ label: TIPOS_WIDGET[t], click: () => { const g = grupos.map(x => x.slice()); const destino = g.reduce((best,x,i) => x.length < g[best].length ? i : best, 0); g[destino].push(t); guardarGrupos(g); } })) : [{ label: 'Todos están ya en pantalla', enabled: false }] },
     { type: 'separator' },
     { label: 'Estilo', submenu: [radio('Escuro', 'widgets_estilo', 'escuro', c.widgets_estilo || 'escuro'), radio('Cristal claro', 'widgets_estilo', 'vidro', c.widgets_estilo), radio('Colorido', 'widgets_estilo', 'colorido', c.widgets_estilo)] },
     { label: 'Tamanho', submenu: [['Pequeno', .85], ['Normal', 1], ['Grande', 1.2], ['Muito grande', 1.4]].map(([r, v]) => radio(r, 'widgets_escala', v, +(c.widgets_escala || 1))) },
