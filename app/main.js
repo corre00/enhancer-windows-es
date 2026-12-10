@@ -118,6 +118,18 @@ ipcMain.handle('restaurar', async () => {
 });
 
 app.whenReady().then(() => {
+  // Migración única: añade el monitor completo justo debajo de Cotizaciones.
+  const cfgInicial = lerConfig();
+  if (!cfgInicial.sistema_completo_v1) {
+    const lista = Array.isArray(cfgInicial.widgets_lista) ? cfgInicial.widgets_lista.slice() : ['relogio', 'semana', 'clima', 'cotacoes'];
+    const anterior = lista.indexOf('sistema');
+    if (anterior >= 0) lista.splice(anterior, 1);
+    const cot = lista.indexOf('cotacoes');
+    lista.splice(cot >= 0 ? cot + 1 : lista.length, 0, 'sistema');
+    cfgInicial.widgets_lista = lista;
+    cfgInicial.sistema_completo_v1 = true;
+    fs.writeFileSync(CONFIG, JSON.stringify(cfgInicial, null, 2));
+  }
   criarWidgets();
   if (menuLigado()) criarMenu();
   if (centralLigada()) { criarCentral(); criarNotif(); }
