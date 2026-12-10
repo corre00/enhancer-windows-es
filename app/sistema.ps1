@@ -11,8 +11,20 @@ $memLibre = [double]$os.FreePhysicalMemory * 1KB
 $swapTotal = [double]$os.TotalVirtualMemorySize * 1KB
 $swapLibre = [double]$os.FreeVirtualMemory * 1KB
 $temps = @()
+$cpuTemp = $null
+$gpuTemp = $null
 Get-CimInstance -Namespace root/wmi -ClassName MSAcpi_ThermalZoneTemperature | ForEach-Object {
   if ($_.CurrentTemperature -gt 0) { $temps += [math]::Round(($_.CurrentTemperature / 10) - 273.15,1) }
+}
+# Si está instalado LibreHardwareMonitor u OpenHardwareMonitor, aprovechar sus sensores.
+foreach ($ns in @('root/LibreHardwareMonitor','root/OpenHardwareMonitor')) {
+  $sensors = @(Get-CimInstance -Namespace $ns -ClassName Sensor)
+  foreach ($sensor in $sensors) {
+    if ($sensor.SensorType -eq 'Temperature' -and $null -ne $sensor.Value) {
+      if ($sensor.Name -match 'CPU Package|CPU Core|Tctl|CPU Die') { $cpuTemp = [math]::Max([double]$cpuTemp,[double]$sensor.Value) }
+      if ($sensor.Name -match 'GPU Core|GPU Temperature|Hot Spot') { $gpuTemp = [math]::Max([double]$gpuTemp,[double]$sensor.Value) }
+    }
+  }
 }
 $gpuPct = $null
 $gpuMem = $null
@@ -45,7 +57,7 @@ $result = [pscustomobject]@{
   host=$env:COMPUTERNAME; os=$os.Caption; version=$os.Version; arch=$env:PROCESSOR_ARCHITECTURE
   uptime=$up; cpu=$cpuPct; cores=$cores; cpuName=((Get-CimInstance Win32_Processor | Select-Object -First 1).Name)
   memUsed=($memTotal-$memLibre); memTotal=$memTotal; swapUsed=($swapTotal-$swapLibre); swapTotal=$swapTotal
-  temps=$temps; gpuNames=$gpuNames; gpu=$gpuPct; gpuMem=$gpuMem; gpuMemTotal=$gpuMemTotal
+  temps=$temps; cpuTemp=$cpuTemp; gpuTemp=$gpuTemp; gpuNames=$gpuNames; gpu=$gpuPct; gpuMem=$gpuMem; gpuMemTotal=$gpuMemTotal
   disks=$disks; processes=$procs; networkName=$adapter; networkBps=if ($net.Count) { [double]$net[0].CookedValue } else { 0 }
 }
 $result | ConvertTo-Json -Depth 5 -Compress
