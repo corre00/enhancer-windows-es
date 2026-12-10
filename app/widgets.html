@@ -6,7 +6,7 @@
 <title>Enhancer · Widgets</title>
 <style>
 html,body{margin:0;background:transparent;overflow:hidden;color:#fff;font-family:"Segoe UI Variable Text","Segoe UI",sans-serif;user-select:none}
-.col{display:grid;grid-template-columns:repeat(var(--columnas,1),minmax(0,1fr));align-content:start;gap:10px;min-width:0}.col>.g{min-width:0}
+.col{display:grid;grid-template-columns:repeat(var(--columnas,1),300px);align-content:start;justify-content:end;gap:10px;min-width:0}.col>.g{min-width:0;width:100%;box-sizing:border-box}
 .g{background:rgba(14,16,34,.68);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:14px 16px;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:entra .4s cubic-bezier(.2,.9,.25,1) both}
 @keyframes entra{from{opacity:0;transform:translateY(10px) scale(.97)}}
 body.vidro .g{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28);text-shadow:0 1px 3px rgba(0,0,0,.35)}
