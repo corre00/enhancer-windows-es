@@ -66,7 +66,7 @@
         <div class="quad fixo" id="projetar" style="--cor:#14b8a6"><div class="bola ic">&#xE7F4;</div>Proyectar</div>
       </div>
       <div>
-        <div class="quad fixo" id="suspender" style="--cor:#0ea5e9"><div class="bola ic">&#xE7E8;</div >Suspender</div>
+        <div class="quad fixo" id="suspender" style="--cor:#0ea5e9"><div class="bola ic">&#xE7E8;</div>Suspender</div>
         <div class="quad fixo" id="bloquear" style="--cor:#eab308"><div class="bola ic">&#xE72E;</div>Bloquear</div>
       </div>
     </div>
@@ -121,7 +121,7 @@ function mostrar(e) {
   Object.assign(est, e);
   if ('wifi' in e) { liga('wifi', est.wifi); $('#rede').textContent = est.wifi === null ? 'Sem Wi‑Fi' : est.wifi ? (est.rede || 'Sem rede') : 'Desligado'; }
   if ('bluetooth' in e) liga('bluetooth', est.bluetooth, 'Ligado', 'Desligado', '#btTxt');
-  if ('escuro' in e) liga('escuro', est.escuro, 'Ativado', 'Desativado', '#escTxt');
+  if ('escuro' in e) liga('escuro', est.escuro, 'Activado', 'Desactivado', '#escTxt');
   if ('desempenho' in e) { liga('desempenho', est.desempenho); $('#desempenho').style.display = est.desempenho === null ? 'none' : ''; }
   if ('aviao' in e) liga('aviao', est.aviao);
   if ('naoperturbe' in e) liga('naoperturbe', est.naoperturbe);
