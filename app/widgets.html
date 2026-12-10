@@ -86,7 +86,7 @@ const MOEDAS = { USD: ['Dólar', 2], EUR: ['Euro', 2], GBP: ['Libra', 2], ARS: [
 let cfg = {};
 const timers = [];
 
-// cada widget: html inicial + função que atualiza (e de quanto em quanto tempo)
+// Cada widget: HTML inicial y función de actualización (con su intervalo).
 const W = {
   relogio: { html: () => '<div class="hora" id="hora">--:--</div><div class="data" id="data"></div>', cada: 1000, rodar() {
     const n = new Date();
@@ -215,7 +215,7 @@ const W = {
     const r = await window.enh.internet();
     if (!r.online) { $('netMs').textContent = 'Off'; $('netTxt').textContent = 'Sin conexión a Internet'; return; }
     $('netMs').textContent = r.ms + ' ms';
-    $('netTxt').textContent = r.ms < 60 ? 'Conexão excelente' : r.ms < 150 ? 'Conexão boa' : r.ms < 400 ? 'Conexão lenta' : 'Conexão muito lenta';
+    $('netTxt').textContent = r.ms < 60 ? 'Conexión excelente' : r.ms < 150 ? 'Buena conexión' : r.ms < 400 ? 'Conexión lenta' : 'Conexión muy lenta';
   } },
 };
 
@@ -231,7 +231,7 @@ function montar() {
   ligarEdicao();
 }
 
-// ---- botão direito e mouse: a janela só "pega" o mouse em cima de um widget ----
+// ---- Clic derecho y ratón: la ventana solo captura el ratón sobre un widget ----
 let sobre = false;
 addEventListener('mousemove', e => {
   const agora = editando || !!e.target.closest('.g');
@@ -240,7 +240,7 @@ addEventListener('mousemove', e => {
 addEventListener('mouseleave', () => { if (sobre && !editando) { sobre = false; window.enh.widgetsMouse(false); } });
 addEventListener('contextmenu', e => { e.preventDefault(); const g = e.target.closest('.g'); window.enh.widgetsMenu(g ? g.dataset.t : null); });
 
-// ---- modo edição: arrastar para mudar a ordem, X para remover ----
+// ---- Modo de edición: arrastrar para cambiar el orden; X para eliminar ----
 let pegando = null;
 function ligarEdicao() {
   document.querySelectorAll('.g[data-t]').forEach(g => {
