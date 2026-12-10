@@ -23,7 +23,7 @@ let widgets, painel;
 function area() {
   const { workArea } = screen.getPrimaryDisplay();
   const c = lerConfig(), W = Math.round(300 * Math.max(.8, Math.min(1.4, +c.widgets_escala || 1)));
-  const columnas = Math.max(1, Math.min(3, Number(c.widgets_columnas) || 1));
+  const columnas = Math.max(1, Math.min(3, Number(c.widgets_columnas) || 3));
   const ancho = Math.min(workArea.width - 28, columnas * W + (columnas - 1) * 10);
   const x = c.widgets_lado === 'esquerda' ? workArea.x + 14 : workArea.x + workArea.width - ancho - 14;
   return { x, y: workArea.y + 14, width: ancho, height: workArea.height - 28 };
@@ -123,13 +123,35 @@ app.whenReady().then(() => {
   // Migración única: añade el monitor completo justo debajo de Cotizaciones.
   const cfgInicial = lerConfig();
   if (!cfgInicial.sistema_completo_v1) {
-    const lista = Array.isArray(cfgInicial.widgets_lista) ? cfgInicial.widgets_lista.slice() : ['relogio', 'semana', 'clima', 'cotacoes'];
-    const anterior = lista.indexOf('sistema');
-    if (anterior >= 0) lista.splice(anterior, 1);
-    const cot = lista.indexOf('cotacoes');
-    lista.splice(cot >= 0 ? cot + 1 : lista.length, 0, 'sistema');
-    cfgInicial.widgets_lista = lista;
+    if (Array.isArray(cfgInicial.widgets_columnas_lista)) {
+      const grupos = [0, 1, 2].map(i => Array.isArray(cfgInicial.widgets_columnas_lista[i]) ? cfgInicial.widgets_columnas_lista[i].slice() : []);
+      if (!grupos.flat().includes('sistema')) {
+        const cot = grupos[0].indexOf('cotacoes');
+        grupos[0].splice(cot >= 0 ? cot + 1 : grupos[0].length, 0, 'sistema');
+      }
+      cfgInicial.widgets_columnas_lista = grupos;
+      cfgInicial.widgets_lista = grupos.flat();
+    } else {
+      const lista = Array.isArray(cfgInicial.widgets_lista) ? cfgInicial.widgets_lista.slice() : ['relogio', 'semana', 'clima', 'cotacoes'];
+      if (!lista.includes('sistema')) {
+        const cot = lista.indexOf('cotacoes');
+        lista.splice(cot >= 0 ? cot + 1 : lista.length, 0, 'sistema');
+      }
+      cfgInicial.widgets_lista = lista;
+    }
     cfgInicial.sistema_completo_v1 = true;
+    fs.writeFileSync(CONFIG, JSON.stringify(cfgInicial, null, 2));
+  }
+  // La versión española habilita las tres columnas de forma predeterminada,
+  // conservando todos los widgets existentes en su orden y sin redistribuirlos.
+  if (!cfgInicial.widgets_tres_columnas_v1) {
+    cfgInicial.widgets_columnas = 3;
+    if (!Array.isArray(cfgInicial.widgets_columnas_lista)) {
+      const lista = Array.isArray(cfgInicial.widgets_lista) ? cfgInicial.widgets_lista.slice() : ['relogio', 'semana', 'clima', 'cotacoes', 'sistema'];
+      cfgInicial.widgets_columnas_lista = [lista, [], []];
+    }
+    cfgInicial.widgets_lista = cfgInicial.widgets_columnas_lista.flat();
+    cfgInicial.widgets_tres_columnas_v1 = true;
     fs.writeFileSync(CONFIG, JSON.stringify(cfgInicial, null, 2));
   }
   criarWidgets();
@@ -391,9 +413,9 @@ ipcMain.on('notif:acao', (_e, a, x) => {
 
 // ================= Widgets: botão direito, edição e dados =================
 const TIPOS_WIDGET = {
-  relogio: 'Hora e data', semana: 'Semana', calendario: 'Calendário do mês', clima: 'Clima', cotacoes: 'Cotações',
-  sistema: 'Desempenho do PC', bateria: 'Bateria', mundial: 'Relógio mundial', nota: 'Lembrete', contagem: 'Contagem regressiva',
-  noticias: 'Notícias', tocando: 'Tocando agora', tarefas: 'Tarefas', internet: 'Internet',
+  relogio: 'Hora e data', semana: 'Semana', calendario: 'Calendario del mes', clima: 'Clima', cotacoes: 'Cotizaciones',
+  sistema: 'Rendimiento del PC', bateria: 'Bateria', mundial: 'Reloj mundial', nota: 'Lembrete', contagem: 'Cuenta atrás',
+  noticias: 'Noticias', tocando: 'Reproducción actual', tarefas: 'Tarefas', internet: 'Internet',
 };
 const PADRAO_WIDGETS = ['relogio', 'semana', 'clima', 'cotacoes'];
 const columnasConfig = () => {
@@ -427,11 +449,11 @@ ipcMain.on('widgets:menu', (_e, tipo) => {
   const m = Menu.buildFromTemplate([
     { label: 'Editar y mover widgets', click: () => editarWidgets(true) },
     ...(tipo && TIPOS_WIDGET[tipo] ? [{ label: `Eliminar "${TIPOS_WIDGET[tipo]}"`, click: () => guardarGrupos(grupos.map(g => g.filter(t => t !== tipo))) }] : []),
-    { label: 'Añadir widget', enabled: livres.length > 0, submenu: livres.length ? livres.map(t => ({ label: TIPOS_WIDGET[t], click: () => { const g = grupos.map(x => x.slice()); const destino = g.reduce((best,x,i) => x.length < g[best].length ? i : best, 0); g[destino].push(t); guardarGrupos(g); } })) : [{ label: 'Todos están ya en pantalla', enabled: false }] },
+    { label: 'Añadir widget a…', enabled: livres.length > 0, submenu: livres.length ? [0, 1, 2].map(ci => ({ label: 'Columna ' + (ci + 1), submenu: livres.map(t => ({ label: TIPOS_WIDGET[t], click: () => { const g = grupos.map(x => x.slice()); g[ci].push(t); guardarGrupos(g); } })) })) : [{ label: 'Todos los widgets ya están en pantalla', enabled: false }] },
     { type: 'separator' },
-    { label: 'Estilo', submenu: [radio('Escuro', 'widgets_estilo', 'escuro', c.widgets_estilo || 'escuro'), radio('Cristal claro', 'widgets_estilo', 'vidro', c.widgets_estilo), radio('Colorido', 'widgets_estilo', 'colorido', c.widgets_estilo)] },
+    { label: 'Estilo', submenu: [radio('Oscuro', 'widgets_estilo', 'escuro', c.widgets_estilo || 'escuro'), radio('Cristal claro', 'widgets_estilo', 'vidro', c.widgets_estilo), radio('Colorido', 'widgets_estilo', 'colorido', c.widgets_estilo)] },
     { label: 'Tamanho', submenu: [['Pequeno', .85], ['Normal', 1], ['Grande', 1.2], ['Muito grande', 1.4]].map(([r, v]) => radio(r, 'widgets_escala', v, +(c.widgets_escala || 1))) },
-    { label: 'Lado da tela', submenu: [radio('Direita', 'widgets_lado', 'direita', c.widgets_lado || 'direita'), radio('Esquerda', 'widgets_lado', 'esquerda', c.widgets_lado)] },
+    { label: 'Lado da tela', submenu: [radio('Derecha', 'widgets_lado', 'direita', c.widgets_lado || 'direita'), radio('Izquierda', 'widgets_lado', 'esquerda', c.widgets_lado)] },
     { type: 'separator' },
     { label: 'Más opciones de los widgets…', click: () => { abrirPainel(); setTimeout(() => painel?.webContents.send('painel:ir', 'widgets'), 600); } },
     { label: 'Ocultar todos los widgets', click: () => salvarApp({ widgets: false }) },
