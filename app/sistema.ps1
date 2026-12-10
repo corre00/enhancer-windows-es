@@ -1,10 +1,10 @@
 $ErrorActionPreference = 'SilentlyContinue'
-$cpu = @(Get-Counter '\Processor(*)\% Processor Time' -ErrorAction SilentlyContinue | Select-Object -ExpandProperty CounterSamples)
-$cores = @($cpu | Where-Object { $_.InstanceName -ne '_total' } | ForEach-Object {
-  [math]::Round([math]::Max(0,[math]::Min(100,$_.CookedValue)))
+$cpu = @(Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor)
+$cores = @($cpu | Where-Object { $_.Name -ne '_Total' } | Sort-Object { [int]$_.Name } | ForEach-Object {
+  [math]::Round([math]::Max(0,[math]::Min(100,[double]$_.PercentProcessorTime)))
 })
-$cpuTotal = ($cpu | Where-Object { $_.InstanceName -eq '_total' } | Select-Object -First 1)
-$cpuPct = if ($cpuTotal) { [math]::Round([math]::Max(0,[math]::Min(100,$cpuTotal.CookedValue))) } else { 0 }
+$cpuTotal = ($cpu | Where-Object { $_.Name -eq '_Total' } | Select-Object -First 1)
+$cpuPct = if ($cpuTotal) { [math]::Round([math]::Max(0,[math]::Min(100,[double]$cpuTotal.PercentProcessorTime))) } else { 0 }
 $os = Get-CimInstance Win32_OperatingSystem
 $memTotal = [double]$os.TotalVisibleMemorySize * 1KB
 $memLibre = [double]$os.FreePhysicalMemory * 1KB
@@ -48,16 +48,16 @@ $disks = @(Get-CimInstance Win32_LogicalDisk -Filter 'DriveType=3' | ForEach-Obj
 $procs = @(Get-Process | Sort-Object CPU -Descending | Select-Object -First 4 | ForEach-Object {
   [pscustomobject]@{ name=$_.ProcessName; cpu=if ($_.CPU) { [math]::Round($_.CPU,1) } else { 0 }; ram=[double]$_.WorkingSet64 }
 })
-$netRows = @(Get-Counter '\Network Interface(*)\Bytes Total/sec' -ErrorAction SilentlyContinue | Select-Object -ExpandProperty CounterSamples)
-$net = @($netRows | Where-Object { $_.InstanceName -notmatch 'Loopback|isatap|teredo' } | Sort-Object CookedValue -Descending | Select-Object -First 1)
+$netRows = @(Get-CimInstance Win32_PerfFormattedData_Tcpip_NetworkInterface)
+$net = @($netRows | Where-Object { $_.Name -notmatch 'Loopback|isatap|teredo' } | Sort-Object BytesTotalPersec -Descending | Select-Object -First 1)
 $adapter = $null
-if ($net.Count) { $adapter = $net[0].InstanceName }
+if ($net.Count) { $adapter = $net[0].Name }
 $up = [int]([DateTimeOffset]::Now - $os.LastBootUpTime).TotalSeconds
 $result = [pscustomobject]@{
   host=$env:COMPUTERNAME; os=$os.Caption; version=$os.Version; arch=$env:PROCESSOR_ARCHITECTURE
   uptime=$up; cpu=$cpuPct; cores=$cores; cpuName=((Get-CimInstance Win32_Processor | Select-Object -First 1).Name)
   memUsed=($memTotal-$memLibre); memTotal=$memTotal; swapUsed=($swapTotal-$swapLibre); swapTotal=$swapTotal
   temps=$temps; cpuTemp=$cpuTemp; gpuTemp=$gpuTemp; gpuNames=$gpuNames; gpu=$gpuPct; gpuMem=$gpuMem; gpuMemTotal=$gpuMemTotal
-  disks=$disks; processes=$procs; networkName=$adapter; networkBps=if ($net.Count) { [double]$net[0].CookedValue } else { 0 }
+  disks=$disks; processes=$procs; networkName=$adapter; networkBps=if ($net.Count) { [double]$net[0].BytesTotalPersec } else { 0 }
 }
 $result | ConvertTo-Json -Depth 5 -Compress
