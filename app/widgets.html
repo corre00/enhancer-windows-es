@@ -164,7 +164,7 @@ const W = {
       $('sysCpuName').textContent = s.cpuName || '';
       $('cpuN').textContent = pct(s.cpu) + '%'; bar('cpuB', s.cpu);
       $('sysCores').innerHTML = (s.cores || []).map((v,i) => '<div><span>Núcleo ' + (i+1) + '</span><b>' + pct(v) + '%</b><i><em style="width:' + pct(v) + '%"></em></i></div>').join('');
-      $('sysCpuTemp').textContent = s.temps && s.temps.length ? 'Temperatura del sensor: ' + Math.max(...s.temps).toFixed(1).replace('.', ',') + ' °C' : 'Temperatura CPU: sensor no disponible en Windows';
+      $('sysCpuTemp').textContent = s.cpuTemp != null ? 'Temperatura CPU: ' + Number(s.cpuTemp).toFixed(1).replace('.', ',') + ' °C' : s.temps && s.temps.length ? 'Temperatura del sensor: ' + Math.max(...s.temps).toFixed(1).replace('.', ',') + ' °C' : 'Temperatura CPU: sensor no disponible';
       const mp = s.memTotal ? pct(s.memUsed / s.memTotal * 100) : 0;
       $('memN').textContent = gb(s.memUsed) + ' / ' + gb(s.memTotal) + ' · ' + mp + '%'; bar('memB', mp);
       $('sysSwap').textContent = 'Memoria virtual: ' + gb(s.swapUsed) + ' / ' + gb(s.swapTotal);
@@ -172,7 +172,7 @@ const W = {
       $('sysGpuName').textContent = (s.gpuNames || []).join(' · ') || 'Adaptador gráfico no identificado';
       bar('sysGpuB', s.gpu);
       $('sysGpuMem').textContent = s.gpuMem == null ? 'Memoria gráfica: lectura no disponible' : 'VRAM: ' + gb(s.gpuMem) + (s.gpuMemTotal ? ' / ' + gb(s.gpuMemTotal) : '');
-      $('sysGpuTemp').textContent = 'Temperatura GPU: puede requerir controlador o sensor compatible';
+      $('sysGpuTemp').textContent = s.gpuTemp != null ? 'Temperatura GPU: ' + Number(s.gpuTemp).toFixed(1).replace('.', ',') + ' °C' : 'Temperatura GPU: sensor no disponible';
       $('sysDisks').innerHTML = (s.disks || []).map(d => '<div class="sysrow"><span>' + esc(d.name) + (d.label ? ' · ' + esc(d.label) : '') + '</span><b>' + gb(d.used) + ' / ' + gb(d.total) + ' · ' + pct(d.pct) + '%</b></div><div class="medidor"><div class="b"><i style="width:' + pct(d.pct) + '%"></i></div></div>').join('') || '<div class="sub">Sin datos de discos</div>';
       $('sysProcs').innerHTML = (s.processes || []).map(p => '<div class="sysrow"><span>' + esc(p.name) + '</span><b>' + gb(p.ram) + '</b></div>').join('') || '<div class="sub">Sin datos de procesos</div>';
       $('sysNetName').textContent = s.networkName || '';
