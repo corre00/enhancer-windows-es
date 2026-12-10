@@ -130,7 +130,7 @@ function desenhar() {
     const ic = a.icone ? `<div class="icone img" style="background-image:url(data:image/png;base64,${a.icone})"></div>` : `<div class="icone" style="background:${corApp(a.app)}">${esc((a.app || '?')[0].toUpperCase())}</div>`;
     return `<div class="grupo ${pilha ? 'pilha' : ''}" data-g="${esc(k)}">
       <div class="gcab"><span class="nome">${esc(a.app || 'Aplicación')}</span>${itens.length > 1 ? `<span>${itens.length}</span>` : ''}<span class="x ic" data-limpa="${esc(k)}" title="Borrar">&#xE711;</span></div>
-      ${itens.map((n, i) => `<div class="cartao ${i ? '' : 'c1'}" data-id="${n.id}" data-aumid="${esc(n.aumid)}">${ic}<div class="corpo"><div class="linha-t"><b>${esc(n.titulo || n.app)}</b><span>${quando(n.quando)}</span></div>${n.texto ? `<div class="texto">${esc(n.texto)}</div>` : ''}</div><span class="fx ic" title="Remover">&#xE711;</span></div>`).join('')}
+      ${itens.map((n, i) => `<div class="cartao ${i ? '' : 'c1'}" data-id="${n.id}" data-aumid="${esc(n.aumid)}">${ic}<div class="corpo"><div class="linha-t"><b>${esc(n.titulo || n.app)}</b><span>${quando(n.quando)}</span></div>${n.texto ? `<div class="texto">${esc(n.texto)}</div>` : ''}</div><span class="fx ic" title="Eliminar">&#xE711;</span></div>`).join('')}
       ${pilha ? `<div class="mais">+${itens.length - 1} de ${esc(a.app)} · haz clic para ver</div>` : ''}
     </div>`;
   }).join('');
@@ -156,7 +156,7 @@ async function atualizar() {
   const r = await enh.centralCmd({ c: 'notificacoes' });
   if (!r || r.erro) return;
   if (r.acesso && r.acesso !== 'Allowed') {
-    $('#lista').innerHTML = `<div class="aviso">Para mostrar aquí tus notificaciones, permite el acceso en <b>Configurações › Privacidade › Notificaciones</b> e deixe o Enhancer WinOS (PowerShell) ligado.</div>`;
+    $('#lista').innerHTML = `<div class="aviso">Para mostrar aquí tus notificaciones, permite el acceso en <b>Configuración › Privacidad › Notificaciones</b> y mantén Enhancer WinOS (PowerShell) en ejecución.</div>`;
     return;
   }
   const novo = JSON.stringify((r.lista || []).map(n => n.id));
