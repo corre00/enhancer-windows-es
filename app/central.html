@@ -111,7 +111,7 @@ const $ = s => document.querySelector(s);
 let est = {};
 let mexendo = { volume: 0, brilho: 0 };
 
-const liga = (id, v, txtOn = 'Ligado', txtOff = 'Desligado', txtEl) => {
+const liga = (id, v, txtOn = 'Activado', txtOff = 'Desactivado', txtEl) => {
   const el = $('#' + id); el.style.display = v === null || v === undefined ? (id === 'desempenho' ? 'none' : '') : '';
   el.classList.toggle('ligado', !!v);
   if (txtEl) $(txtEl).textContent = v === null || v === undefined ? 'Indisponível' : v ? txtOn : txtOff;
@@ -119,8 +119,8 @@ const liga = (id, v, txtOn = 'Ligado', txtOff = 'Desligado', txtEl) => {
 
 function mostrar(e) {
   Object.assign(est, e);
-  if ('wifi' in e) { liga('wifi', est.wifi); $('#rede').textContent = est.wifi === null ? 'Sem Wi‑Fi' : est.wifi ? (est.rede || 'Sem rede') : 'Desligado'; }
-  if ('bluetooth' in e) liga('bluetooth', est.bluetooth, 'Ligado', 'Desligado', '#btTxt');
+  if ('wifi' in e) { liga('wifi', est.wifi); $('#rede').textContent = est.wifi === null ? 'Sem Wi‑Fi' : est.wifi ? (est.rede || 'Sem rede') : 'Desactivado'; }
+  if ('bluetooth' in e) liga('bluetooth', est.bluetooth, 'Activado', 'Desactivado', '#btTxt');
   if ('escuro' in e) liga('escuro', est.escuro, 'Activado', 'Desactivado', '#escTxt');
   if ('desempenho' in e) { liga('desempenho', est.desempenho); $('#desempenho').style.display = est.desempenho === null ? 'none' : ''; }
   if ('aviao' in e) liga('aviao', est.aviao);
