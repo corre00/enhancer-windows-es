@@ -434,18 +434,24 @@ ipcMain.handle('internet', async () => {
 ipcMain.handle('tocando', () => pedir({ c: 'tocando' }));
 ipcMain.handle('midia', (_e, v) => pedir({ c: 'midia', v }));
 
-// ---- dados do PC para o widget "Sistema" ----
-let cpuAntes = os.cpus();
-ipcMain.handle('sistema', () => {
-  const agora = os.cpus();
-  let ocupado = 0, total = 0;
-  agora.forEach((c, i) => {
-    const a = cpuAntes[i]?.times || c.times, t = c.times;
-    const tot = (t.user + t.nice + t.sys + t.idle + t.irq) - (a.user + a.nice + a.sys + a.idle + a.irq);
-    total += tot; ocupado += tot - (t.idle - a.idle);
+// ---- datos ampliados del PC para el widget "Sistema" ----
+ipcMain.handle('sistema', async () => {
+  return new Promise(resolve => {
+    execFile('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-File', path.join(__dirname, 'sistema.ps1')],
+      { windowsHide: true, timeout: 12000, maxBuffer: 2 * 1024 * 1024, encoding: 'utf8' }, (err, salida) => {
+        try {
+          const s = JSON.parse((salida || '').trim());
+          if (!s || typeof s.cpu !== 'number') throw new Error('Telemetría incompleta');
+          resolve(s);
+        } catch {
+          const total = os.totalmem(), libre = os.freemem();
+          resolve({ host: os.hostname(), os: 'Windows', version: '', arch: process.arch, uptime: os.uptime(),
+            cpu: 0, cores: [], cpuName: '', memUsed: total-libre, memTotal: total,
+            swapUsed: 0, swapTotal: 0, temps: [], gpuNames: [], gpu: null, gpuMem: null,
+            gpuMemTotal: null, disks: [], processes: [], networkName: '', networkBps: 0, error: true });
+        }
+      });
   });
-  cpuAntes = agora;
-  return { cpu: total ? Math.round(ocupado / total * 100) : 0, memUsada: os.totalmem() - os.freemem(), memTotal: os.totalmem(), ligadoHa: os.uptime() };
 });
 
 app.on('window-all-closed', () => app.quit());
