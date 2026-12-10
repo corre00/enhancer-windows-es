@@ -285,11 +285,11 @@ function widgetsPainel(cfg) {
   const fundos = await enh.fundos();
   const PACOTES = [
     { nome: 'Neon Gamer', sub: 'Negro con neón y barra oscura', chaves: ['guerreiro', 'gamer', 'neon'], vidro: 'cor', cor: '#111111', estilo: 'escuro', menu: 'escuro' },
-    { nome: 'Synthwave', sub: 'Ciudad de neón y widgets coloridos', chaves: ['synthwave', 'cyberpunk'], vidro: 'cor', cor: '#a21caf', estilo: 'colorido', menu: 'escuro' },
+    { nome: 'Synthwave', sub: 'Ciudad de neón y widgets de colores', chaves: ['synthwave', 'cyberpunk'], vidro: 'cor', cor: '#a21caf', estilo: 'colorido', menu: 'escuro' },
     { nome: 'Astronauta', sub: 'Visor rosa y cian, cristal oscuro', chaves: ['astronauta-visor', 'astronauta'], vidro: 'cor', cor: '#1e1b4b', estilo: 'vidro', menu: 'escuro' },
-    { nome: 'Galaxy Púrpura', sub: 'Cristal púrpura y widgets de cristal', chaves: ['roxo', 'vidro', 'fita', 'cromo', 'ametista'], vidro: 'cor', cor: '#6d28d9', estilo: 'vidro', menu: 'desfocado' },
-    { nome: 'Atardecer', sub: 'Naranja cálido y widgets coloridos', chaves: ['por-do-sol', 'sol', 'lava', 'citrico', 'coral'], vidro: 'cor', cor: '#ea580c', estilo: 'colorido', menu: 'desfocado' },
-    { nome: 'Mecha Verde', sub: 'Robô com neon verde, estilo gamer', chaves: ['robo-mecha-verde', 'ninja-katana-verde'], vidro: 'cor', cor: '#16a34a', estilo: 'vidro', menu: 'desfocado' },
+    { nome: 'Galaxy Púrpura', sub: 'Cristal púrpura y widgets con efecto cristal', chaves: ['roxo', 'vidro', 'fita', 'cromo', 'ametista'], vidro: 'cor', cor: '#6d28d9', estilo: 'vidro', menu: 'desfocado' },
+    { nome: 'Atardecer', sub: 'Naranja cálido y widgets de colores', chaves: ['por-do-sol', 'sol', 'lava', 'citrico', 'coral'], vidro: 'cor', cor: '#ea580c', estilo: 'colorido', menu: 'desfocado' },
+    { nome: 'Mecha Verde', sub: 'Robot con neón verde, estilo gamer', chaves: ['robo-mecha-verde', 'ninja-katana-verde'], vidro: 'cor', cor: '#16a34a', estilo: 'vidro', menu: 'desfocado' },
     { nome: 'Windows clássico', sub: 'Material original de la barra', chaves: [], vidro: 'windows', cor: barra.cor_vidro, estilo: 'escuro', menu: 'desfocado' },
   ];
   const fundoDo = p => p.chaves.map(k => fundos.find(f => f.nome.includes(k))).find(Boolean);
@@ -301,7 +301,25 @@ function widgetsPainel(cfg) {
     if (f) await enh.aplicarFundo(f.nome);
     salvo();
   });
-  $('#fundos').innerHTML = fundos.map(f => `<div data-n="${f.nome}" style="background-image:url('${f.arquivo}')"><span>${f.nome.replace(/-/g, ' ')}</span></div>`).join('');
+  const NOMBRES_FONDOS = {
+    'cidade-cyberpunk-chuva': 'Ciudad cyberpunk bajo la lluvia',
+    'cidade-synthwave': 'Ciudad synthwave',
+    'fita-vidro-3d': 'Cinta de cristal 3D',
+    'gamer-astronauta-visor': 'Astronauta con visor',
+    'gamer-astronauta': 'Astronauta',
+    'gamer-guerreiro-cyberpunk': 'Guerrero cyberpunk',
+    'gamer-ninja-katana-verde': 'Ninja con katana verde',
+    'gamer-ninja-neon': 'Ninja de neón',
+    'gamer-piloto-capacete': 'Piloto con casco',
+    'gamer-robo-mecha-verde': 'Robot mecha verde',
+    'gamer-robo-mecha': 'Robot mecha',
+    'gamer-samurai-cyber': 'Samurái cyberpunk',
+    'lava-dourada': 'Lava dorada',
+    'metal-liquido-cromado': 'Metal líquido cromado',
+    'ondas-3d-azul': 'Ondas azules 3D',
+    'trilhas-neon': 'Estelas de neón'
+  };
+  $('#fundos').innerHTML = fundos.map(f => `<div data-n="${f.nome}" style="background-image:url('${f.arquivo}')"><span>${NOMBRES_FONDOS[f.nome] || f.nome.replace(/-/g, ' ')}</span></div>`).join('');
   document.querySelectorAll('#fundos div').forEach(d => d.onclick = async () => {
     document.querySelectorAll('#fundos div').forEach(x => x.classList.toggle('sel', x === d));
     await enh.aplicarFundo(d.dataset.n); salvo();
