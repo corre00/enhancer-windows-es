@@ -122,7 +122,7 @@
 <script>
 const $ = s => document.querySelector(s);
 let apps = new Map();     // id -> {n, id, ic}
-let ordem = [];           // itens: "id" ou {pasta, nome, itens: [id]}
+let ordem = [];           // elementos: "id" ou {pasta, nome, itens: [id]}
 let pagina = 0, porPagina = 35, colunas = 7;
 let arrasto = null;       // {de: 'grade'|'pasta', idx, pastaIdx}
 let pastaAberta = -1;
@@ -262,7 +262,7 @@ $('#pasta').ondragover = e => { if (arrasto?.de === 'pasta' && !e.target.closest
 $('#nomeCarpeta').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
 
 // busca
-const AJUSTES = [['Wi-Fi e rede', 'ms-settings:network-wifi'], ['Bluetooth e dispositivos', 'ms-settings:bluetooth'], ['Tela e resolução', 'ms-settings:display'], ['Som', 'ms-settings:sound'],
+const AJUSTES = [['Wi-Fi y red', 'ms-settings:network-wifi'], ['Bluetooth e dispositivos', 'ms-settings:bluetooth'], ['Pantalla y resolución', 'ms-settings:display'], ['Sonido', 'ms-settings:sound'],
   ['Notificaciones', 'ms-settings:notifications'], ['Energía y batería', 'ms-settings:powersleep'], ['Almacenamiento', 'ms-settings:storagesense'], ['Personalización', 'ms-settings:personalization'],
   ['Fondo de pantalla', 'ms-settings:personalization-background'], ['Colores y tema oscuro', 'ms-settings:colors'], ['Barra de tareas', 'ms-settings:taskbar'], ['Aplicaciones instaladas', 'ms-settings:appsfeatures'],
   ['Aplicativos padrão', 'ms-settings:defaultapps'], ['Inicialização de apps', 'ms-settings:startupapps'], ['Contas', 'ms-settings:yourinfo'], ['Data e hora', 'ms-settings:dateandtime'],
@@ -305,9 +305,9 @@ function buscar() {
   if (v !== null) extra.appendChild(linha('&#xE8EF;', '= ' + v.toLocaleString('pt-BR', { maximumFractionDigits: 10 }), 'Calculadora · haz clic para copiar', () => { navigator.clipboard.writeText(String(v)); aviso('Resultado copiado'); }));
   res.slice(0, 24).forEach(a => r.appendChild(elItem(a.id, -1, 'busca')));
   const aj = AJUSTES.filter(([n]) => norm(n).includes(q)).slice(0, 4);
-  aj.forEach(([n, u]) => extra.appendChild(linha('&#xE713;', n, 'Configuración do Windows', () => { enh.menuAcao('ajuste', u); fechar(); })));
+  aj.forEach(([n, u]) => extra.appendChild(linha('&#xE713;', n, 'Configuración de Windows', () => { enh.menuAcao('ajuste', u); fechar(); })));
   const arq = recentes.filter(n => norm(n).includes(q)).slice(0, 5);
-  arq.forEach(n => extra.appendChild(linha('&#xE8A5;', n, 'Arquivo recente', () => { enh.menuAcao('arquivo', n); fechar(); })));
+  arq.forEach(n => extra.appendChild(linha('&#xE8A5;', n, 'Archivo reciente', () => { enh.menuAcao('arquivo', n); fechar(); })));
   extra.appendChild(linha('&#xE721;', `Buscar "${bruto}" en el PC`, 'Búsqueda de Windows', () => enh.menuAcao('pesquisar', bruto)));
   if (!res.length && v === null && !aj.length && !arq.length) r.innerHTML = `<div class="vazio">No se han encontrado aplicaciones.</div>`;
   r.appendChild(extra);
@@ -380,12 +380,12 @@ const PRINCIPAIS = [/^(explorador de arquivos|file explorer)$/, /^microsoft edge
   /^microsoft store$/, /^(bloco de notas|notepad)$/, /^(calculadora|calculator)$/, /^(fotos|photos)$/, /^(ferramenta de captura|snipping tool)$/,
   /^terminal$/, /^whatsapp/, /^telegram/, /^spotify/, /^(outlook|outlook \(new\))$/, /^word$/, /^excel$/, /^powerpoint$/, /^steam$/, /^(claude|chatgpt|copilot)$/];
 const CATEGORIAS = [
-  ['Internet e conversas', /edge|chrome|firefox|opera|brave|vivaldi|whatsapp|telegram|discord|teams|zoom|skype|outlook|e-?mail|correio|thunderbird|torrent|anydesk|teamviewer|area de trabalho remota|remote desktop|assistencia rapida|quick assist|messenger|instagram|tiktok|slack|navegador|browser/],
+  ['Internet y comunicación', /edge|chrome|firefox|opera|brave|vivaldi|whatsapp|telegram|discord|teams|zoom|skype|outlook|e-?mail|correio|thunderbird|torrent|anydesk|teamviewer|area de trabalho remota|remote desktop|assistencia rapida|quick assist|messenger|instagram|tiktok|slack|navegador|browser/],
   ['Escritório', /\bword\b|excel|powerpoint|onenote|office|\baccess\b|publisher|bloco de notas|notepad|autoadesiva|sticky|calculadora|libreoffice|pdf|acrobat|\bto ?do\b|calendario|wps|evernote|notion|obsidian|planilha|documento/],
   ['Fotos, vídeo e música', /fotos|photos|camera|paint|clipchamp|media player|reprodutor|spotify|vlc|gravador|recorder|musica|music|groove|filmes|dolby|realtek|audio|\bobs\b|capcut|photoshop|gimp|audacity|davinci|premiere|kdenlive|handbrake|player|video|imagem|shotcut|krita|inkscape|blender|captura|snip/],
   ['Jogos', /xbox|steam|epic games|\bgame|jogo|minecraft|roblox|riot|battle\.net|ea app|ubisoft|\bgog\b|solitaire|paciencia|emulador|retroarch|fliperama/],
   ['Programação e IA', /terminal|\bgit\b|git |python|visual studio|vs ?code|\bcode\b|wsl|ubuntu|debian|linux|ollama|claude|chatgpt|copilot|node|android studio|java|command ?palette|paleta de comandos|docker|postman|cursor|lm studio|jupyter|github/],
-  ['Utilitários', /configura|settings|painel de controle|control panel|executar|\brun\b|ferramentas administrativas|administrative|seguranca|security|backup|explorador|explorer|lenovo|dashboard|apple|powertoys|7-?zip|winrar|relogio|clock|alarme|click to do|dicas|tips|ajuda|get help|feedback|central|driver|nvidia|amd|intel|ccleaner|store|loja|clima|weather|mapas|maps|telefone|phone|link|xerife|introducao|get started|enhancer|voltar ao windows|acao com um clique/],
+  ['Utilidades', /configura|settings|painel de controle|control panel|executar|\brun\b|ferramentas administrativas|administrative|seguranca|security|backup|explorador|explorer|lenovo|dashboard|apple|powertoys|7-?zip|winrar|relogio|clock|alarme|click to do|dicas|tips|ajuda|get help|feedback|central|driver|nvidia|amd|intel|ccleaner|store|loja|clima|weather|mapas|maps|telefone|phone|link|xerife|introducao|get started|enhancer|voltar ao windows|acao com um clique/],
 ];
 const tecnico = a => /^(Microsoft\.AutoGenerated|\{(1AC14E77|D65231B0|F38BF404)[0-9A-F-]*\}\\)/i.test(a.id) && !/enhancer|windows original|\bgit\b|python|idle|ubuntu|debian|wsl|node/i.test(a.n);
 const principal = a => PRINCIPAIS.findIndex(r => r.test(norm(a.n)));
@@ -410,11 +410,11 @@ $('#btOrganizar').onclick = () => { ordem = organizar([...apps.values()]); salva
 
 // ---------- aparência do menu (botão direito no fundo) ----------
 const ESTILOS = {
-  vidro:     { nome: 'Vidro claro', blur: 26, escuro: 5, veu: 8, sat: 140 },
+  vidro:     { nome: 'Cristal claro', blur: 26, escuro: 5, veu: 8, sat: 140 },
   desfocado: { nome: 'Desfocado', blur: 42, escuro: 22, veu: 38, sat: 135 },
   escuro:    { nome: 'Escuro elegante', blur: 38, escuro: 38, veu: 40, sat: 150 },
   nitido:    { nome: 'Nítido', blur: 0, escuro: 30, veu: 25, sat: 100 },
-  preto:     { nome: 'Bem escuro', blur: 42, escuro: 60, veu: 60, sat: 120 },
+  preto:     { nome: 'Muy oscuro', blur: 42, escuro: 60, veu: 60, sat: 120 },
 };
 let ap = { ...ESTILOS.desfocado, escala: 100, estilo: 'desfocado' };
 function aplicarAparencia() {
