@@ -457,7 +457,7 @@ ipcMain.on('widgets:menu', (_e, tipo) => {
     { label: 'Añadir widget a…', enabled: livres.length > 0, submenu: livres.length ? [0, 1, 2].map(ci => ({ label: 'Columna ' + (ci + 1), submenu: livres.map(t => ({ label: TIPOS_WIDGET[t], click: () => { const g = grupos.map(x => x.slice()); g[ci].push(t); guardarGrupos(g); } })) })) : [{ label: 'Todos los widgets ya están en pantalla', enabled: false }] },
     { type: 'separator' },
     { label: 'Estilo', submenu: [radio('Oscuro', 'widgets_estilo', 'escuro', c.widgets_estilo || 'escuro'), radio('Cristal claro', 'widgets_estilo', 'vidro', c.widgets_estilo), radio('Colorido', 'widgets_estilo', 'colorido', c.widgets_estilo)] },
-    { label: 'Tamanho', submenu: [['Pequeno', .85], ['Normal', 1], ['Grande', 1.2], ['Muito grande', 1.4]].map(([r, v]) => radio(r, 'widgets_escala', v, +(c.widgets_escala || 1))) },
+    { label: 'Tamaño', submenu: [['Pequeño', .85], ['Normal', 1], ['Grande', 1.2], ['Muy grande', 1.4]].map(([r, v]) => radio(r, 'widgets_escala', v, +(c.widgets_escala || 1))) },
     { label: 'Lado de la pantalla', submenu: [radio('Derecha', 'widgets_lado', 'direita', c.widgets_lado || 'direita'), radio('Izquierda', 'widgets_lado', 'esquerda', c.widgets_lado)] },
     { type: 'separator' },
     { label: 'Más opciones de los widgets…', click: () => { abrirPainel(); setTimeout(() => painel?.webContents.send('painel:ir', 'widgets'), 600); } },
