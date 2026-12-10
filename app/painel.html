@@ -202,22 +202,22 @@ async function estado() {
   document.querySelectorAll('#btReligar').forEach(b => b.onclick = async () => { await enh.religar(); setTimeout(estado, 1500); });
 }
 
-// ---------- widgets: adicionar, ordenar, personalizar ----------
+// ---------- Widgets: añadir, ordenar y personalizar ----------
 const TIPOS = {
-  relogio: ['&#xE121;', 'Hora e data', 'Relógio grande com o dia'],
-  semana: ['&#xE787;', 'Semana', 'Os 7 dias e o número da semana'],
+  relogio: ['&#xE121;', 'Hora y fecha', 'Reloj grande con el día'],
+  semana: ['&#xE787;', 'Semana', 'Los 7 días y el número de la semana'],
   calendario: ['&#xE8BF;', 'Calendário do mês', 'O mês inteiro com hoje marcado'],
-  clima: ['&#xE706;', 'Clima', 'Temperatura agora e nas próximas horas'],
-  cotacoes: ['&#xE8C7;', 'Cotações', 'Dólar, euro, bitcoin e outras'],
+  clima: ['&#xE706;', 'Tiempo', 'Temperatura actual y de las próximas horas'],
+  cotacoes: ['&#xE8C7;', 'Cotizaciones', 'Dólar, euro, bitcoin y otras'],
   sistema: ['&#xE9D9;', 'Rendimiento del PC', 'Uso do processador e da memória'],
-  bateria: ['&#xE83F;', 'Bateria', 'Carga e tempo restante'],
-  mundial: ['&#xE774;', 'Relógio mundial', 'Hora em outras cidades'],
-  nota: ['&#xE70B;', 'Lembrete', 'Um recado seu na tela'],
+  bateria: ['&#xE83F;', 'Batería', 'Carga y tiempo restante'],
+  mundial: ['&#xE774;', 'Reloj mundial', 'Hora en otras ciudades'],
+  nota: ['&#xE70B;', 'Recordatorio', 'Un aviso personal en la pantalla'],
   contagem: ['&#xE916;', 'Cuenta atrás', 'Quantos dias faltam para um evento'],
   noticias: ['&#xE12A;', 'Noticias', 'Titulares de G1; haz clic para abrir'],
-  tocando: ['&#xE8D6;', 'Tocando agora', 'Música com capa e botões de tocar/pular'],
+  tocando: ['&#xE8D6;', 'Reproducción actual', 'Música con carátula y controles de reproducción'],
   tarefas: ['&#xE73A;', 'Tarefas', 'Lista de tareas; haz clic para marcarlas'],
-  internet: ['&#xE701;', 'Internet', 'Se a conexão está boa (tempo de resposta)'],
+  internet: ['&#xE701;', 'Internet', 'Estado de la conexión (tiempo de respuesta)'],
 };
 const MOEDAS = { USD: 'Dólar', EUR: 'Euro', GBP: 'Libra', ARS: 'Peso argentino', JPY: 'Iene', CAD: 'Dólar canadense', CHF: 'Franco suíço', CNY: 'Yuan', BTC: 'Bitcoin', ETH: 'Ethereum' };
 const FUSOS = [['Nova York', 'America/New_York'], ['Los Angeles', 'America/Los_Angeles'], ['Londres', 'Europe/London'], ['Lisboa', 'Europe/Lisbon'], ['Paris', 'Europe/Paris'],
