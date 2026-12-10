@@ -148,7 +148,7 @@
       <div class="item"><span class="ic">&#xE9CA;</span><div class="txt">Mostrar widgets en el escritorio<small>Se sitúan junto al borde de la pantalla, detrás de las ventanas</small></div><span class="estado-chave"></span><label class="chave"><input type="checkbox" id="widgetsLiga"><i></i></label></div>
       <h2>Apariencia de los widgets</h2>
       <div class="item"><span class="ic">&#xE790;</span><div class="txt">Estilo</div>
-        <select id="wEstilo"><option value="escuro">Escuro</option><option value="vidro">Cristal claro</option><option value="colorido">Colorido</option></select></div>
+        <select id="wEstilo"><option value="escuro">Oscuro</option><option value="vidro">Cristal claro</option><option value="colorido">Colorido</option></select></div>
       <div class="item"><span class="ic">&#xE740;</span><div class="txt">Tamaño</div><input type="range" min="0.8" max="1.4" step="0.05" id="wEscala"><span class="valor" id="wEscalaV"></span></div>
       <div class="item"><span class="ic">&#xE8AB;</span><div class="txt">Lado de la pantalla</div>
         <select id="wLado"><option value="direita">Direita</option><option value="esquerda">Esquerda</option></select></div>
@@ -226,7 +226,7 @@ let tApp;
 const salvarApp = (m, rapido) => { clearTimeout(tApp); tApp = setTimeout(async () => { await enh.salvarApp(m); salvo(); }, rapido ? 0 : 350); };
 
 function widgetsPainel(cfg) {
-  let lista = Array.isArray(cfg.widgets_lista) ? cfg.widgets_lista.filter(t => TIPOS[t]) : ['relogio', 'semana', 'clima', 'cotacoes'];
+  let lista = Array.isArray(cfg.widgets_lista) ? cfg.widgets_lista.filter(t => TIPOS[t]) : ['reloj', 'semana', 'clima', 'cotacoes'];
   const desenhar = () => {
     $('#wAtivos').innerHTML = lista.map((t, i) => `<div class="wlinha"><span class="ic">${TIPOS[t][0]}</span><div class="txt">${TIPOS[t][1]}<small>${TIPOS[t][2]}</small></div>
       <button class="mini ${i === 0 ? 'off' : ''}" data-a="sobe" data-i="${i}" title="Subir">&#xE70E;</button><button class="mini ${i === lista.length - 1 ? 'off' : ''}" data-a="desce" data-i="${i}" title="Bajar">&#xE70D;</button><button class="mini" data-a="tira" data-i="${i}" title="Eliminar">&#xE711;</button></div>`).join('')
@@ -284,13 +284,13 @@ function widgetsPainel(cfg) {
   pintarCores();
   const fundos = await enh.fundos();
   const PACOTES = [
-    { nome: 'Neon Gamer', sub: 'Preto com neon, barra escura', chaves: ['guerreiro', 'gamer', 'neon'], vidro: 'cor', cor: '#111111', estilo: 'escuro', menu: 'escuro' },
-    { nome: 'Synthwave', sub: 'Cidade neon, widgets coloridos', chaves: ['synthwave', 'cyberpunk'], vidro: 'cor', cor: '#a21caf', estilo: 'colorido', menu: 'escuro' },
-    { nome: 'Astronauta', sub: 'Visor rosa e ciano, vidro escuro', chaves: ['astronauta-visor', 'astronauta'], vidro: 'cor', cor: '#1e1b4b', estilo: 'vidro', menu: 'escuro' },
-    { nome: 'Galaxy Roxo', sub: 'Vidro roxo e widgets de vidro', chaves: ['roxo', 'vidro', 'fita', 'cromo', 'ametista'], vidro: 'cor', cor: '#6d28d9', estilo: 'vidro', menu: 'desfocado' },
-    { nome: 'Pôr do sol', sub: 'Laranja quente, widgets coloridos', chaves: ['por-do-sol', 'sol', 'lava', 'citrico', 'coral'], vidro: 'cor', cor: '#ea580c', estilo: 'colorido', menu: 'desfocado' },
+    { nome: 'Neon Gamer', sub: 'Negro con neón y barra oscura', chaves: ['guerreiro', 'gamer', 'neon'], vidro: 'cor', cor: '#111111', estilo: 'escuro', menu: 'escuro' },
+    { nome: 'Synthwave', sub: 'Ciudad de neón y widgets coloridos', chaves: ['synthwave', 'cyberpunk'], vidro: 'cor', cor: '#a21caf', estilo: 'colorido', menu: 'escuro' },
+    { nome: 'Astronauta', sub: 'Visor rosa y cian, cristal oscuro', chaves: ['astronauta-visor', 'astronauta'], vidro: 'cor', cor: '#1e1b4b', estilo: 'vidro', menu: 'escuro' },
+    { nome: 'Galaxy Púrpura', sub: 'Cristal púrpura y widgets de cristal', chaves: ['roxo', 'vidro', 'fita', 'cromo', 'ametista'], vidro: 'cor', cor: '#6d28d9', estilo: 'vidro', menu: 'desfocado' },
+    { nome: 'Atardecer', sub: 'Naranja cálido y widgets coloridos', chaves: ['por-do-sol', 'sol', 'lava', 'citrico', 'coral'], vidro: 'cor', cor: '#ea580c', estilo: 'colorido', menu: 'desfocado' },
     { nome: 'Mecha Verde', sub: 'Robô com neon verde, estilo gamer', chaves: ['robo-mecha-verde', 'ninja-katana-verde'], vidro: 'cor', cor: '#16a34a', estilo: 'vidro', menu: 'desfocado' },
-    { nome: 'Windows clássico', sub: 'Material original da barra', chaves: [], vidro: 'windows', cor: barra.cor_vidro, estilo: 'escuro', menu: 'desfocado' },
+    { nome: 'Windows clássico', sub: 'Material original de la barra', chaves: [], vidro: 'windows', cor: barra.cor_vidro, estilo: 'escuro', menu: 'desfocado' },
   ];
   const fundoDo = p => p.chaves.map(k => fundos.find(f => f.nome.includes(k))).find(Boolean);
   $('#pacotes').innerHTML = PACOTES.map((p, i) => { const f = fundoDo(p); return `<div data-i="${i}"><div class="img" style="${f ? `background-image:url('${f.arquivo}')` : 'background:linear-gradient(135deg,#1f2937,#111827)'}"><i style="background:${p.vidro === 'cor' ? p.cor : 'rgba(255,255,255,.25)'}"></i></div><b>${p.nome}</b><small>${p.sub}</small></div>`; }).join('');
@@ -321,7 +321,7 @@ function widgetsPainel(cfg) {
         await enh.salvarApp({ cidade: { nome: c.name, lat: c.latitude, lon: c.longitude } });
         $('#cidadeAtual').textContent = 'Atual: ' + c.name; $('#cidades').innerHTML = ''; salvo();
       });
-    } catch { $('#cidades').innerHTML = '<small>No hay conexión a Internet para realizar la búsqueda ahora</small>'; }
+    } catch { $('#cidades').innerHTML = '<small>No hay conexión a Internet para realizar la búsqueda en este momento</small>'; }
   };
   widgetsPainel(cfg);
   $('#btBuscar').onclick = buscar; $('#buscaCidade').onkeydown = e => { if (e.key === 'Enter') buscar(); };
