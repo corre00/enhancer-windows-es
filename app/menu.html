@@ -122,7 +122,7 @@
 <script>
 const $ = s => document.querySelector(s);
 let apps = new Map();     // id -> {n, id, ic}
-let ordem = [];           // elementos: "id" ou {pasta, nome, itens: [id]}
+let ordem = [];           // elementos: "id" o {pasta, nome, itens: [id]}
 let pagina = 0, porPagina = 35, colunas = 7;
 let arrasto = null;       // {de: 'grade'|'pasta', idx, pastaIdx}
 let pastaAberta = -1;
@@ -265,7 +265,7 @@ $('#nomeCarpeta').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
 const AJUSTES = [['Wi-Fi y red', 'ms-settings:network-wifi'], ['Bluetooth e dispositivos', 'ms-settings:bluetooth'], ['Pantalla y resolución', 'ms-settings:display'], ['Sonido', 'ms-settings:sound'],
   ['Notificaciones', 'ms-settings:notifications'], ['Energía y batería', 'ms-settings:powersleep'], ['Almacenamiento', 'ms-settings:storagesense'], ['Personalización', 'ms-settings:personalization'],
   ['Fondo de pantalla', 'ms-settings:personalization-background'], ['Colores y tema oscuro', 'ms-settings:colors'], ['Barra de tareas', 'ms-settings:taskbar'], ['Aplicaciones instaladas', 'ms-settings:appsfeatures'],
-  ['Aplicativos padrão', 'ms-settings:defaultapps'], ['Inicialização de apps', 'ms-settings:startupapps'], ['Contas', 'ms-settings:yourinfo'], ['Data e hora', 'ms-settings:dateandtime'],
+  ['Aplicaciones predeterminadas', 'ms-settings:defaultapps'], ['Aplicaciones de inicio', 'ms-settings:startupapps'], ['Contas', 'ms-settings:yourinfo'], ['Fecha y hora', 'ms-settings:dateandtime'],
   ['Idioma e teclado', 'ms-settings:regionlanguage'], ['Jogos e modo de jogo', 'ms-settings:gaming-gamemode'], ['Acessibilidade', 'ms-settings:easeofaccess'], ['Privacidade', 'ms-settings:privacy'],
   ['Windows Update', 'ms-settings:windowsupdate'], ['Seguridad de Windows', 'ms-settings:windowsdefender'], ['Impressoras', 'ms-settings:printers'], ['Mouse', 'ms-settings:mousetouchpad'],
   ['Luz noturna', 'ms-settings:nightlight'], ['Projetar', 'ms-settings:project'], ['Sobre o PC', 'ms-settings:about'], ['VPN', 'ms-settings:network-vpn'], ['Modo avião', 'ms-settings:network-airplanemode']];
@@ -326,7 +326,7 @@ addEventListener('keydown', e => {
   if (e.key.length === 1 && !e.ctrlKey && !e.altKey && document.activeElement !== $('#busca') && document.activeElement !== $('#nomeCarpeta')) $('#busca').focus();
 });
 
-// menu do botão direito
+// Menú contextual (clic derecho)
 function menuCtx(e, id) {
   e.preventDefault();
   const c = $('#ctx');
@@ -351,7 +351,7 @@ function desenharUsados() {
 function fechar() { enh.menuFechar(); }
 let tSalvar; function salvar() { clearTimeout(tSalvar); tSalvar = setTimeout(() => enh.menuSalvar({ v: 2, ordem, uso }), 300); }
 
-// juntar a ordem salva com os apps instalados agora
+// Combinar el orden guardado con las aplicaciones instaladas actualmente
 function montar(lista, salvo) {
   apps = new Map(lista.map(a => [a.id, a]));
   const usados = new Set();
@@ -363,7 +363,7 @@ function montar(lista, salvo) {
   const novos = lista.filter(a => !usados.has(a.id));
   // layout antigo (sem categorias) ou primeira vez: organiza tudo por categoria
   if (!salvo?.ordem?.length || salvo.v !== 2) { ordem = organizar(lista); salvar(); return; }
-  // apps instalados depois: entram na pasta da categoria deles (se ela existir)
+  // Las aplicaciones instaladas después se añaden a su carpeta de categoría, si existe
   for (const a of novos) {
     const cat = categoria(a);
     const pasta = cat && o.find(x => typeof x !== 'string' && x.cat === cat);
@@ -382,7 +382,7 @@ const PRINCIPAIS = [/^(explorador de arquivos|file explorer)$/, /^microsoft edge
 const CATEGORIAS = [
   ['Internet y comunicación', /edge|chrome|firefox|opera|brave|vivaldi|whatsapp|telegram|discord|teams|zoom|skype|outlook|e-?mail|correio|thunderbird|torrent|anydesk|teamviewer|area de trabalho remota|remote desktop|assistencia rapida|quick assist|messenger|instagram|tiktok|slack|navegador|browser/],
   ['Escritório', /\bword\b|excel|powerpoint|onenote|office|\baccess\b|publisher|bloco de notas|notepad|autoadesiva|sticky|calculadora|libreoffice|pdf|acrobat|\bto ?do\b|calendario|wps|evernote|notion|obsidian|planilha|documento/],
-  ['Fotos, vídeo e música', /fotos|photos|camera|paint|clipchamp|media player|reprodutor|spotify|vlc|gravador|recorder|musica|music|groove|filmes|dolby|realtek|audio|\bobs\b|capcut|photoshop|gimp|audacity|davinci|premiere|kdenlive|handbrake|player|video|imagem|shotcut|krita|inkscape|blender|captura|snip/],
+  ['Fotos, vídeo y música', /fotos|photos|camera|paint|clipchamp|media player|reprodutor|spotify|vlc|gravador|recorder|musica|music|groove|filmes|dolby|realtek|audio|\bobs\b|capcut|photoshop|gimp|audacity|davinci|premiere|kdenlive|handbrake|player|video|imagem|shotcut|krita|inkscape|blender|captura|snip/],
   ['Jogos', /xbox|steam|epic games|\bgame|jogo|minecraft|roblox|riot|battle\.net|ea app|ubisoft|\bgog\b|solitaire|paciencia|emulador|retroarch|fliperama/],
   ['Programação e IA', /terminal|\bgit\b|git |python|visual studio|vs ?code|\bcode\b|wsl|ubuntu|debian|linux|ollama|claude|chatgpt|copilot|node|android studio|java|command ?palette|paleta de comandos|docker|postman|cursor|lm studio|jupyter|github/],
   ['Utilidades', /configura|settings|painel de controle|control panel|executar|\brun\b|ferramentas administrativas|administrative|seguranca|security|backup|explorador|explorer|lenovo|dashboard|apple|powertoys|7-?zip|winrar|relogio|clock|alarme|click to do|dicas|tips|ajuda|get help|feedback|central|driver|nvidia|amd|intel|ccleaner|store|loja|clima|weather|mapas|maps|telefone|phone|link|xerife|introducao|get started|enhancer|voltar ao windows|acao com um clique/],
@@ -406,9 +406,9 @@ function organizar(lista) {
   return [...fora.map(a => a.id), ...soltos, ...pastas];
 }
 function aviso(txt) { const a = $('#aviso'); a.textContent = txt; a.classList.add('mostra'); clearTimeout(a._t); a._t = setTimeout(() => a.classList.remove('mostra'), 2200); }
-$('#btOrganizar').onclick = () => { ordem = organizar([...apps.values()]); salvar(); pagina = 0; desenhar(true); aviso('Apps organizados por categoria'); };
+$('#btOrganizar').onclick = () => { ordem = organizar([...apps.values()]); salvar(); pagina = 0; desenhar(true); aviso('Aplicaciones organizadas por categoría'); };
 
-// ---------- aparência do menu (botão direito no fundo) ----------
+// ---------- Apariencia del menú (clic derecho en el fondo) ----------
 const ESTILOS = {
   vidro:     { nome: 'Cristal claro', blur: 26, escuro: 5, veu: 8, sat: 140 },
   desfocado: { nome: 'Desfocado', blur: 42, escuro: 22, veu: 38, sat: 135 },
