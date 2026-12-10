@@ -227,7 +227,7 @@ const salvarApp = (m, rapido) => { clearTimeout(tApp); tApp = setTimeout(async (
 function widgetsPainel(cfg) {
   let columnas = Array.isArray(cfg.widgets_columnas_lista)
     ? [0,1,2].map(i => Array.isArray(cfg.widgets_columnas_lista[i]) ? cfg.widgets_columnas_lista[i].filter(t => TIPOS[t]) : [])
-    : [Array.isArray(cfg.widgets_lista) ? cfg.widgets_lista.filter(t => TIPOS[t]) : ['relogio','semana','clima','cotacoes'], [], []];
+    : (() => { const lista = Array.isArray(cfg.widgets_lista) ? cfg.widgets_lista.filter(t => TIPOS[t]) : ['relogio','semana','clima','cotacoes']; const n = Math.max(1,Math.min(3,Number(cfg.widgets_columnas)||1)), grupos=[[],[],[]]; lista.forEach((t,i)=>grupos[i%n].push(t)); return grupos; })();
   const guardar = () => salvarApp({ widgets_columnas_lista: columnas, widgets_lista: columnas.flat() }, true);
   const dibujar = () => {
     const usados = columnas.flat();
