@@ -418,7 +418,7 @@ ipcMain.on('notif:acao', (_e, a, x) => {
 
 // ================= Widgets: botão direito, edição e dados =================
 const TIPOS_WIDGET = {
-  relogio: 'Hora e data', semana: 'Semana', calendario: 'Calendario del mes', clima: 'Clima', cotacoes: 'Cotizaciones',
+  relogio: 'Hora y fecha', semana: 'Semana', calendario: 'Calendario del mes', clima: 'Clima', cotacoes: 'Cotizaciones',
   sistema: 'Rendimiento del PC', bateria: 'Bateria', mundial: 'Reloj mundial', nota: 'Recordatorio', contagem: 'Cuenta atrás',
   noticias: 'Noticias', tocando: 'Reproducción actual', tarefas: 'Tareas', internet: 'Internet',
 };
@@ -458,7 +458,7 @@ ipcMain.on('widgets:menu', (_e, tipo) => {
     { type: 'separator' },
     { label: 'Estilo', submenu: [radio('Oscuro', 'widgets_estilo', 'escuro', c.widgets_estilo || 'escuro'), radio('Cristal claro', 'widgets_estilo', 'vidro', c.widgets_estilo), radio('Colorido', 'widgets_estilo', 'colorido', c.widgets_estilo)] },
     { label: 'Tamanho', submenu: [['Pequeno', .85], ['Normal', 1], ['Grande', 1.2], ['Muito grande', 1.4]].map(([r, v]) => radio(r, 'widgets_escala', v, +(c.widgets_escala || 1))) },
-    { label: 'Lado da tela', submenu: [radio('Derecha', 'widgets_lado', 'direita', c.widgets_lado || 'direita'), radio('Izquierda', 'widgets_lado', 'esquerda', c.widgets_lado)] },
+    { label: 'Lado de la pantalla', submenu: [radio('Derecha', 'widgets_lado', 'direita', c.widgets_lado || 'direita'), radio('Izquierda', 'widgets_lado', 'esquerda', c.widgets_lado)] },
     { type: 'separator' },
     { label: 'Más opciones de los widgets…', click: () => { abrirPainel(); setTimeout(() => painel?.webContents.send('painel:ir', 'widgets'), 600); } },
     { label: 'Ocultar todos los widgets', click: () => salvarApp({ widgets: false }) },
