@@ -1,0 +1,79 @@
+name: Compilar instalador Windows (español)
+
+on:
+  push:
+    branches:
+      - desarrollo-es-5
+    paths:
+      - "app/**"
+      - "barra/**"
+      - "fundos/**"
+      - "instalador/**"
+      - "*.ps1"
+      - ".github/workflows/build-windows-es.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Instalar dependencias de Electron
+        working-directory: app
+        run: npm ci
+
+      - name: Comprobar sintaxis JavaScript
+        shell: pwsh
+        run: |
+          Get-ChildItem app -Filter *.js | ForEach-Object {
+            node --check $_.FullName
+            if ($LASTEXITCODE -ne 0) { throw "Error de sintaxis en $($_.Name)" }
+          }
+
+      - name: Comprobar scripts PowerShell
+        shell: pwsh
+        run: |
+          $files = @("aplicar.ps1", "restaurar.ps1") + (Get-ChildItem app -Filter *.ps1 | ForEach-Object { $_.FullName })
+          foreach ($file in $files) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $file), [ref]$tokens, [ref]$errors) | Out-Null
+            if ($errors.Count -gt 0) { $errors | ForEach-Object { Write-Error $_ }; throw "Error de sintaxis PowerShell en $file" }
+          }
+
+      - name: Compilar módulo nativo Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Compilar ejecutables de la barra
+        run: cargo build --release --manifest-path barra/Cargo.toml
+
+      - name: Instalar Inno Setup
+        run: choco install innosetup --yes --no-progress
+
+      - name: Compilar instalador
+        shell: pwsh
+        run: |
+          $iscc = "$env:ProgramFiles(x86)\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) { throw "No se encuentra Inno Setup: $iscc" }
+          & $iscc instalador\enhancer-winos.iss
+          if ($LASTEXITCODE -ne 0) { throw "Falló la compilación del instalador" }
+
+      - name: Publicar instalador de prueba
+        uses: actions/upload-artifact@v4
+        with:
+          name: Enhancer-WinOS-Espanol-prueba
+          path: dist/Enhancer-WinOS-*-Instalador.exe
+          if-no-files-found: error
+          retention-days: 30
