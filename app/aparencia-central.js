@@ -3,7 +3,7 @@
 (() => {
   const ESTILOS = {
     vidro:    { nome: 'Cristal',     efeito: 'acrilico', tom: '#0d0f1c', opac: 22, blocos: 9,  borda: 10 },
-    escuro:   { nome: 'Escuro',    efeito: 'acrilico', tom: '#07070c', opac: 68, blocos: 7,  borda: 8 },
+    escuro:   { nome: 'Oscuro',    efeito: 'acrilico', tom: '#07070c', opac: 68, blocos: 7,  borda: 8 },
     mica:     { nome: 'Suave',     efeito: 'mica',     tom: '#0d0f1c', opac: 12, blocos: 8,  borda: 9 },
     colorido: { nome: 'Colorido',  efeito: 'acrilico', tom: '#3b0764', opac: 48, blocos: 10, borda: 14 },
     solido:   { nome: 'Sólido',    efeito: 'solido',   tom: '#16171f', opac: 100, blocos: 7, borda: 8 },
@@ -52,21 +52,21 @@
   const el = document.createElement('div');
   el.id = 'apar';
   el.innerHTML = `
-    <h3>Aparência<span id="aparX">&#xE711;</span></h3>
+    <h3>Apariencia<span id="aparX">&#xE711;</span></h3>
     <div class="estilos" id="aparEstilos"></div>
-    <div class="rot">Efeito do vidro</div>
+    <div class="rot">Efecto del cristal</div>
     <div class="seg" id="aparEfeito"><div data-v="acrilico">Desfocado</div><div data-v="mica">Suave</div><div data-v="solido">Sólido</div></div>
     <small id="aparDica"></small>
-    <div class="rot">Tom do fundo</div>
+    <div class="rot">Tono del fondo</div>
     <div class="bolas" id="aparTons"></div>
-    <label>Escurecer<input type="range" min="0" max="100" data-k="opac"><em></em></label>
+    <label>Oscurecer<input type="range" min="0" max="100" data-k="opac"><em></em></label>
     <label>Brilho dos blocos<input type="range" min="2" max="24" data-k="blocos"><em></em></label>
     <label>Contorno<input type="range" min="0" max="30" data-k="borda"><em></em></label>
-    <div class="rot">Cor dos botões ligados</div>
+    <div class="rot">Color de los botones activados</div>
     <div class="bolas" id="aparCores"></div>
-    <div class="rot">Barras de volume e brilho</div>
-    <div class="seg" id="aparBarras"><div data-v="branco">Brancas</div><div data-v="cor">Na cor dos botões</div></div>
-    <div class="rod"><div id="aparPadrao">Restaurar padrão</div></div>`;
+    <div class="rot">Barras de volumen y brillo</div>
+    <div class="seg" id="aparBarras"><div data-v="branco">Blancas</div><div data-v="cor">Del color de los botones</div></div>
+    <div class="rod"><div id="aparPadrao">Restaurar valores predeterminados</div></div>`;
   document.body.appendChild(el);
   const $a = s => el.querySelector(s);
 
