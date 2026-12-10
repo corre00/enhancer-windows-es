@@ -226,7 +226,7 @@ let tApp;
 const salvarApp = (m, rapido) => { clearTimeout(tApp); tApp = setTimeout(async () => { await enh.salvarApp(m); salvo(); }, rapido ? 0 : 350); };
 
 function widgetsPainel(cfg) {
-  let lista = Array.isArray(cfg.widgets_lista) ? cfg.widgets_lista.filter(t => TIPOS[t]) : ['reloj', 'semana', 'clima', 'cotacoes'];
+  let lista = Array.isArray(cfg.widgets_lista) ? cfg.widgets_lista.filter(t => TIPOS[t]) : ['relogio', 'semana', 'clima', 'cotacoes'];
   const desenhar = () => {
     $('#wAtivos').innerHTML = lista.map((t, i) => `<div class="wlinha"><span class="ic">${TIPOS[t][0]}</span><div class="txt">${TIPOS[t][1]}<small>${TIPOS[t][2]}</small></div>
       <button class="mini ${i === 0 ? 'off' : ''}" data-a="sobe" data-i="${i}" title="Subir">&#xE70E;</button><button class="mini ${i === lista.length - 1 ? 'off' : ''}" data-a="desce" data-i="${i}" title="Bajar">&#xE70D;</button><button class="mini" data-a="tira" data-i="${i}" title="Eliminar">&#xE711;</button></div>`).join('')
