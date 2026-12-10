@@ -274,7 +274,12 @@ addEventListener('contextmenu', e => { e.preventDefault(); const g = e.target.cl
 let pegando = null;
 function ligarEdicao() {
   document.querySelectorAll('.g[data-t]').forEach(g => {
-    g.querySelector('.x').onclick = e => { e.stopPropagation(); lista = lista.filter(t => t !== g.dataset.t); window.enh.widgetsOrdem(lista); };
+    g.querySelector('.x').onclick = e => {
+      e.stopPropagation();
+      const ci = Number(g.dataset.col);
+      columnasWidgets[ci] = columnasWidgets[ci].filter(t => t !== g.dataset.t);
+      guardarColumnas();
+    };
     g.onpointerdown = e => { if (!editando || e.button || e.target.closest('.x')) return; pegando = g; g.classList.add('pegando'); g.setPointerCapture(e.pointerId); };
     g.onpointermove = e => {
       if (pegando !== g) return;
@@ -282,14 +287,25 @@ function ligarEdicao() {
       const alvo = document.elementsFromPoint(e.clientX, e.clientY).map(x => x.closest && x.closest('.g[data-t]')).find(x => x && x !== g);
       if (alvo) { const r = alvo.getBoundingClientRect(); alvo.classList.add(e.clientY < r.top + r.height / 2 ? 'antes' : 'depois'); }
     };
-    g.onpointerup = () => {
+    g.onpointerup = e => {
       if (pegando !== g) return;
       const alvo = document.querySelector('.antes,.depois');
+      const origem = Number(g.dataset.col);
       g.classList.remove('pegando'); pegando = null;
       if (alvo) {
-        const de = lista.indexOf(g.dataset.t); lista.splice(de, 1);
-        let para = lista.indexOf(alvo.dataset.t) + (alvo.classList.contains('depois') ? 1 : 0);
-        lista.splice(para, 0, g.dataset.t); window.enh.widgetsOrdem(lista);
+        const destino = Number(alvo.dataset.col), tipo = g.dataset.t;
+        columnasWidgets[origem] = columnasWidgets[origem].filter(t => t !== tipo);
+        let pos = columnasWidgets[destino].indexOf(alvo.dataset.t) + (alvo.classList.contains('depois') ? 1 : 0);
+        columnasWidgets[destino].splice(Math.max(0,pos), 0, tipo);
+        guardarColumnas();
+      } else {
+        const col = document.elementFromPoint(e.clientX,e.clientY)?.closest('.columna');
+        if (col && Number(col.dataset.col) !== origem) {
+          const destino = Number(col.dataset.col), tipo = g.dataset.t;
+          columnasWidgets[origem] = columnasWidgets[origem].filter(t => t !== tipo);
+          columnasWidgets[destino].push(tipo);
+          guardarColumnas();
+        }
       }
       document.querySelectorAll('.antes,.depois').forEach(x => x.classList.remove('antes', 'depois'));
     };
