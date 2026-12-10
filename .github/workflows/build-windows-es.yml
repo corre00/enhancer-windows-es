@@ -65,7 +65,7 @@ jobs:
       - name: Compilar instalador
         shell: pwsh
         run: |
-          $iscc = "$env:ProgramFiles(x86)\Inno Setup 6\ISCC.exe"
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
           if (!(Test-Path $iscc)) { throw "No se encuentra Inno Setup: $iscc" }
           & $iscc instalador\enhancer-winos.iss
           if ($LASTEXITCODE -ne 0) { throw "Falló la compilación del instalador" }
