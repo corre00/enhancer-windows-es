@@ -150,6 +150,8 @@
       <div class="item"><span class="ic">&#xE790;</span><div class="txt">Estilo</div>
         <select id="wEstilo"><option value="escuro">Oscuro</option><option value="vidro">Cristal claro</option><option value="colorido">Colorido</option></select></div>
       <div class="item"><span class="ic">&#xE740;</span><div class="txt">Tamaño</div><input type="range" min="0.8" max="1.4" step="0.05" id="wEscala"><span class="valor" id="wEscalaV"></span></div>
+      <div class="item"><span class="ic">&#xE8A1;</span><div class="txt">Distribución de widgets<small>Elige una, dos o tres columnas para mostrar más widgets a la vez</small></div>
+        <select id="wColumnas"><option value="1">Una columna</option><option value="2">Dos columnas</option><option value="3">Tres columnas</option></select></div>
       <div class="item"><span class="ic">&#xE8AB;</span><div class="txt">Lado de la pantalla</div>
         <select id="wLado"><option value="direita">Direita</option><option value="esquerda">Esquerda</option></select></div>
       <h2>Tus widgets <small style="font-weight:400;color:var(--sub)">— utiliza las flechas para cambiar el orden</small></h2>
@@ -246,6 +248,8 @@ function widgetsPainel(cfg) {
   $('#wLado').value = cfg.widgets_lado || 'direita'; $('#wLado').onchange = e => salvarApp({ widgets_lado: e.target.value }, true);
   const escala = (inp, out, chave, v) => { inp.value = v; out.textContent = Math.round(v * 100) + '%'; inp.oninput = () => { out.textContent = Math.round(inp.value * 100) + '%'; salvarApp({ [chave]: +inp.value }); }; };
   escala($('#wEscala'), $('#wEscalaV'), 'widgets_escala', cfg.widgets_escala || 1);
+  $('#wColumnas').value = String(Math.max(1, Math.min(3, Number(cfg.widgets_columnas) || 1)));
+  $('#wColumnas').onchange = e => salvarApp({ widgets_columnas: Number(e.target.value) }, true);
   $('#menuFundo').value = cfg.menu_fundo || 'desfocado'; $('#menuFundo').onchange = e => salvarApp({ menu_fundo: e.target.value, menu_aparencia: null }, true);
   escala($('#menuEscala'), $('#menuEscalaV'), 'menu_escala', cfg.menu_escala || 1);
 
