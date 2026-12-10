@@ -1,256 +1,260 @@
 <p align="center">
-  <img src="app/icone.png" width="128" alt="Logo do Enhancer WinOS">
+  <img src="app/icone.png" width="128" alt="Logotipo de Enhancer WinOS">
 </p>
 
-<h1 align="center">Enhancer WinOS</h1>
+<h1 align="center">Enhancer WinOS — versión en español</h1>
 
 <p align="center">
-  <b>O Windows 11 com o charme do macOS, sem perder a essência do Windows.</b><br>
-  Dock com efeito de lupa na barra de tarefas original, Menu Iniciar em tela cheia, Central de controle,
-  Central de notificações, widgets na área de trabalho e fundos gamer em 4K. Tudo ao vivo, tudo desfazível.
+  <b>Windows 11 con el estilo de macOS, sin perder la esencia de Windows.</b><br>
+  Dock con efecto lupa sobre la barra de tareas original, menú Inicio a pantalla completa, centro de control,
+  centro de notificaciones, widgets de escritorio y fondos gaming en 4K. Cambios en tiempo real y reversibles.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/vers%C3%A3o-0.5.1-22E1FF?style=for-the-badge" alt="Versão 0.5.1">
+  <img src="https://img.shields.io/badge/versi%C3%B3n-0.5.1-22E1FF?style=for-the-badge" alt="Versión 0.5.1">
   <img src="https://img.shields.io/badge/Windows-11-2B2B2B?style=for-the-badge&logo=windows" alt="Windows 11">
-  <img src="https://img.shields.io/badge/idioma-pt--BR-3DFF9A?style=for-the-badge" alt="Português do Brasil">
-  <img src="https://img.shields.io/badge/pre%C3%A7o-gr%C3%A1tis-FFD34D?style=for-the-badge" alt="Grátis">
+  <img src="https://img.shields.io/badge/idioma-es--ES-3DFF9A?style=for-the-badge" alt="Español">
+  <img src="https://img.shields.io/badge/precio-gratis-FFD34D?style=for-the-badge" alt="Gratis">
 </p>
 
 <p align="center">
-  <a href="../../releases/latest/download/Enhancer-WinOS-Instalador.exe"><b>⬇ Baixar o instalador</b></a> &nbsp;·&nbsp;
-  <a href="../../releases/latest">📋 Novidades da versão</a> &nbsp;·&nbsp;
+  <a href="../../releases/latest/download/Enhancer-WinOS-Instalador.exe"><b>⬇ Descargar instalador</b></a> &nbsp;·&nbsp;
+  <a href="../../releases/latest">📋 Novedades de la versión</a> &nbsp;·&nbsp;
   <a href="https://www.youtube.com/@xerifetech">▶ Canal Xerife Tech</a>
 </p>
 
-![Área de trabalho com o Enhancer WinOS: Dock, widgets e fundo gamer](docs/area-de-trabalho.png)
+> **Adaptación comunitaria no oficial al español.** Basada en Enhancer WinOS de Xerife Tech. No es un producto oficial del autor original ni está afiliada a Microsoft o Apple. Se conservan los créditos y la licencia originales.
+
+![Escritorio con Enhancer WinOS: Dock, widgets y fondo gaming](docs/area-de-trabalho.png)
 
 ---
 
-## Sumário
-- [O que é](#o-que-é)
-- [Download e instalação](#download-e-instalação)
-- [Recursos](#recursos)
-  - [Barra de tarefas estilo Dock](#barra-de-tarefas-estilo-dock)
-  - [Menu Iniciar em tela cheia](#menu-iniciar-em-tela-cheia)
-  - [Central de controle](#central-de-controle)
-  - [Central de notificações](#central-de-notificações)
-  - [Aparência no botão direito](#aparência-no-botão-direito)
-  - [Widgets na área de trabalho](#widgets-na-área-de-trabalho)
-  - [Pacotes de tema e fundos 4K](#pacotes-de-tema-e-fundos-4k)
-  - [Painel de configurações](#painel-de-configurações)
-- [Atalhos](#atalhos)
-- [Voltar ao Windows original](#voltar-ao-windows-original)
-- [Perguntas frequentes](#perguntas-frequentes)
-- [Como funciona por dentro](#como-funciona-por-dentro)
-- [Compilar a partir do código](#compilar-a-partir-do-código)
-- [Estrutura do projeto](#estrutura-do-projeto)
-- [Licença e créditos](#licença-e-créditos)
+## Índice
+- [Qué es](#qué-es)
+- [Descarga e instalación](#descarga-e-instalación)
+- [Características](#características)
+  - [Barra de tareas estilo Dock](#barra-de-tareas-estilo-dock)
+  - [Menú Inicio a pantalla completa](#menú-inicio-a-pantalla-completa)
+  - [Centro de control](#centro-de-control)
+  - [Centro de notificaciones](#centro-de-notificaciones)
+  - [Apariencia con el botón derecho](#apariencia-con-el-botón-derecho)
+  - [Widgets en el escritorio](#widgets-en-el-escritorio)
+  - [Temas y fondos 4K](#temas-y-fondos-4k)
+  - [Panel de configuración](#panel-de-configuración)
+- [Atajos de teclado](#atajos-de-teclado)
+- [Volver al Windows original](#volver-al-windows-original)
+- [Preguntas frecuentes](#preguntas-frecuentes)
+- [Funcionamiento interno](#funcionamiento-interno)
+- [Compilar desde el código](#compilar-desde-el-código)
+- [Estructura del proyecto](#estructura-del-proyecto)
+- [Licencia y créditos](#licencia-y-créditos)
 
 ---
 
-## O que é
+## Qué es
 
-O **Enhancer WinOS** deixa o Windows 11 com o visual e a praticidade dos Macs atuais, mas **sem trocar o Windows por uma imitação**. Ele não esconde a barra de tarefas para desenhar outra por cima: ele **modifica a própria barra original**, então tudo continua funcionando como antes (apps fixados, pré-visualização das janelas, bandeja, arrastar e soltar).
+**Enhancer WinOS** adapta Windows 11 al aspecto y la comodidad de los Mac actuales, **sin sustituir Windows por una imitación**. No oculta la barra de tareas para dibujar otra encima: modifica la propia barra original. Se mantienen sus funciones habituales, como las aplicaciones ancladas, las vistas previas de ventanas, el área de notificación y arrastrar y soltar.
 
-Por cima disso ele traz telas novas, todas em português e com vidro de verdade (acrílico do Windows):
+También incorpora nuevas interfaces con el efecto acrílico de Windows:
 
-| | |
+| Función | Descripción |
 |---|---|
-| **Dock** | Ícones que crescem perto do cursor, pílula de vidro e animações |
-| **Menu Iniciar** | Tela cheia estilo Launchpad, com pastas por categoria e busca esperta |
-| **Central de controle** | Wi-Fi, Bluetooth, brilho, som, saída de áudio e música tocando |
-| **Central de notificações** | Suas notificações do Windows em cartões, agrupadas por app, e calendário |
-| **Widgets** | 14 tipos: hora, clima, cotações, desempenho, notícias, tarefas e mais |
-| **Temas** | 16 fundos 4K originais e 7 pacotes de tema de um clique |
+| **Dock** | Iconos que aumentan de tamaño al acercar el cursor, fondo de cristal y animaciones |
+| **Menú Inicio** | Pantalla completa estilo Launchpad, carpetas por categorías y búsqueda inteligente |
+| **Centro de control** | Wi-Fi, Bluetooth, brillo, sonido, salida de audio y reproducción multimedia |
+| **Centro de notificaciones** | Notificaciones de Windows agrupadas por aplicación y calendario |
+| **Widgets** | 14 tipos: hora, tiempo, cotizaciones, rendimiento, noticias, tareas y más |
+| **Temas** | 16 fondos 4K originales y 7 paquetes de temas de aplicación rápida |
 
-Tudo vale **na hora**, sem reiniciar, e tudo pode ser desfeito com **um clique**.
+Los cambios se aplican **al instante**, sin reiniciar, y se pueden deshacer con **un clic**.
 
-## Download e instalação
+## Descarga e instalación
 
-| Arquivo | O que é |
+| Archivo | Descripción |
 |---|---|
-| [**Enhancer-WinOS-Instalador.exe**](../../releases/latest/download/Enhancer-WinOS-Instalador.exe) | Instalador completo (cerca de 100 MB). Não pede administrador. |
+| [**Enhancer-WinOS-Instalador.exe**](../../releases/latest/download/Enhancer-WinOS-Instalador.exe) | Instalador completo (aproximadamente 100 MB). No solicita permisos de administrador. |
 
-1. Baixe o instalador e abra.
-2. Se o Windows mostrar **"O Windows protegeu o computador"**, clique em **Mais informações → Executar assim mesmo** (o programa é novo e ainda não tem assinatura digital paga).
-3. Escolha o que quer mudar: Dock, Menu Iniciar, Central, modo escuro, fundo, widgets e iniciar com o Windows. **Tudo pode ser trocado depois no painel.**
-4. Pronto: a barra se transforma na hora e o painel abre para você ajustar.
+1. Descarga y abre el instalador.
+2. Si Windows muestra **«Windows protegió su equipo»**, pulsa **Más información → Ejecutar de todas formas**. El programa es nuevo y todavía no dispone de una firma digital de pago.
+3. Elige qué quieres modificar: Dock, menú Inicio, centro de control, modo oscuro, fondo, widgets e inicio con Windows. **Podrás cambiarlo después desde el panel.**
+4. La barra se transforma al instante y se abre el panel para ajustar las opciones.
 
-**Requisitos:** Windows 11 (22H2 ou mais novo, 64 bits). No Windows 10 a barra de tarefas é diferente e o efeito Dock não funciona.
+**Requisitos:** Windows 11 (22H2 o posterior, 64 bits). En Windows 10 la barra de tareas es diferente y el efecto Dock no funciona.
 
-## Recursos
+## Características
 
-### Barra de tarefas estilo Dock
-- **Lupa ao passar o mouse:** os ícones crescem perto do cursor, como no macOS. Dá para regular o tamanho máximo, o alcance do efeito, se os vizinhos abrem espaço e quanto o ícone sobe.
-- **Tamanho dos ícones** da barra (maiores ou menores, mesmo sem o mouse em cima).
-- **Pílula de vidro** atrás dos ícones: acrílico, escuro ou **vidro colorido** (12 cores), com **transparência** ajustável.
-- **Animações:** pulo ao abrir um app, entrada e saída suave de ícones, indicador discreto de app aberto.
-- **Limpeza:** esconder a caixa de pesquisa, Visão de Tarefas e o botão de Widgets do Windows; ocultar a barra automaticamente.
+### Barra de tareas estilo Dock
+- **Efecto lupa al pasar el ratón:** los iconos aumentan de tamaño cerca del cursor, como en macOS. Se puede ajustar el tamaño máximo, el alcance del efecto, la separación de los iconos vecinos y cuánto se elevan.
+- **Tamaño de los iconos** de la barra, incluso cuando el cursor no está encima.
+- **Cápsula de cristal** detrás de los iconos: acrílico, oscuro o **cristal de color** (12 colores), con transparencia ajustable.
+- **Animaciones:** rebote al abrir una aplicación, entrada y salida suaves de iconos e indicador discreto de aplicaciones abiertas.
+- **Limpieza visual:** ocultar el cuadro de búsqueda, la Vista de tareas y el botón de Widgets de Windows; ocultación automática de la barra.
 
-### Menu Iniciar em tela cheia
-![Menu Iniciar em tela cheia com pastas por categoria](docs/menu-iniciar.png)
+### Menú Inicio a pantalla completa
+![Menú Inicio a pantalla completa con carpetas por categorías](docs/menu-iniciar.png)
 
-- Abre com o **botão Iniciar** ou com a **tecla Windows** sozinha (atalhos como Win+E continuam normais).
-- Os **apps principais ficam do lado de fora** e o resto vai sozinho para **pastas por categoria**: Internet e conversas, Escritório, Fotos, vídeo e música, Jogos, Programação e IA, Utilitários e Ferramentas do Windows.
-- Faixa com os **mais usados**, várias páginas, arrastar para reorganizar e botão **Organizar por categorias**.
-- **Busca esperta:** apps, **calculadora** (digite `12*3+4`), **configurações do Windows** (digite "som", "bluetooth", "vídeo"…), **arquivos recentes** e "Pesquisar no PC".
-- Clique direito num app: abrir como administrador, abrir local do arquivo, desinstalar.
+- Se abre con el **botón Inicio** o pulsando la **tecla Windows** sola. Los atajos como Win+E siguen funcionando.
+- Las **aplicaciones principales quedan visibles** y el resto se organiza automáticamente en **carpetas por categorías**: Internet y comunicación, Oficina, Fotos, vídeo y música, Juegos, Programación e IA, Utilidades y Herramientas de Windows.
+- Franja de **aplicaciones más usadas**, varias páginas, reorganización mediante arrastrar y botón **Organizar por categorías**.
+- **Búsqueda inteligente:** aplicaciones, **calculadora** (escribe `12*3+4`), **configuración de Windows** (escribe «sonido», «Bluetooth», «vídeo»…), **archivos recientes** y «Buscar en el PC».
+- Clic derecho sobre una aplicación: ejecutar como administrador, abrir la ubicación del archivo o desinstalar.
 
-### Central de controle
-![Central de controle com Wi-Fi, Bluetooth, brilho, som e música](docs/central-de-controle.png)
+### Centro de control
+![Centro de control con Wi-Fi, Bluetooth, brillo, sonido y música](docs/central-de-controle.png)
 
-Abre pelo **botão da bandeja** (Wi-Fi, som e bateria) ou por **Win+A**:
-- **Wi-Fi, Bluetooth e Modo escuro** com um toque; **Modo avião**, **Não perturbe**, **Emojis** e **Desempenho máximo**.
-- **Captura de tela, Projetar, Suspender e Bloquear.**
-- **Brilho** e **volume** em barras grandes, **escolha da saída de som** (caixas, fone, HDMI…).
-- **Música tocando agora** com capa do álbum e controles (Spotify, YouTube no navegador, Reprodutor Multimídia…).
-- Rodapé com **bateria**, atalho para as notificações, para o painel e para as Configurações.
+Se abre desde el **botón del área de notificación** (Wi-Fi, sonido y batería) o con **Win+A**:
+- **Wi-Fi, Bluetooth y modo oscuro** con un toque; **modo avión**, **No molestar**, **emojis** y **máximo rendimiento**.
+- **Captura de pantalla, Proyectar, Suspender y Bloquear**.
+- Controles amplios de **brillo** y **volumen**, y selección de la **salida de sonido** (altavoces, auriculares, HDMI…).
+- **Reproducción actual** con carátula del álbum y controles (Spotify, YouTube en el navegador, Reproductor multimedia…).
+- Pie con **batería** y accesos a notificaciones, al panel y a Configuración.
 
-### Central de notificações
-![Central de notificações com cartões e calendário](docs/central-de-notificacoes.png)
+### Centro de notificaciones
+![Centro de notificaciones con tarjetas y calendario](docs/central-de-notificacoes.png)
 
-Abre ao clicar no **relógio** da barra ou por **Win+N**:
-- **Hora grande e data** no topo, com botões de **Não perturbe**, Central de controle e configurações de notificação.
-- As notificações do Windows aparecem em **cartões de vidro**, **agrupadas por app**, com ícone e "há quanto tempo".
-- Várias do mesmo app ficam **empilhadas**; um clique abre a pilha.
-- **X** para apagar uma, apagar o grupo ou **Limpar tudo**. Clicar no cartão abre o app.
-- **Calendário do mês** com setas para navegar.
-- Link para a central original do Windows, para quando a notificação tiver botões de ação (como "Responder").
+Se abre al pulsar el **reloj** de la barra o con **Win+N**:
+- **Hora y fecha** en la parte superior, con botones de **No molestar**, Centro de control y configuración de notificaciones.
+- Las notificaciones de Windows aparecen en **tarjetas de cristal**, **agrupadas por aplicación**, con su icono y antigüedad.
+- Las notificaciones de una misma aplicación se **apilan**; un clic despliega el grupo.
+- **X** para borrar una notificación, un grupo o **Borrar todo**. Al pulsar una tarjeta se abre la aplicación.
+- **Calendario mensual** con flechas de navegación.
+- Enlace al centro original de Windows para las notificaciones que incluyan botones de acción, como «Responder».
 
-> Na primeira vez, o Windows pode pedir permissão para o programa ler as notificações. Se elas não aparecerem, libere em **Configurações › Privacidade e segurança › Notificações**.
+> La primera vez, Windows puede solicitar permiso para que el programa lea las notificaciones. Si no aparecen, habilita el permiso en **Configuración › Privacidad y seguridad › Notificaciones**.
 
-### Aparência no botão direito
-Clique com o **botão direito** num espaço vazio do **Menu Iniciar**, da **Central de controle** ou da **Central de notificações** para personalizar na hora:
+### Apariencia con el botón derecho
 
-| Menu Iniciar | Centrais |
+Haz clic con el **botón derecho** en un espacio vacío del **Menú Inicio**, del **Centro de control** o del **Centro de notificaciones** para personalizarlo al instante:
+
+| Menú Inicio | Centros |
 |---|---|
-| ![Painel de aparência do Menu Iniciar](docs/menu-aparencia.png) | ![Painel de aparência das centrais](docs/central-aparencia.png) |
+| ![Panel de apariencia del Menú Inicio](docs/menu-aparencia.png) | ![Panel de apariencia de los centros](docs/central-aparencia.png) |
 
-- **Menu Iniciar:** estilos Vidro claro, Desfocado, Escuro elegante, Nítido e Bem escuro, mais barras de **Desfoque**, **Escurecer**, **Véu (névoa)**, **Cor** e **tamanho dos ícones**.
-- **Centrais:** estilos Vidro, Escuro, Suave, Colorido e Sólido; **efeito do vidro** (desfocado, suave ou sólido); **tom do fundo** (10 cores); barras de **Escurecer**, **Brilho dos blocos** e **Contorno**; **cor dos botões ligados** (cada um com a sua, a cor do Windows ou uma cor única); **barras de volume e brilho** brancas ou coloridas.
+- **Menú Inicio:** estilos Cristal claro, Desenfocado, Oscuro elegante, Nítido y Muy oscuro; controles de **desenfoque**, **oscurecimiento**, **velo (niebla)**, **color** y **tamaño de los iconos**.
+- **Centros:** estilos Cristal, Oscuro, Suave, Colorido y Sólido; **efecto del cristal** (desenfocado, suave o sólido); **tono del fondo** (10 colores); controles de **oscurecimiento**, **brillo de los bloques** y **contorno**; **color de los botones activados** (individual, color de Windows o un único color); barras de volumen y brillo blancas o de color.
 
-### Widgets na área de trabalho
-![Página de widgets do painel](docs/painel-widgets.png)
+### Widgets en el escritorio
+![Página de widgets del panel](docs/painel-widgets.png)
 
-- **14 widgets:** Hora e data, Semana, Calendário do mês, Clima, Cotações (dólar, euro, bitcoin e outras), Desempenho do PC, Bateria, Relógio mundial, Lembrete, Contagem regressiva, Notícias, Tocando agora, Tarefas e Internet.
-- Ficam ao lado da tela, **atrás das janelas**, e não atrapalham os cliques na área de trabalho.
-- **Botão direito num widget:** editar posição (modo de edição com arrastar), remover ou adicionar outros.
-- Estilos **escuro, vidro ou colorido**, tamanho ajustável e lado da tela (direita ou esquerda).
+- **14 widgets:** Hora y fecha, Semana, Calendario mensual, Tiempo, Cotizaciones (dólar, euro, bitcoin y otras), Rendimiento del PC, Batería, Reloj mundial, Recordatorio, Cuenta atrás, Noticias, Reproducción actual, Tareas e Internet.
+- Se sitúan junto al borde de la pantalla, **detrás de las ventanas**, y no interfieren con los clics en el escritorio.
+- **Clic derecho en un widget:** editar su posición (modo de edición con arrastre), eliminarlo o añadir otros.
+- Estilos **oscuro, cristal o colorido**, tamaño ajustable y ubicación a la derecha o a la izquierda.
 
-### Pacotes de tema e fundos 4K
-![Pacotes de tema](docs/painel-temas.png)
+### Temas y fondos 4K
+![Paquetes de temas](docs/painel-temas.png)
 
-- **16 planos de fundo em 4K**, escuros e chamativos, criados especialmente para o projeto (guerreiro cyberpunk, cidade synthwave, astronauta, mecha, samurai, ninja, metal líquido e outros), bons até para thumbnail.
-- **7 pacotes de tema** que trocam de uma vez o fundo, a cor do vidro da barra, o estilo dos widgets e o fundo do menu: Neon Gamer, Synthwave, Astronauta, Galaxy Roxo, Pôr do sol, Mecha Verde e Windows clássico.
+- **16 fondos 4K**, oscuros y llamativos, creados especialmente para el proyecto (guerrero cyberpunk, ciudad synthwave, astronauta, mecha, samurái, ninja, metal líquido y otros).
+- **7 paquetes de temas** que cambian conjuntamente el fondo, el color del cristal de la barra, el estilo de los widgets y el fondo del menú: Neon Gamer, Synthwave, Astronauta, Galaxy Púrpura, Atardecer, Mecha Verde y Windows clásico.
 
-### Painel de configurações
-![Painel de configurações: barra de tarefas](docs/painel-barra.png)
+### Panel de configuración
+![Panel de configuración: barra de tareas](docs/painel-barra.png)
 
-Páginas **Barra de tarefas**, **Animações**, **Aparência**, **Widgets** e **Segurança e restauração**. Cada mudança vale na hora.
+Incluye las páginas **Barra de tareas**, **Animaciones**, **Apariencia**, **Widgets** y **Seguridad y restauración**. Cada cambio se aplica al instante.
 
-## Atalhos
+## Atajos de teclado
 
-| Atalho | Abre |
+| Atajo | Acción |
 |---|---|
-| Tecla **Windows** (sozinha) ou botão Iniciar | Menu Iniciar do Enhancer |
-| **Win + A** ou botão da bandeja | Central de controle |
-| **Win + N** ou clique no relógio | Central de notificações |
-| **Esc** | Fecha o que estiver aberto |
-| Botão direito no fundo | Aparência daquela tela |
+| Tecla **Windows** (sola) o botón Inicio | Abre el Menú Inicio de Enhancer |
+| **Win + A** o botón del área de notificación | Abre el Centro de control |
+| **Win + N** o clic en el reloj | Abre el Centro de notificaciones |
+| **Esc** | Cierra la interfaz abierta |
+| Clic derecho en el fondo | Abre la personalización de esa pantalla |
 
-Desligou o Menu ou a Central no painel? Os botões e atalhos voltam a abrir os do Windows.
+Si desactivas el Menú Inicio o el Centro desde el panel, los botones y atajos vuelven a abrir las interfaces de Windows.
 
-## Voltar ao Windows original
+## Volver al Windows original
 
-- No painel: **Segurança e restauração › Voltar ao Windows original**; ou
-- No menu Iniciar do Windows: **Enhancer WinOS › Voltar ao Windows original**; ou
-- Desinstalar em **Configurações › Aplicativos**.
+Puedes restaurar la configuración anterior desde cualquiera de estas opciones:
+- En el panel: **Seguridad y restauración › Volver al Windows original**.
+- En el menú Inicio de Windows: **Enhancer WinOS › Volver al Windows original**.
+- Desinstalando el programa desde **Configuración › Aplicaciones**.
 
-A barra volta ao normal na hora e o modo escuro, o fundo e os ajustes de antes são restaurados. A **Proteção automática** do painel também desliga o efeito sozinha se a barra do Windows mudar depois de uma atualização.
+La barra vuelve a su estado normal y se restauran el modo oscuro, el fondo y los ajustes anteriores. La **Protección automática** del panel también desactiva el efecto si una actualización de Windows modifica la barra de tareas.
 
-## Perguntas frequentes
+## Preguntas frecuentes
 
-**Ele usa Windhawk, StartAllBack ou outro programa?**
-Não. O módulo da barra é próprio (escrito em Rust) e não depende de nenhum outro programa.
+**¿Utiliza Windhawk, StartAllBack u otro programa?**  
+No. El módulo de la barra es propio (escrito en Rust) y no depende de otros programas.
 
-**Deixa o PC pesado?**
-Não. O efeito Dock roda dentro da própria barra com animações da placa de vídeo. As telas (menu, centrais e widgets) só trabalham quando estão abertas.
+**¿Hace que el PC vaya más lento?**  
+Según el proyecto original, el efecto Dock se ejecuta dentro de la propia barra mediante animaciones de la tarjeta gráfica. Las interfaces (menú, centros y widgets) solo trabajan cuando están abiertas.
 
-**Funciona no Windows 10?**
-Não. A barra de tarefas do Windows 10 é outra e o efeito Dock é específico do Windows 11.
+**¿Funciona en Windows 10?**  
+No. La barra de tareas de Windows 10 es diferente y el efecto Dock está diseñado específicamente para Windows 11.
 
-**O antivírus reclamou.**
-Programas que mexem na barra de tarefas podem ser estranhados por serem novos e sem assinatura paga. O código está todo aqui para quem quiser conferir.
+**El antivirus muestra una advertencia.**  
+Los programas que modifican la barra de tareas pueden generar advertencias, especialmente si son nuevos y no tienen firma digital de pago. El código fuente está disponible para su revisión.
 
-**Uma atualização do Windows mudou a barra e algo sumiu.**
-A Proteção automática desliga o efeito para não atrapalhar. Atualize o Enhancer quando sair a versão nova, ou use "Voltar ao Windows original".
+**Una actualización de Windows ha cambiado la barra y algo ha dejado de funcionar.**  
+La Protección automática desactiva el efecto para evitar problemas. Actualiza Enhancer cuando haya una nueva versión o utiliza «Volver al Windows original».
 
-**Abri as Configurações ou troquei o fundo e o visual sumiu.**
-Isso acontecia porque o Windows às vezes monta a barra de novo (ao trocar tema, cor ou plano de fundo). Desde a versão 0.5.1 o Enhancer percebe isso em até 1 segundo e reaplica o visual sozinho, sem reiniciar o Explorer.
+**He abierto Configuración o cambiado el fondo y ha desaparecido el efecto.**  
+Esto podía ocurrir porque Windows reconstruye la barra al cambiar el tema, el color o el fondo. Desde la versión 0.5.1, Enhancer detecta ese cambio en un máximo aproximado de 1 segundo y vuelve a aplicar el aspecto sin reiniciar Explorer.
 
-## Como funciona por dentro
+## Funcionamiento interno
 
 ```
-Barra de tarefas do Windows (explorer.exe)
-   └─ enhancer_barra.dll  ← entra pela interface de diagnóstico XAML do Windows
-        • acha os elementos da barra (ícones, bandeja, relógio, botão Iniciar)
-        • aplica animações de composição (lupa), a pílula de vidro e as capas de clique
-        • clique no Iniciar / bandeja / relógio → avisa as janelas do Enhancer
+Barra de tareas de Windows (explorer.exe)
+   └─ enhancer_barra.dll  ← se integra mediante la interfaz de diagnóstico XAML de Windows
+        • localiza los elementos de la barra (iconos, área de notificación, reloj y botón Inicio)
+        • aplica animaciones de composición (lupa), la cápsula de cristal y las capas de clic
+        • los clics en Inicio / área de notificación / reloj avisan a las ventanas de Enhancer
 
-enhancer-barra.exe --vigiar  ← liga o módulo, reaplica se o Explorer reiniciar
-        • tecla Windows sozinha, Win+A e Win+N → Menu, Central e Notificações
+enhancer-barra.exe --vigiar  ← activa el módulo y lo vuelve a aplicar si Explorer se reinicia
+        • tecla Windows sola, Win+A y Win+N → Menú, Centro de control y Notificaciones
 
-App (Electron)  ← Menu Iniciar, Central de controle, Central de notificações,
-                  widgets e painel, com vidro acrílico do Windows
-   └─ central.ps1  ← ajudante: volume e saídas (Core Audio), Wi-Fi/Bluetooth (WinRT),
-                      música tocando, brilho, Não perturbe e leitura das notificações
+Aplicación (Electron)  ← Menú Inicio, Centro de control, Centro de notificaciones,
+                         widgets y panel, con efecto acrílico de Windows
+   └─ central.ps1  ← auxiliar: volumen y salidas (Core Audio), Wi-Fi/Bluetooth (WinRT),
+                     reproducción multimedia, brillo, No molestar y lectura de notificaciones
 ```
 
-As configurações ficam em `config\barra.json` (barra) e `app\config.json` (telas), na pasta de instalação em `%LOCALAPPDATA%\Programs\Enhancer WinOS`.
+La configuración se guarda en `config\barra.json` (barra) y `app\config.json` (interfaces), dentro de la carpeta de instalación `%LOCALAPPDATA%\Programs\Enhancer WinOS`.
 
-## Compilar a partir do código
+## Compilar desde el código
 
-Precisa de: **Rust** (toolchain MSVC), **Node.js** e **Inno Setup 6**.
+Se necesita: **Rust** (toolchain MSVC), **Node.js** e **Inno Setup 6**.
 
 ```powershell
-# 1. módulo da barra
+# 1. Módulo de la barra
 cd barra
 cargo build --release
 
-# 2. app
+# 2. Aplicación
 cd ..\app
 npm install
 
-# 3. instalador (gera dist\Enhancer-WinOS-<versão>-Instalador.exe)
+# 3. Instalador (genera dist\Enhancer-WinOS-<versión>-Instalador.exe)
 cd ..
 & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" instalador\enhancer-winos.iss
 ```
 
-Para testar uma mudança direto na cópia instalada: `barra\atualizar-instalado.ps1`.
+Para probar un cambio directamente en la copia instalada: `barra\atualizar-instalado.ps1`.
 
-## Estrutura do projeto
+## Estructura del proyecto
 
-| Pasta / arquivo | O que tem |
+| Carpeta / archivo | Contenido |
 |---|---|
-| `barra/src/lib.rs` | Módulo da barra: Dock, lupa, vidro, animações e capas de clique |
-| `barra/src/injetar.rs` | Vigia: liga o módulo no Explorer e cuida dos atalhos de teclado |
-| `app/main.js` | Janelas, bandeja de ações e comunicação com o ajudante |
-| `app/menu.html` | Menu Iniciar em tela cheia |
-| `app/central.html` | Central de controle |
-| `app/notificacoes.html` | Central de notificações |
-| `app/aparencia-central.js` | Painel de aparência das centrais (botão direito) |
-| `app/widgets.html` | Widgets da área de trabalho |
-| `app/painel.html` | Painel de configurações |
-| `app/central.ps1` | Ajudante do sistema (som, rádios, mídia, brilho, notificações) |
-| `aplicar.ps1` / `restaurar.ps1` | Aplicar e desfazer tudo |
-| `fundos/` | Os 16 planos de fundo 4K |
-| `instalador/` | Script do Inno Setup |
+| `barra/src/lib.rs` | Módulo de la barra: Dock, lupa, cristal, animaciones y capas de clic |
+| `barra/src/injetar.rs` | Supervisor: carga el módulo en Explorer y gestiona los atajos |
+| `app/main.js` | Ventanas, bandeja de acciones y comunicación con el auxiliar |
+| `app/menu.html` | Menú Inicio a pantalla completa |
+| `app/central.html` | Centro de control |
+| `app/notificacoes.html` | Centro de notificaciones |
+| `app/aparencia-central.js` | Panel de apariencia de los centros (clic derecho) |
+| `app/widgets.html` | Widgets del escritorio |
+| `app/painel.html` | Panel de configuración |
+| `app/central.ps1` | Auxiliar del sistema (sonido, radios, multimedia, brillo y notificaciones) |
+| `aplicar.ps1` / `restaurar.ps1` | Aplicar y deshacer los cambios |
+| `fundos/` | Los 16 fondos 4K |
+| `instalador/` | Script de Inno Setup |
 
-## Licença e créditos
+## Licencia y créditos
 
-Gratuito para uso pessoal e no trabalho; veja [LICENCA.txt](LICENCA.txt). Não é afiliado à Microsoft nem à Apple.
+Uso gratuito personal y profesional, sujeto a las condiciones de [LICENCA.txt](LICENCA.txt). No está afiliado a Microsoft ni a Apple. **Esta adaptación no sustituye ni modifica la autoría del proyecto original.** Consulta la licencia antes de distribuir cualquier versión modificada.
 
-Usa: [Electron](https://www.electronjs.org/) (MIT), [windows-rs](https://github.com/microsoft/windows-rs) (MIT/Apache-2.0), [serde](https://serde.rs/) (MIT/Apache-2.0) e [Inno Setup](https://jrsoftware.org/isinfo.php) para o instalador.
+Utiliza: [Electron](https://www.electronjs.org/) (MIT), [windows-rs](https://github.com/microsoft/windows-rs) (MIT/Apache-2.0), [serde](https://serde.rs/) (MIT/Apache-2.0) e [Inno Setup](https://jrsoftware.org/isinfo.php) para el instalador.
 
-Criado por **Xerife Tech** · [youtube.com/@xerifetech](https://www.youtube.com/@xerifetech) · [xerifetech.com](https://xerifetech.com)
+Proyecto original creado por **Xerife Tech** · [youtube.com/@xerifetech](https://www.youtube.com/@xerifetech) · [xerifetech.com](https://xerifetech.com)
