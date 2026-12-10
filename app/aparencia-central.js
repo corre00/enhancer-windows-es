@@ -1,8 +1,8 @@
-// Aparência da Central de controle e da Central de notificações.
-// Botão direito em qualquer parte vazia abre o painel "Aparência"; tudo é salvo em central_aparencia.
+// Apariencia del Centro de control y del Centro de notificaciones.
+// El clic derecho en una zona vacía abre el panel «Apariencia»; los ajustes se guardan en central_aparencia.
 (() => {
   const ESTILOS = {
-    vidro:    { nome: 'Vidro',     efeito: 'acrilico', tom: '#0d0f1c', opac: 22, blocos: 9,  borda: 10 },
+    vidro:    { nome: 'Cristal',     efeito: 'acrilico', tom: '#0d0f1c', opac: 22, blocos: 9,  borda: 10 },
     escuro:   { nome: 'Escuro',    efeito: 'acrilico', tom: '#07070c', opac: 68, blocos: 7,  borda: 8 },
     mica:     { nome: 'Suave',     efeito: 'mica',     tom: '#0d0f1c', opac: 12, blocos: 8,  borda: 9 },
     colorido: { nome: 'Colorido',  efeito: 'acrilico', tom: '#3b0764', opac: 48, blocos: 10, borda: 14 },
@@ -94,7 +94,7 @@
     el.querySelectorAll('#aparCores [data-c]').forEach(d => d.onclick = () => { ap.cores = d.dataset.c; mudou(); });
     el.querySelectorAll('#aparEfeito [data-v]').forEach(d => { d.classList.toggle('sel', ap.efeito === d.dataset.v); d.onclick = () => { ap.efeito = d.dataset.v; ap.estilo = ''; mudou(); }; });
     el.querySelectorAll('#aparBarras [data-v]').forEach(d => { d.classList.toggle('sel', ap.barras === d.dataset.v); d.onclick = () => { ap.barras = d.dataset.v; mudou(); }; });
-    $a('#aparDica').textContent = { acrilico: 'Desfoca o que está atrás da janela.', mica: 'Usa a cor do papel de parede, sem desfocar janelas.', solido: 'Fundo opaco no tom escolhido.' }[ap.efeito] || '';
+    $a('#aparDica').textContent = { acrilico: 'Desenfoca lo que hay detrás de la ventana.', mica: 'Utiliza el color del fondo de pantalla sin desenfocar las ventanas.', solido: 'Fondo opaco con el tono elegido.' }[ap.efeito] || '';
     el.querySelectorAll('[data-k]').forEach(i => {
       i.value = ap[i.dataset.k]; i.nextElementSibling.textContent = ap[i.dataset.k] + '%';
       i.disabled = i.dataset.k === 'opac' && ap.efeito === 'solido'; i.parentElement.style.opacity = i.disabled ? .4 : 1;
