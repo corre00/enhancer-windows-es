@@ -1,5 +1,5 @@
 ; Enhancer WinOS - instalador (Inno Setup)
-#define Versao "0.5.1"
+#define Versao "0.5.2"
 #define Raiz ".."
 
 [Setup]
@@ -21,7 +21,8 @@ WizardStyle=modern
 MinVersion=10.0.22000
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
-CloseApplications=no
+CloseApplications=yes
+RestartApplications=no
 
 [Languages]
 Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
@@ -86,6 +87,28 @@ Type: filesandordirs; Name: "{app}"
 Type: filesandordirs; Name: "{userappdata}\Enhancer WinOS"
 
 [Code]
+function PrepararCierreAplicacion(): Boolean;
+var
+  Codigo: Integer;
+  Resultado: Boolean;
+begin
+  Resultado := Exec(
+    'powershell.exe',
+    '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -Command "$base = [Environment]::ExpandEnvironmentVariables(''{LOCALAPPDATA}\\Programs\\Enhancer WinOS''); Get-CimInstance Win32_Process | Where-Object { ($_.ExecutablePath -and $_.ExecutablePath.StartsWith($base, [StringComparison]::OrdinalIgnoreCase)) -or ($_.CommandLine -and $_.CommandLine.Contains($base)) } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }; Get-Process enhancer-barra -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep -Milliseconds 1200"',
+    '',
+    SW_HIDE,
+    ewWaitUntilTerminated,
+    Codigo
+  );
+  Result := Resultado and (Codigo = 0);
+end;
+
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+begin
+  Result := '';
+  PrepararCierreAplicacion();
+end;
+
 function Opcoes(P: String): String;
 begin
   Result := '';
