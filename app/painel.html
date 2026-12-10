@@ -213,15 +213,15 @@ const TIPOS = {
   bateria: ['&#xE83F;', 'Batería', 'Carga y tiempo restante'],
   mundial: ['&#xE774;', 'Reloj mundial', 'Hora en otras ciudades'],
   nota: ['&#xE70B;', 'Recordatorio', 'Un aviso personal en la pantalla'],
-  contagem: ['&#xE916;', 'Cuenta atrás', 'Quantos dias faltam para um evento'],
+  contagem: ['&#xE916;', 'Cuenta atrás', 'Días que faltan para un evento'],
   noticias: ['&#xE12A;', 'Noticias', 'Titulares de G1; haz clic para abrir'],
   tocando: ['&#xE8D6;', 'Reproducción actual', 'Música con carátula y controles de reproducción'],
-  tarefas: ['&#xE73A;', 'Tarefas', 'Lista de tareas; haz clic para marcarlas'],
+  tarefas: ['&#xE73A;', 'Tareas', 'Lista de tareas; haz clic para marcarlas'],
   internet: ['&#xE701;', 'Internet', 'Estado de la conexión (tiempo de respuesta)'],
 };
-const MOEDAS = { USD: 'Dólar', EUR: 'Euro', GBP: 'Libra', ARS: 'Peso argentino', JPY: 'Iene', CAD: 'Dólar canadense', CHF: 'Franco suíço', CNY: 'Yuan', BTC: 'Bitcoin', ETH: 'Ethereum' };
-const FUSOS = [['Nova York', 'America/New_York'], ['Los Angeles', 'America/Los_Angeles'], ['Londres', 'Europe/London'], ['Lisboa', 'Europe/Lisbon'], ['Paris', 'Europe/Paris'],
-  ['Dubai', 'Asia/Dubai'], ['Tóquio', 'Asia/Tokyo'], ['Pequim', 'Asia/Shanghai'], ['Sydney', 'Australia/Sydney'], ['Buenos Aires', 'America/Argentina/Buenos_Aires'], ['Manaus', 'America/Manaus'], ['Fernando de Noronha', 'America/Noronha']];
+const MOEDAS = { USD: 'Dólar', EUR: 'Euro', GBP: 'Libra', ARS: 'Peso argentino', JPY: 'Yen japonés', CAD: 'Dólar canadiense', CHF: 'Franco suizo', CNY: 'Yuan', BTC: 'Bitcoin', ETH: 'Ethereum' };
+const FUSOS = [['Nueva York', 'America/New_York'], ['Los Angeles', 'America/Los_Angeles'], ['Londres', 'Europe/London'], ['Lisboa', 'Europe/Lisbon'], ['Paris', 'Europe/Paris'],
+  ['Dubai', 'Asia/Dubai'], ['Tokio', 'Asia/Tokyo'], ['Pekín', 'Asia/Shanghai'], ['Sydney', 'Australia/Sydney'], ['Buenos Aires', 'America/Argentina/Buenos_Aires'], ['Manaus', 'America/Manaus'], ['Fernando de Noronha', 'America/Noronha']];
 let tApp;
 const salvarApp = (m, rapido) => { clearTimeout(tApp); tApp = setTimeout(async () => { await enh.salvarApp(m); salvo(); }, rapido ? 0 : 350); };
 
@@ -328,16 +328,32 @@ function widgetsPainel(cfg) {
   const cfg = await enh.config();
   const lig = $('#widgetsLiga'); lig.checked = cfg.widgets !== false; rotulo(lig);
   lig.onchange = async () => { rotulo(lig); await enh.salvarApp({ widgets: lig.checked }); salvo(); };
-  $('#cidadeAtual').textContent = 'Atual: ' + (cfg.cidade?.nome || '—');
+  const CIUDAD_PREDETERMINADA = { nome: 'Agüimes, Las Palmas, Canarias, España', lat: 27.9050646, lon: -15.4453496, pais: 'España', provincia: 'Las Palmas', comunidad: 'Canarias', municipio: 'Agüimes' };
+  let ciudadGuardada = cfg.cidade;
+  if (!ciudadGuardada || (ciudadGuardada.nome === 'São Paulo' && Number(ciudadGuardada.lat) < 0)) {
+    ciudadGuardada = CIUDAD_PREDETERMINADA;
+    await enh.salvarApp({ cidade: ciudadGuardada });
+  }
+  $('#buscaCidade').value = ciudadGuardada.municipio || 'Agüimes';
+  const mostrarCiudad = ciudad => { $('#cidadeAtual').textContent = 'Ubicación actual: ' + (ciudad.nome || [ciudad.municipio, ciudad.provincia, ciudad.comunidad, ciudad.pais].filter(Boolean).join(', ')); };
+  mostrarCiudad(ciudadGuardada);
   const buscar = async () => {
     const q = $('#buscaCidade').value.trim(); if (!q) return;
     try {
-      const r = await fetch('https://geocoding-api.open-meteo.com/v1/search?count=5&language=pt&name=' + encodeURIComponent(q)).then(r => r.json());
-      $('#cidades').innerHTML = (r.results || []).map((c, i) => `<button class="botao" data-i="${i}">${c.name}${c.admin1 ? ' — ' + c.admin1 : ''}, ${c.country || ''}</button>`).join('') || '<small>No se han encontrado ciudades</small>';
+      const url = 'https://geocoding-api.open-meteo.com/v1/search?count=8&language=es&countryCode=ES&name=' + encodeURIComponent(q);
+      const r = await fetch(url).then(r => r.json());
+      const resultados = (r.results || []).filter(c => c.country_code === 'ES');
+      $('#cidades').innerHTML = resultados.map((c, i) => {
+        const partes = [c.name, c.admin2, c.admin1, c.country].filter((v, j, a) => v && a.indexOf(v) === j);
+        return `<button class="botao" data-i="${i}">${partes.join(' · ')}</button>`;
+      }).join('') || '<small>No se encontraron municipios en España. Prueba con el nombre del municipio.</small>';
       document.querySelectorAll('#cidades button').forEach(b => b.onclick = async () => {
-        const c = r.results[b.dataset.i];
-        await enh.salvarApp({ cidade: { nome: c.name, lat: c.latitude, lon: c.longitude } });
-        $('#cidadeAtual').textContent = 'Atual: ' + c.name; $('#cidades').innerHTML = ''; salvo();
+        const c = resultados[Number(b.dataset.i)];
+        const ciudad = { nome: [c.name, c.admin2, c.admin1, c.country].filter((v, j, a) => v && a.indexOf(v) === j).join(', '),
+          municipio: c.name, provincia: c.admin2 || '', comunidad: c.admin1 || '', pais: c.country || 'España',
+          lat: c.latitude, lon: c.longitude, timezone: c.timezone || 'auto' };
+        await enh.salvarApp({ cidade: ciudad });
+        mostrarCiudad(ciudad); $('#cidades').innerHTML = ''; salvo();
       });
     } catch { $('#cidades').innerHTML = '<small>No hay conexión a Internet para realizar la búsqueda en este momento</small>'; }
   };
