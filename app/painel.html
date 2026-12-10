@@ -110,7 +110,7 @@
       <div class="item"><span class="ic">&#xE8AB;</span><div class="txt">Los iconos cercanos dejan espacio<small>Los iconos cercanos se separan para dejar espacio al icono ampliado</small></div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="afastar"><i></i></label></div>
       <div class="item"><span class="ic">&#xE70E;</span><div class="txt">Elevación del icono<small>Pequeña elevación del icono bajo el cursor</small></div><input type="range" min="0" max="4" step="1" data-c="subir"><span class="valor"></span></div>
       <h2>Menú Inicio</h2>
-      <div class="item"><span class="ic">&#xE8FC;</span><div class="txt">Menú Inicio do Enhancer (tela de apps)<small>El botón Inicio y la tecla Windows abren la pantalla completa de aplicaciones, con búsqueda y carpetas por categorías. Desactivado: vuelve el menú Inicio de Windows</small></div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="menu_iniciar"><i></i></label></div>
+      <div class="item"><span class="ic">&#xE8FC;</span><div class="txt">Menú Inicio de Enhancer (pantalla de aplicaciones)<small>El botón Inicio y la tecla Windows abren la pantalla completa de aplicaciones, con búsqueda y carpetas por categorías. Desactivado: vuelve el menú Inicio de Windows</small></div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="menu_iniciar"><i></i></label></div>
       <div class="item"><span class="ic">&#xE740;</span><div class="txt">Tamaño de los iconos del menú<small>Aumenta o reduce el tamaño de los iconos de la pantalla de inicio</small></div><input type="range" min="0.8" max="1.4" step="0.05" id="menuEscala"><span class="valor" id="menuEscalaV"></span></div>
       <div class="item"><span class="ic">&#xE771;</span><div class="txt">Fondo del menú<small>Cómo se muestra el fondo de pantalla detrás de las aplicaciones</small></div>
         <select id="menuFundo"><option value="vidro">Cristal claro</option><option value="desfocado">Fondo desenfocado</option><option value="escuro">Oscuro elegante</option><option value="nitido">Nítido</option><option value="preto">Muy oscuro</option><option value="personalizado" hidden>Personalizado</option></select></div>
@@ -209,14 +209,14 @@ const TIPOS = {
   calendario: ['&#xE8BF;', 'Calendário do mês', 'O mês inteiro com hoje marcado'],
   clima: ['&#xE706;', 'Clima', 'Temperatura agora e nas próximas horas'],
   cotacoes: ['&#xE8C7;', 'Cotações', 'Dólar, euro, bitcoin e outras'],
-  sistema: ['&#xE9D9;', 'Desempenho do PC', 'Uso do processador e da memória'],
+  sistema: ['&#xE9D9;', 'Rendimiento del PC', 'Uso do processador e da memória'],
   bateria: ['&#xE83F;', 'Bateria', 'Carga e tempo restante'],
   mundial: ['&#xE774;', 'Relógio mundial', 'Hora em outras cidades'],
   nota: ['&#xE70B;', 'Lembrete', 'Um recado seu na tela'],
   contagem: ['&#xE916;', 'Cuenta atrás', 'Quantos dias faltam para um evento'],
-  noticias: ['&#xE12A;', 'Notícias', 'As manchetes do g1; clique para abrir'],
+  noticias: ['&#xE12A;', 'Noticias', 'Titulares de G1; haz clic para abrir'],
   tocando: ['&#xE8D6;', 'Tocando agora', 'Música com capa e botões de tocar/pular'],
-  tarefas: ['&#xE73A;', 'Tarefas', 'Lista de afazeres; clique para marcar'],
+  tarefas: ['&#xE73A;', 'Tarefas', 'Lista de tareas; haz clic para marcarlas'],
   internet: ['&#xE701;', 'Internet', 'Se a conexão está boa (tempo de resposta)'],
 };
 const MOEDAS = { USD: 'Dólar', EUR: 'Euro', GBP: 'Libra', ARS: 'Peso argentino', JPY: 'Iene', CAD: 'Dólar canadense', CHF: 'Franco suíço', CNY: 'Yuan', BTC: 'Bitcoin', ETH: 'Ethereum' };
@@ -325,7 +325,7 @@ function widgetsPainel(cfg) {
   };
   widgetsPainel(cfg);
   $('#btBuscar').onclick = buscar; $('#buscaCidade').onkeydown = e => { if (e.key === 'Enter') buscar(); };
-  $('#btRestaurar').onclick = async () => { if (confirm('Voltar a barra, o tema e o fundo do Windows ao original?')) await enh.restaurar(); };
+  $('#btRestaurar').onclick = async () => { if (confirm('¿Restaurar la barra, el tema y el fondo de Windows a su estado original?')) await enh.restaurar(); };
   estado();
   enh.aoIr(p => document.querySelector('nav button[data-p="' + p + '"]')?.click());
 })();
