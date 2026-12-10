@@ -263,11 +263,11 @@ $('#nomeCarpeta').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
 
 // busca
 const AJUSTES = [['Wi-Fi e rede', 'ms-settings:network-wifi'], ['Bluetooth e dispositivos', 'ms-settings:bluetooth'], ['Tela e resolução', 'ms-settings:display'], ['Som', 'ms-settings:sound'],
-  ['Notificações', 'ms-settings:notifications'], ['Energia e bateria', 'ms-settings:powersleep'], ['Armazenamento', 'ms-settings:storagesense'], ['Personalização', 'ms-settings:personalization'],
-  ['Plano de fundo', 'ms-settings:personalization-background'], ['Colores e tema escuro', 'ms-settings:colors'], ['Barra de tarefas', 'ms-settings:taskbar'], ['Aplicativos instalados', 'ms-settings:appsfeatures'],
+  ['Notificaciones', 'ms-settings:notifications'], ['Energía y batería', 'ms-settings:powersleep'], ['Almacenamiento', 'ms-settings:storagesense'], ['Personalización', 'ms-settings:personalization'],
+  ['Fondo de pantalla', 'ms-settings:personalization-background'], ['Colores y tema oscuro', 'ms-settings:colors'], ['Barra de tareas', 'ms-settings:taskbar'], ['Aplicaciones instaladas', 'ms-settings:appsfeatures'],
   ['Aplicativos padrão', 'ms-settings:defaultapps'], ['Inicialização de apps', 'ms-settings:startupapps'], ['Contas', 'ms-settings:yourinfo'], ['Data e hora', 'ms-settings:dateandtime'],
   ['Idioma e teclado', 'ms-settings:regionlanguage'], ['Jogos e modo de jogo', 'ms-settings:gaming-gamemode'], ['Acessibilidade', 'ms-settings:easeofaccess'], ['Privacidade', 'ms-settings:privacy'],
-  ['Windows Update', 'ms-settings:windowsupdate'], ['Segurança do Windows', 'ms-settings:windowsdefender'], ['Impressoras', 'ms-settings:printers'], ['Mouse', 'ms-settings:mousetouchpad'],
+  ['Windows Update', 'ms-settings:windowsupdate'], ['Seguridad de Windows', 'ms-settings:windowsdefender'], ['Impressoras', 'ms-settings:printers'], ['Mouse', 'ms-settings:mousetouchpad'],
   ['Luz noturna', 'ms-settings:nightlight'], ['Projetar', 'ms-settings:project'], ['Sobre o PC', 'ms-settings:about'], ['VPN', 'ms-settings:network-vpn'], ['Modo avião', 'ms-settings:network-airplanemode']];
 let recentes = [];
 function conta(q) {
@@ -302,14 +302,14 @@ function buscar() {
   const r = $('#resultados'); r.innerHTML = '';
   const v = conta(bruto);
   const extra = document.createElement('div'); extra.className = 'extras';
-  if (v !== null) extra.appendChild(linha('&#xE8EF;', '= ' + v.toLocaleString('pt-BR', { maximumFractionDigits: 10 }), 'Calculadora · clique para copiar', () => { navigator.clipboard.writeText(String(v)); aviso('Resultado copiado'); }));
+  if (v !== null) extra.appendChild(linha('&#xE8EF;', '= ' + v.toLocaleString('pt-BR', { maximumFractionDigits: 10 }), 'Calculadora · haz clic para copiar', () => { navigator.clipboard.writeText(String(v)); aviso('Resultado copiado'); }));
   res.slice(0, 24).forEach(a => r.appendChild(elItem(a.id, -1, 'busca')));
   const aj = AJUSTES.filter(([n]) => norm(n).includes(q)).slice(0, 4);
   aj.forEach(([n, u]) => extra.appendChild(linha('&#xE713;', n, 'Configuración do Windows', () => { enh.menuAcao('ajuste', u); fechar(); })));
   const arq = recentes.filter(n => norm(n).includes(q)).slice(0, 5);
   arq.forEach(n => extra.appendChild(linha('&#xE8A5;', n, 'Arquivo recente', () => { enh.menuAcao('arquivo', n); fechar(); })));
-  extra.appendChild(linha('&#xE721;', `Pesquisar "${bruto}" no PC`, 'Busca do Windows', () => enh.menuAcao('pesquisar', bruto)));
-  if (!res.length && v === null && !aj.length && !arq.length) r.innerHTML = `<div class="vazio">Nenhum app encontrado.</div>`;
+  extra.appendChild(linha('&#xE721;', `Buscar "${bruto}" en el PC`, 'Búsqueda de Windows', () => enh.menuAcao('pesquisar', bruto)));
+  if (!res.length && v === null && !aj.length && !arq.length) r.innerHTML = `<div class="vazio">No se han encontrado aplicaciones.</div>`;
   r.appendChild(extra);
   sel = 0; marcar();
 }function marcar() { [...$('#resultados').children].forEach((c, i) => c.classList.toggle('sel', i === sel)); }
@@ -330,7 +330,7 @@ addEventListener('keydown', e => {
 function menuCtx(e, id) {
   e.preventDefault();
   const c = $('#ctx');
-  c.innerHTML = `<div data-a="abrir">Abrir</div><div data-a="admin">Executar como administrador</div><div data-a="local">Abrir ubicación del archivo</div><div data-a="desinstalar">Desinstalar</div>`;
+  c.innerHTML = `<div data-a="abrir">Abrir</div><div data-a="admin">Ejecutar como administrador</div><div data-a="local">Abrir ubicación del archivo</div><div data-a="desinstalar">Desinstalar</div>`;
   c.style.display = 'block';
   c.style.left = Math.min(e.clientX, innerWidth - 200) + 'px'; c.style.top = Math.min(e.clientY, innerHeight - 160) + 'px';
   c.querySelectorAll('div').forEach(d => d.onclick = ev => { ev.stopPropagation(); c.style.display = 'none'; enh.menuAcao(d.dataset.a, id); if (d.dataset.a !== 'local') fechar(); });
