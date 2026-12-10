@@ -182,7 +182,7 @@ let barra = {};
 let tSalvar;
 
 function salvo() { const s = $('#salvo'); s.classList.add('mostra'); clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove('mostra'), 1200); }
-function rotulo(i) { const e = i.closest('.item')?.querySelector('.estado-chave'); if (e) e.textContent = i.checked ? 'Ativado' : 'Desativado'; }
+function rotulo(i) { const e = i.closest('.item')?.querySelector('.estado-chave'); if (e) e.textContent = i.checked ? 'Activado' : 'Desactivado'; }
 function mostrarValor(i) { const v = i.closest('.item').querySelector('.valor'); if (!v) return;
   v.textContent = i.dataset.c === 'lupa_max' || i.dataset.c === 'icone_tamanho' || i.dataset.c === 'transparencia' ? Math.round(i.value * 100) + '%' : i.dataset.c === 'subir' ? i.value + ' px' : i.value; }
 
