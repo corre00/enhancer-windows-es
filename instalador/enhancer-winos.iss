@@ -31,11 +31,11 @@ es.SelectTasksLabel2=Elige qué cambios aplicará Enhancer WinOS en Windows. Pod
 
 [Tasks]
 Name: "barra"; Description: "Barra de tareas estilo Dock (efecto lupa, cristal y animaciones)"; GroupDescription: "Barra de tareas:"
-Name: "barra\visao"; Description: "Ocultar el botón Vista de tareas"; GroupDescription: "Barra de tarefas:"; Flags: unchecked
+Name: "barra\visao"; Description: "Ocultar el botón Vista de tareas"; GroupDescription: "Barra de tareas:"; Flags: unchecked
 Name: "menu"; Description: "Nuevo menú Inicio a pantalla completa, con aplicaciones por categorías (botón Inicio y tecla Windows)"; GroupDescription: "Menú Inicio y centros:"
-Name: "central"; Description: "Nuevos Centro de control y Centro de notificaciones (Wi-Fi, sonido, música, notificaciones y calendario; área de notificación, reloj, Win+A y Win+N)"; GroupDescription: "Menu Iniciar e central:"
+Name: "central"; Description: "Nuevos Centro de control y Centro de notificaciones (Wi-Fi, sonido, música, notificaciones y calendario; área de notificación, reloj, Win+A y Win+N)"; GroupDescription: "Menú Inicio y centros:"
 Name: "tema"; Description: "Modo oscuro y transparencia"; GroupDescription: "Apariencia:"
-Name: "fundo"; Description: "Fondo gaming de Enhancer (16 fondos 4K para elegir desde el panel)"; GroupDescription: "Aparência:"
+Name: "fundo"; Description: "Fondo gaming de Enhancer (16 fondos 4K para elegir desde el panel)"; GroupDescription: "Apariencia:"
 Name: "widgets"; Description: "Widgets en el escritorio (hora, tiempo, cotizaciones y otros; puedes añadir más desde el panel)"; GroupDescription: "Widgets:"
 Name: "iniciar"; Description: "Iniciar con Windows"; GroupDescription: "Otros:"
 Name: "atalho"; Description: "Acceso directo al panel en el escritorio"; GroupDescription: "Outros:"; Flags: unchecked
