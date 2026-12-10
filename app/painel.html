@@ -115,7 +115,7 @@
       <div class="item"><span class="ic">&#xE771;</span><div class="txt">Fondo del menú<small>Cómo se muestra el fondo de pantalla detrás de las aplicaciones</small></div>
         <select id="menuFundo"><option value="vidro">Cristal claro</option><option value="desfocado">Fondo desenfocado</option><option value="escuro">Oscuro elegante</option><option value="nitido">Nítido</option><option value="preto">Muy oscuro</option><option value="personalizado" hidden>Personalizado</option></select></div>
       <h2>Centro de control</h2>
-      <div class="item"><span class="ic">&#xE9E9;</span><div class="txt">Centro de control do Enhancer<small>El botón de Wi‑Fi/sonido/batería de la barra y Win+A abren el nuevo centro: Wi‑Fi, Bluetooth, modo oscuro, brillo, sonido y reproducción multimedia. Desactivado: vuelve el de Windows</small></div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="central"><i></i></label></div>
+      <div class="item"><span class="ic">&#xE9E9;</span><div class="txt">Centro de control de Enhancer<small>El botón de Wi‑Fi/sonido/batería de la barra y Win+A abren el nuevo centro: Wi‑Fi, Bluetooth, modo oscuro, brillo, sonido y reproducción multimedia. Desactivado: vuelve el de Windows</small></div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="central"><i></i></label></div>
       <h2>Elementos de la barra</h2>
       <div class="item"><span class="ic">&#xE721;</span><div class="txt">Ocultar el cuadro de búsqueda</div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="esconder_pesquisa"><i></i></label></div>
       <div class="item"><span class="ic">&#xE7C4;</span><div class="txt">Ocultar la Vista de tareas</div><span class="estado-chave"></span><label class="chave"><input type="checkbox" data-c="esconder_visao_tarefas"><i></i></label></div>
@@ -137,8 +137,8 @@
       <h2>Fondo de la barra</h2>
       <div class="item"><span class="ic">&#xE771;</span><div class="txt">Material del cristal<small>«Windows» utiliza el mismo material que la barra original (Mica/Acrílico del sistema)</small></div>
         <select data-c="vidro"><option value="windows">Windows (nativo)</option><option value="acrilico">Acrílico</option><option value="escuro">Oscuro sólido</option><option value="cor">Cristal de color</option></select></div>
-      <div class="item"><span class="ic">&#xE9A9;</span><div class="txt">Transparencia del cristal<small>Quanto o papel de parede aparece através da barra (vale para Cristal de color, Acrílico e Escuro)</small></div><input type="range" min="0" max="0.9" step="0.05" data-c="transparencia"><span class="valor"></span></div>
-      <div class="item" id="itemCor"><span class="ic">&#xE2B1;</span><div class="txt">Color del cristal<small>Usada quando o material é "Cristal de color"</small><div class="cores" id="cores"></div></div></div>
+      <div class="item"><span class="ic">&#xE9A9;</span><div class="txt">Transparencia del cristal<small>Cuánto se ve el fondo de pantalla a través de la barra (se aplica a Cristal de color, Acrílico y Oscuro)</small></div><input type="range" min="0" max="0.9" step="0.05" data-c="transparencia"><span class="valor"></span></div>
+      <div class="item" id="itemCor"><span class="ic">&#xE2B1;</span><div class="txt">Color del cristal<small>Se utiliza cuando el material es «Cristal de color»</small><div class="cores" id="cores"></div></div></div>
       <h2>Fondo del escritorio</h2>
       <div class="fundos" id="fundos"></div>
     </section>
@@ -146,10 +146,10 @@
     <section class="pagina" id="widgets">
       <h1>Widgets</h1>
       <div class="item"><span class="ic">&#xE9CA;</span><div class="txt">Mostrar widgets en el escritorio<small>Se sitúan junto al borde de la pantalla, detrás de las ventanas</small></div><span class="estado-chave"></span><label class="chave"><input type="checkbox" id="widgetsLiga"><i></i></label></div>
-      <h2>Apariencia dos widgets</h2>
+      <h2>Apariencia de los widgets</h2>
       <div class="item"><span class="ic">&#xE790;</span><div class="txt">Estilo</div>
         <select id="wEstilo"><option value="escuro">Escuro</option><option value="vidro">Cristal claro</option><option value="colorido">Colorido</option></select></div>
-      <div class="item"><span class="ic">&#xE740;</span><div class="txt">Tamanho</div><input type="range" min="0.8" max="1.4" step="0.05" id="wEscala"><span class="valor" id="wEscalaV"></span></div>
+      <div class="item"><span class="ic">&#xE740;</span><div class="txt">Tamaño</div><input type="range" min="0.8" max="1.4" step="0.05" id="wEscala"><span class="valor" id="wEscalaV"></span></div>
       <div class="item"><span class="ic">&#xE8AB;</span><div class="txt">Lado de la pantalla</div>
         <select id="wLado"><option value="direita">Direita</option><option value="esquerda">Esquerda</option></select></div>
       <h2>Tus widgets <small style="font-weight:400;color:var(--sub)">— utiliza las flechas para cambiar el orden</small></h2>
@@ -161,7 +161,7 @@
         <input type="text" id="buscaCidade" placeholder="Escribe una ciudad"><button class="botao" id="btBuscar">Buscar</button></div>
       <div class="item"><span class="ic">&#xE8C7;</span><div class="txt">Monedas de las cotizaciones<div class="fichas" id="wMoedas"></div></div></div>
       <div class="item"><span class="ic">&#xE774;</span><div class="txt">Ciudades del reloj mundial<div class="fichas" id="wFusos"></div></div></div>
-      <div class="item"><span class="ic">&#xE73A;</span><div class="txt">Tarefas<small>Una por línea. En el widget, haz clic para marcarla como completada</small><textarea id="wTarefas" rows="4" placeholder="Grabar vídeo&#10;Responder comentarios"></textarea></div></div>
+      <div class="item"><span class="ic">&#xE73A;</span><div class="txt">Tareas<small>Una por línea. En el widget, haz clic para marcarla como completada</small><textarea id="wTarefas" rows="4" placeholder="Grabar vídeo&#10;Responder comentarios"></textarea></div></div>
       <div class="item"><span class="ic">&#xE70B;</span><div class="txt">Texto del recordatorio<textarea id="wNota" rows="3" placeholder="Ej.: Reunión a las 15:00"></textarea></div></div>
       <div class="item"><span class="ic">&#xE787;</span><div class="txt">Cuenta atrás<small>Nombre del evento y fecha</small></div>
         <input type="text" id="wContTit" placeholder="Ej.: Vacaciones" style="min-width:140px"><input type="date" id="wContData"></div>
@@ -196,8 +196,8 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
 async function estado() {
   const e = await enh.estado();
   const html = e.desligado
-    ? `<div class="aviso"><span style="font-size:20px">⚠</span><div style="flex:1"><b>O Enhancer se desligou para proteger o Windows</b><br><small style="color:var(--sub)">${e.desligado.replace(/</g,'&lt;')}</small></div><button class="botao primario" id="btReligar">Activar de nuevo</button></div>`
-    : e.vigia ? `<div class="aviso ok"><span style="font-size:18px">✓</span><div>A barra está personalizada e as mudanças valem na hora.</div></div>` : '';
+    ? `<div class="aviso"><span style="font-size:20px">⚠</span><div style="flex:1"><b>Enhancer se ha desactivado para proteger Windows</b><br><small style="color:var(--sub)">${e.desligado.replace(/</g,'&lt;')}</small></div><button class="botao primario" id="btReligar">Activar de nuevo</button></div>`
+    : e.vigia ? `<div class="aviso ok"><span style="font-size:18px">✓</span><div>La barra está personalizada y los cambios se aplican al instante.</div></div>` : '';
   $('#avisoEstado').innerHTML = html; $('#avisoEstado2').innerHTML = html;
   document.querySelectorAll('#btReligar').forEach(b => b.onclick = async () => { await enh.religar(); setTimeout(estado, 1500); });
 }
