@@ -153,7 +153,7 @@
       <div class="item"><span class="ic">&#xE8A1;</span><div class="txt">Distribución de widgets<small>Elige una, dos o tres columnas para mostrar más widgets a la vez</small></div>
         <select id="wColumnas"><option value="1">Una columna</option><option value="2">Dos columnas</option><option value="3">Tres columnas</option></select></div>
       <div class="item"><span class="ic">&#xE8AB;</span><div class="txt">Lado de la pantalla</div>
-        <select id="wLado"><option value="direita">Direita</option><option value="esquerda">Esquerda</option></select></div>
+        <select id="wLado"><option value="direita">Derecha</option><option value="esquerda">Izquierda</option></select></div>
       <h2>Distribución de widgets <small style="font-weight:400;color:var(--sub)">— cada columna se administra por separado; puedes cambiar el orden y mover widgets</small></h2>
       <div id="wAtivos"></div>
       <h2>Ajustes de los widgets</h2>
@@ -206,7 +206,7 @@ async function estado() {
 const TIPOS = {
   relogio: ['&#xE121;', 'Hora y fecha', 'Reloj grande con el día'],
   semana: ['&#xE787;', 'Semana', 'Los 7 días y el número de la semana'],
-  calendario: ['&#xE8BF;', 'Calendário do mês', 'O mês inteiro com hoje marcado'],
+  calendario: ['&#xE8BF;', 'Calendario del mes', 'El mes completo con el día actual marcado'],
   clima: ['&#xE706;', 'Tiempo', 'Temperatura actual y de las próximas horas'],
   cotacoes: ['&#xE8C7;', 'Cotizaciones', 'Dólar, euro, bitcoin y otras'],
   sistema: ['&#xE9D9;', 'Estado del equipo', 'CPU por núcleo, RAM, GPU, temperaturas, discos, procesos y red'],
@@ -227,7 +227,7 @@ const salvarApp = (m, rapido) => { clearTimeout(tApp); tApp = setTimeout(async (
 function widgetsPainel(cfg) {
   let columnas = Array.isArray(cfg.widgets_columnas_lista)
     ? [0,1,2].map(i => Array.isArray(cfg.widgets_columnas_lista[i]) ? cfg.widgets_columnas_lista[i].filter(t => TIPOS[t]) : [])
-    : (() => { const lista = Array.isArray(cfg.widgets_lista) ? cfg.widgets_lista.filter(t => TIPOS[t]) : ['relogio','semana','clima','cotacoes']; const n = Math.max(1,Math.min(3,Number(cfg.widgets_columnas)||1)), grupos=[[],[],[]]; lista.forEach((t,i)=>grupos[i%n].push(t)); return grupos; })();
+    : (() => { const lista = Array.isArray(cfg.widgets_lista) ? cfg.widgets_lista.filter(t => TIPOS[t]) : ['relogio','semana','clima','cotacoes']; const n = Math.max(1,Math.min(3,Number(cfg.widgets_columnas)||3)), grupos=[[],[],[]]; lista.forEach((t,i)=>grupos[i%n].push(t)); return grupos; })();
   const guardar = () => salvarApp({ widgets_columnas_lista: columnas, widgets_lista: columnas.flat() }, true);
   const dibujar = () => {
     const usados = columnas.flat();
@@ -265,7 +265,7 @@ function widgetsPainel(cfg) {
   $('#wLado').value = cfg.widgets_lado || 'direita'; $('#wLado').onchange = e => salvarApp({ widgets_lado: e.target.value }, true);
   const escala = (inp, out, chave, v) => { inp.value = v; out.textContent = Math.round(v * 100) + '%'; inp.oninput = () => { out.textContent = Math.round(inp.value * 100) + '%'; salvarApp({ [chave]: +inp.value }); }; };
   escala($('#wEscala'), $('#wEscalaV'), 'widgets_escala', cfg.widgets_escala || 1);
-  $('#wColumnas').value = String(Math.max(1, Math.min(3, Number(cfg.widgets_columnas) || 1)));
+  $('#wColumnas').value = String(Math.max(1, Math.min(3, Number(cfg.widgets_columnas) || 3)));
   $('#wColumnas').onchange = e => salvarApp({ widgets_columnas: Number(e.target.value) }, true);
   $('#menuFundo').value = cfg.menu_fundo || 'desfocado'; $('#menuFundo').onchange = e => salvarApp({ menu_fundo: e.target.value, menu_aparencia: null }, true);
   escala($('#menuEscala'), $('#menuEscalaV'), 'menu_escala', cfg.menu_escala || 1);
