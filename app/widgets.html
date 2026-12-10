@@ -189,7 +189,7 @@ const W = {
     } catch { $('batN').textContent = '—'; }
   } },
   mundial: { html: () => '<div class="rot"><span>RELOJ MUNDIAL</span></div><div id="fusos"></div>', cada: 15000, rodar() {
-    const lista = cfg.fusos && cfg.fusos.length ? cfg.fusos : [{ nome: 'Nova York', tz: 'America/New_York' }, { nome: 'Londres', tz: 'Europe/London' }, { nome: 'Tóquio', tz: 'Asia/Tokyo' }];
+    const lista = cfg.fusos && cfg.fusos.length ? cfg.fusos : [{ nome: 'Nueva York', tz: 'America/New_York' }, { nome: 'Londres', tz: 'Europe/London' }, { nome: 'Tokio', tz: 'Asia/Tokyo' }];
     const n = new Date();
     $('fusos').innerHTML = lista.map(f => {
       try {
@@ -204,14 +204,14 @@ const W = {
   } },
   contagem: { html: () => '<div class="rot"><span id="contTit">CUENTA ATRÁS</span></div><div class="cont" id="contN">–</div><div class="sub" id="contSub"></div>', cada: 60000, rodar() {
     const c = cfg.contagem || {};
-    $('contTit').textContent = (c.titulo || 'Contagem regressiva').toUpperCase();
+    $('contTit').textContent = (c.titulo || 'Cuenta atrás').toUpperCase();
     if (!c.data) { $('contN').textContent = '—'; $('contSub').textContent = 'Elige la fecha desde el panel'; return; }
     const alvo = new Date(c.data + 'T00:00:00'), hoje = new Date(); hoje.setHours(0, 0, 0, 0);
     const d = Math.round((alvo - hoje) / 864e5);
     $('contN').textContent = d > 0 ? d + (d === 1 ? ' dia' : ' dias') : d === 0 ? 'É hoje!' : 'Passou';
     $('contSub').textContent = alvo.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   } },
-  noticias: { html: () => '<div class="rot"><span>NOTICIAS · G1</span><span id="notHora"></span></div><div id="nots"><div class="sub">Cargando…</div></div>', cada: 15 * 60000, async rodar() {
+  noticias: { html: () => '<div class="rot"><span>NOTICIAS</span><span id="notHora"></span></div><div id="nots"><div class="sub">Cargando…</div></div>', cada: 15 * 60000, async rodar() {
     const l = await window.enh.noticias();
     if (!l.length) { $('nots').innerHTML = '<div class="sub">Sin conexión</div>'; return; }
     $('nots').innerHTML = l.slice(0, 4).map(n => '<div class="noticia" data-link="' + esc(n.link) + '">' + esc(n.titulo) + '</div>').join('');
