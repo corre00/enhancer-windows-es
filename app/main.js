@@ -467,13 +467,8 @@ ipcMain.on('widgets:menu', (_e, tipo) => {
 });
 
 // Noticias configurables: titulares por país/temática y fuentes RSS añadidas por el usuario.
-const NOTICIAS_PAISES = {
-  ES: { hl: 'es-ES', gl: 'ES', lang: 'es' }, US: { hl: 'en-US', gl: 'US', lang: 'en' },
-  GB: { hl: 'en-GB', gl: 'GB', lang: 'en' }, FR: { hl: 'fr-FR', gl: 'FR', lang: 'fr' },
-  DE: { hl: 'de-DE', gl: 'DE', lang: 'de' }, PT: { hl: 'pt-PT', gl: 'PT', lang: 'pt' },
-  MX: { hl: 'es-419', gl: 'MX', lang: 'es' }, AR: { hl: 'es-419', gl: 'AR', lang: 'es' },
-  BR: { hl: 'pt-BR', gl: 'BR', lang: 'pt' }
-};
+// El contenido informativo se solicita en español; el país solo determina la región de noticias.
+const NOTICIAS_PAISES = Object.fromEntries(['ES','US','GB','FR','DE','PT','MX','AR','BR'].map(gl => [gl, { hl: 'es-ES', gl, lang: 'es' }]));
 let noticiasCache = { em: 0, clave: '', itens: [] };
 const decodificarXml = valor => String(valor || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
   .replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
