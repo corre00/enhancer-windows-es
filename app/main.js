@@ -128,9 +128,9 @@ app.whenReady().then(() => {
     cfgInicial.tarefas = cfgInicial.tarefas.map((entrada, i) => {
       const item = typeof entrada === 'string' ? { texto: entrada } : { ...(entrada || {}) };
       const original = String(item.texto || '').trim();
-      const marca = original.match(/^[-*]\s*\\[([ x])\\]\s*/i);
-      const esProyecto = !marca && (/^\\d+[.)]\s+/.test(original) || /lista de proyectos pendientes/i.test(original));
-      const texto = original.replace(/^[-*]\s*\\[[ x]\\]\s*/i, '').replace(/^\\d+[.)]\s+/, '').replace(/^[-*]\s+/, '').trim();
+      const marca = original.match(/^[-*]\s*\[([ x])\]\s*/i);
+      const esProyecto = !marca && (/^\d+[.)]\s+/.test(original) || /lista de proyectos pendientes/i.test(original));
+      const texto = original.replace(/^[-*]\s*\[[ x]\]\s*/i, '').replace(/^\d+[.)]\s+/, '').replace(/^[-*]\s+/, '').trim();
       const id = String(item.id || ('legacy-' + i));
       const tipo = item.tipo || (esProyecto ? 'proyecto' : 'tarea');
       if (tipo === 'proyecto') proyectoActual = id;
