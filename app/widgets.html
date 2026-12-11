@@ -82,7 +82,7 @@ const $ = (id) => document.getElementById(id);
 const p2 = (n) => String(n).padStart(2, '0');
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const COND = { 0: 'Despejado', 1: 'Principalmente despejado', 2: 'Parcialmente nublado', 3: 'Nublado', 45: 'Niebla', 48: 'Niebla', 51: 'Llovizna débil', 53: 'Llovizna', 55: 'Llovizna intensa', 61: 'Lluvia débil', 63: 'Lluvia', 65: 'Lluvia intensa', 80: 'Chubascos', 81: 'Chubascos moderados', 82: 'Chubascos fuertes', 95: 'Tormenta', 96: 'Tormenta con granizo débil', 99: 'Tormenta con granizo fuerte' };
-const MOEDAS = { USD: ['Dólar estadounidense', 2], EUR: ['Euro', 2], GBP: ['Libra esterlina', 2], ARS: ['Peso argentino', 3], JPY: ['Yen japonés', 3], CAD: ['Dólar canadiense', 2], CHF: ['Franco suizo', 2], CNY: ['Yuan chino', 2], BTC: ['Bitcoin', 0], ETH: ['Ethereum', 0] };
+const MOEDAS = { USD: ['Dólar estadounidense', 2], EUR: ['Euro', 2], GBP: ['Libra esterlina', 2], JPY: ['Yen japonés', 3], CAD: ['Dólar canadiense', 2], CHF: ['Franco suizo', 2], CNY: ['Yuan chino', 2], BTC: ['Bitcoin', 0], ETH: ['Ethereum', 0] };
 let cfg = {};
 const timers = [];
 
@@ -232,7 +232,7 @@ const W = {
     $('contN').textContent = d > 0 ? d + (d === 1 ? ' día' : ' días') : d === 0 ? '¡Es hoy!' : 'Fecha pasada';
     $('contSub').textContent = alvo.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   } },
-  noticias: { html: () => '<div class="rot"><span>NOTICIAS · ' + esc((cfg.noticias_config || {}).paisNombre || 'ESPAÑA') + '</span><span id="notHora"></span></div><div id="nots"><div class="sub">Cargando noticias…</div></div>', cada: 15 * 60000, async rodar() {
+  noticias: { html: () => { const nombres = { ES:'ESPAÑA', US:'ESTADOS UNIDOS', GB:'REINO UNIDO', FR:'FRANCIA', DE:'ALEMANIA', PT:'PORTUGAL', MX:'MÉXICO', AR:'ARGENTINA', BR:'BRASIL' }; return '<div class="rot"><span>NOTICIAS · ' + (nombres[(cfg.noticias_config || {}).pais] || 'ESPAÑA') + '</span><span id="notHora"></span></div><div id="nots"><div class="sub">Cargando noticias…</div></div>'; }, cada: 15 * 60000, async rodar() {
     const l = await window.enh.noticias(cfg.noticias_config || {});
     if (!l.length) { $('nots').innerHTML = '<div class="sub">Sin noticias disponibles. Revisa el país y las fuentes en Ajustes.</div>'; return; }
     $('nots').innerHTML = l.slice(0, 5).map(n => '<div class="noticia" data-link="' + esc(n.link) + '">' + esc(n.titulo) + (n.fuente ? '<small class="sub" style="display:block">' + esc(n.fuente) + '</small>' : '') + '</div>').join('');
@@ -260,10 +260,10 @@ const W = {
       l.filter(t => t.tipo !== 'proyecto' && t.proyecto === p.id).forEach(t => filas.push({ x: t, proyecto: false }));
     });
     l.filter(x => x.tipo !== 'proyecto' && !proyectos.some(p => p.id === x.proyecto)).forEach(t => filas.push({ x: t, proyecto: false }));
-    $('tars').innerHTML = filas.length ? filas.map(({x, proyecto}) => '<div class="tarefa ' + (x.feita ? 'feita' : '') + (proyecto ? ' proyecto' : ' subtarea') + '" data-id="' + esc(String(x.id)) + '"><i>' + (x.feita ? '&#xE73E;' : '') + '</i><span>' + esc(x.texto) + '</span>' + (!proyecto ? '<small class="prioridad">' + esc(x.prioridad || 'media') + '</small>' : '') + '</div>').join('') : '<div class="sub">Añade proyectos y tareas desde el panel de configuración.</div>';
+    $('tars').innerHTML = filas.length ? filas.map(({x, proyecto}) => '<div class="tarefa ' + (x.feita ? 'feita' : '') + (proyecto ? ' proyecto' : ' subtarea') + '" data-i="' + l.indexOf(x) + '"><i>' + (x.feita ? '&#xE73E;' : '') + '</i><span>' + esc(x.texto) + '</span>' + (!proyecto ? '<small class="prioridad">' + esc(x.prioridad || 'media') + '</small>' : '') + '</div>').join('') : '<div class="sub">Añade proyectos y tareas desde el panel de configuración.</div>';
     $('tars').querySelectorAll('.tarefa').forEach(d => d.onclick = () => {
       if (editando) return;
-      const item = l.find(x => String(x.id) === d.dataset.id); if (!item) return;
+      const item = l[Number(d.dataset.i)]; if (!item) return;
       item.feita = !item.feita; window.enh.salvarApp({ tarefas: l });
     });
   } },
