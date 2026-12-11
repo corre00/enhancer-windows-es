@@ -42,6 +42,23 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw "Error de sintaxis en $($_.Name)" }
           }
 
+      - name: Comprobar JavaScript incrustado en HTML
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem app -Recurse -Filter *.html
+          foreach ($file in $files) {
+            $content = Get-Content $file.FullName -Raw
+            $matches = [regex]::Matches($content, '(?is)<script(?:\\s[^>]*)?>(.*?)</script>')
+            $index = 0
+            foreach ($match in $matches) {
+              $index++
+              $temp = Join-Path $env:RUNNER_TEMP ("inline-" + $file.BaseName + "-" + $index + ".js")
+              Set-Content -Path $temp -Value $match.Groups[1].Value -Encoding utf8
+              node --check $temp
+              if ($LASTEXITCODE -ne 0) { throw "Error de sintaxis en $($file.Name), script $index" }
+            }
+          }
+
       - name: Comprobar que no quedan formatos regionales portugueses
         shell: pwsh
         run: |
