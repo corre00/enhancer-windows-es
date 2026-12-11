@@ -350,8 +350,9 @@ function widgetsPainel(cfg) {
   $('#newsPais').value = nc.pais || 'ES'; $('#newsTemas').value = nc.temas || ''; $('#newsFeeds').value = (nc.feeds || []).join('\n');
   const medios = new Set(Array.isArray(nc.medios) ? nc.medios : []);
   document.querySelectorAll('#newsMedios input').forEach(i => { i.checked = medios.has(i.value); });
-  const guardarNoticias = () => salvarApp({ noticias_config: { pais: $('#newsPais').value, temas: $('#newsTemas').value, medios: [...document.querySelectorAll('#newsMedios input:checked')].map(i => i.value), feeds: $('#newsFeeds').value.split(/\r?\n/).map(x => x.trim()).filter(x => /^https:\/\//i.test(x)).slice(0,8) } });
-  $('#newsPais').onchange = guardarNoticias; $('#newsTemas').onchange = guardarNoticias; $('#newsFeeds').onchange = guardarNoticias;
+  const guardarNoticias = (rapido = false) => salvarApp({ noticias_config: { pais: $('#newsPais').value, temas: $('#newsTemas').value, medios: [...document.querySelectorAll('#newsMedios input:checked')].map(i => i.value), feeds: $('#newsFeeds').value.split(/\r?\n/).map(x => x.trim()).filter(x => /^https:\/\//i.test(x)).slice(0,8) } }, rapido);
+  $('#newsPais').onchange = guardarNoticias; $('#newsTemas').onchange = guardarNoticias;
+  $('#newsFeeds').oninput = () => guardarNoticias(); $('#newsFeeds').onchange = guardarNoticias; $('#newsFeeds').onblur = () => guardarNoticias(true);
   document.querySelectorAll('#newsMedios input').forEach(i => i.onchange = guardarNoticias);
   const c = cfg.contagem || {};
   $('#wContTit').value = c.titulo || ''; $('#wContData').value = c.data || '';
