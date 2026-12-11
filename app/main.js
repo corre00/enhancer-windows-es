@@ -508,7 +508,7 @@ ipcMain.handle('noticias', async (_e, preferencias = {}) => {
   const pais = NOTICIAS_PAISES[preferencias.pais] ? preferencias.pais : 'ES';
   const region = NOTICIAS_PAISES[pais];
   const temas = String(preferencias.temas || '').split(',').map(x => x.trim()).filter(Boolean).slice(0, 5);
-  const medios = (Array.isArray(preferencias.medios) ? preferencias.medios : []).filter(x => typeof x === 'string' && /^[a-z0-9.-]+(?:\\/[a-z0-9_-]+)?$/i.test(x)).slice(0, 10);
+  const medios = (Array.isArray(preferencias.medios) ? preferencias.medios : []).filter(x => typeof x === 'string' && /^[a-z0-9.-]+(?:\/[a-z0-9_-]+)?$/i.test(x)).slice(0, 10);
   const feeds = (Array.isArray(preferencias.feeds) ? preferencias.feeds : []).filter(u => typeof u === 'string' && /^https:\/\//i.test(u)).slice(0, 8);
   const clave = JSON.stringify({ pais, temas, medios, feeds });
   if (Date.now() - noticiasCache.em < 10 * 60000 && noticiasCache.clave === clave) return noticiasCache.itens;
