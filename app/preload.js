@@ -31,7 +31,7 @@ contextBridge.exposeInMainWorld('enh', {
   widgetsEditar: (s) => ipcRenderer.send('widgets:editar', s),
   widgetsOrdem: (l) => ipcRenderer.send('widgets:ordem', l),
   aoEditar: (f) => ipcRenderer.on('widgets:editar', (_e, s) => f(s)),
-  noticias: () => ipcRenderer.invoke('noticias'),
+  noticias: (preferencias) => ipcRenderer.invoke('noticias', preferencias),
   internet: () => ipcRenderer.invoke('internet'),
   tocando: () => ipcRenderer.invoke('tocando'),
   midia: (v) => ipcRenderer.invoke('midia', v),
