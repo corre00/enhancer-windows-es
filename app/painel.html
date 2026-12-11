@@ -232,7 +232,7 @@ const TIPOS = {
   tarefas: ['&#xE73A;', 'Tareas', 'Lista de tareas; haz clic para marcarlas'],
   internet: ['&#xE701;', 'Internet', 'Estado de la conexión (tiempo de respuesta)'],
 };
-const MOEDAS = { USD: 'Dólar estadounidense', EUR: 'Euro', GBP: 'Libra esterlina', JPY: 'Yen japonés', CAD: 'Dólar canadiense', CHF: 'Franco suizo', CNY: 'Yuan chino', BTC: 'Bitcoin', ETH: 'Ethereum' };
+const MOEDAS = { USD: 'Dólar estadounidense', GBP: 'Libra esterlina', JPY: 'Yen japonés', CAD: 'Dólar canadiense', CHF: 'Franco suizo', CNY: 'Yuan chino', BTC: 'Bitcoin', ETH: 'Ethereum' };
 const FUSOS = [['Nueva York', 'America/New_York'], ['Los Ángeles', 'America/Los_Angeles'], ['Londres', 'Europe/London'], ['Lisboa', 'Europe/Lisbon'], ['París', 'Europe/Paris'], ['Dubái', 'Asia/Dubai'], ['Tokio', 'Asia/Tokyo'], ['Pekín', 'Asia/Shanghai'], ['Sídney', 'Australia/Sydney'], ['Buenos Aires', 'America/Argentina/Buenos_Aires'], ['Manaos', 'America/Manaus'], ['Fernando de Noronha', 'America/Noronha']];
 let tApp;
 const salvarApp = (m, rapido) => { clearTimeout(tApp); tApp = setTimeout(async () => { await enh.salvarApp(m); salvo(); }, rapido ? 0 : 350); };
@@ -283,7 +283,7 @@ function widgetsPainel(cfg) {
   $('#menuFundo').value = cfg.menu_fundo || 'desfocado'; $('#menuFundo').onchange = e => salvarApp({ menu_fundo: e.target.value, menu_aparencia: null }, true);
   escala($('#menuEscala'), $('#menuEscalaV'), 'menu_escala', cfg.menu_escala || 1);
 
-  const moedas = new Set(cfg.moedas || ['USD', 'EUR', 'BTC']);
+  const moedas = new Set((cfg.moedas || ['USD', 'GBP', 'BTC']).filter(m => m !== 'EUR'));
   $('#wMoedas').innerHTML = Object.entries(MOEDAS).map(([k, n]) => `<label><input type="checkbox" value="${k}" ${moedas.has(k) ? 'checked' : ''}>${n}</label>`).join('');
   $('#wMoedas').onchange = () => salvarApp({ moedas: [...document.querySelectorAll('#wMoedas input:checked')].map(i => i.value) });
   const fusos = new Set((cfg.fusos || [{ tz: 'America/New_York' }, { tz: 'Europe/London' }, { tz: 'Asia/Tokyo' }]).map(f => f.tz));
