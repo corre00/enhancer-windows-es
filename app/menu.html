@@ -302,7 +302,7 @@ function buscar() {
   const r = $('#resultados'); r.innerHTML = '';
   const v = conta(bruto);
   const extra = document.createElement('div'); extra.className = 'extras';
-  if (v !== null) extra.appendChild(linha('&#xE8EF;', '= ' + v.toLocaleString('es-ES, { maximumFractionDigits: 10 }), 'Calculadora · haz clic para copiar', () => { navigator.clipboard.writeText(String(v)); aviso('Resultado copiado'); }));
+  if (v !== null) extra.appendChild(linha('&#xE8EF;', '= ' + v.toLocaleString('es-ES', { maximumFractionDigits: 10 }), 'Calculadora · haz clic para copiar', () => { navigator.clipboard.writeText(String(v)); aviso('Resultado copiado'); }));
   res.slice(0, 24).forEach(a => r.appendChild(elItem(a.id, -1, 'busca')));
   const aj = AJUSTES.filter(([n]) => norm(n).includes(q)).slice(0, 4);
   aj.forEach(([n, u]) => extra.appendChild(linha('&#xE713;', n, 'Configuración de Windows', () => { enh.menuAcao('ajuste', u); fechar(); })));
@@ -374,7 +374,7 @@ function montar(lista, salvo) {
 }
 
 // ---------- categorias ----------
-const norm = s => (s || '').toLocaleLowerCase('es-ES).normalize('NFD').replace(/[̀-ͯ]/g, '');
+const norm = s => (s || '').toLocaleLowerCase('es-ES').normalize('NFD').replace(/[̀-ͯ]/g, '');
 // ficam do lado de fora, nesta ordem
 const PRINCIPAIS = [/^(explorador de arquivos|file explorer)$/, /^microsoft edge$/, /^google chrome$/, /^(mozilla )?firefox$/, /^(configuracion|settings)$/,
   /^microsoft store$/, /^(bloc de notas|notepad)$/, /^(calculadora|calculator)$/, /^(fotos|photos)$/, /^(herramienta de recortes|snipping tool)$/,
@@ -398,7 +398,7 @@ function categoria(a) {
 function organizar(lista) {
   const fora = lista.filter(a => principal(a) >= 0 && !tecnico(a)).sort((a, b) => principal(a) - principal(b));
   const grupos = new Map([...CATEGORIAS.map(c => [c[0], []]), ['Outros', []], ['Herramientas de Windows', []]]);
-  lista.filter(a => !fora.includes(a)).sort((a, b) => a.n.localeCompare(b.n, 'es-ES)).forEach(a => grupos.get(categoria(a)).push(a.id));
+  lista.filter(a => !fora.includes(a)).sort((a, b) => a.n.localeCompare(b.n, 'es-ES')).forEach(a => grupos.get(categoria(a)).push(a.id));
   // categoria com um app só vai para "Outros"
   for (const [nome, itens] of grupos) if (nome !== 'Outros' && itens.length === 1) { grupos.get('Outros').push(itens[0]); grupos.set(nome, []); }
   const pastas = [...grupos].filter(([, itens]) => itens.length > 1).map(([nome, itens]) => ({ pasta: true, nome, cat: nome, itens }));
