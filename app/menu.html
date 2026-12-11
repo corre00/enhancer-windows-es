@@ -114,7 +114,7 @@
   <div class="estilos" id="estilos"></div>
   <label>Desenfoque<input type="range" min="0" max="70" step="1" data-v="blur"><em></em></label>
   <label>Oscurecer<input type="range" min="0" max="80" step="1" data-v="escuro"><em></em></label>
-  <label>Velo (niebla)<input type="range" min="0" max="80" step="1" data-v="veu"><em></em></label>
+  <label>Intensidad de niebla<input type="range" min="0" max="80" step="1" data-v="veu"><em></em></label>
   <label>Color<input type="range" min="50" max="200" step="5" data-v="sat"><em></em></label>
   <label>Iconos<input type="range" min="75" max="150" step="5" data-v="escala"><em></em></label>
   <div class="rod"><div id="ajOrganizar">Organizar por categorías</div><div id="ajPadrao">Restaurar valores predeterminados</div></div>
@@ -411,7 +411,7 @@ $('#btOrganizar').onclick = () => { ordem = organizar([...apps.values()]); salva
 // ---------- Apariencia del menú (clic derecho en el fondo) ----------
 const ESTILOS = {
   vidro:     { nome: 'Cristal claro', blur: 26, escuro: 5, veu: 8, sat: 140 },
-  desfocado: { nome: 'Desfocado', blur: 42, escuro: 22, veu: 38, sat: 135 },
+  desfocado: { nome: 'Desenfocado', blur: 42, escuro: 22, veu: 38, sat: 135 },
   escuro:    { nome: 'Escuro elegante', blur: 38, escuro: 38, veu: 40, sat: 150 },
   nitido:    { nome: 'Nítido', blur: 0, escuro: 30, veu: 25, sat: 100 },
   preto:     { nome: 'Muy oscuro', blur: 42, escuro: 60, veu: 60, sat: 120 },
