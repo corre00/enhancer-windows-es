@@ -82,7 +82,7 @@ const $ = (id) => document.getElementById(id);
 const p2 = (n) => String(n).padStart(2, '0');
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const COND = { 0: 'Despejado', 1: 'Principalmente despejado', 2: 'Parcialmente nublado', 3: 'Nublado', 45: 'Niebla', 48: 'Niebla', 51: 'Llovizna débil', 53: 'Llovizna', 55: 'Llovizna intensa', 61: 'Lluvia débil', 63: 'Lluvia', 65: 'Lluvia intensa', 80: 'Chubascos', 81: 'Chubascos moderados', 82: 'Chubascos fuertes', 95: 'Tormenta', 96: 'Tormenta con granizo débil', 99: 'Tormenta con granizo fuerte' };
-const MOEDAS = { USD: ['Dólar estadounidense', 2], GBP: ['Libra esterlina', 2], JPY: ['Yen japonés', 3], CAD: ['Dólar canadiense', 2], CHF: ['Franco suizo', 2], CNY: ['Yuan chino', 2], BTC: ['Bitcoin', 0], ETH: ['Ethereum', 0] };
+const MOEDAS = { EUR: ['Euro', 2], BRL: ['Real brasileño', 2], USD: ['Dólar estadounidense', 2], GBP: ['Libra esterlina', 2], JPY: ['Yen japonés', 3], CAD: ['Dólar canadiense', 2], CHF: ['Franco suizo', 2], CNY: ['Yuan chino', 2], BTC: ['Bitcoin', 0], ETH: ['Ethereum', 0] };
 let cfg = {};
 const timers = [];
 
