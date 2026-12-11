@@ -232,7 +232,7 @@ const TIPOS = {
   tarefas: ['&#xE73A;', 'Tareas', 'Lista de tareas; haz clic para marcarlas'],
   internet: ['&#xE701;', 'Internet', 'Estado de la conexión (tiempo de respuesta)'],
 };
-const MOEDAS = { USD: 'Dólar estadounidense', EUR: 'Euro', GBP: 'Libra esterlina', ARS: 'Peso argentino', JPY: 'Yen japonés', CAD: 'Dólar canadiense', CHF: 'Franco suizo', CNY: 'Yuan chino', BTC: 'Bitcoin', ETH: 'Ethereum' };
+const MOEDAS = { USD: 'Dólar estadounidense', EUR: 'Euro', GBP: 'Libra esterlina', JPY: 'Yen japonés', CAD: 'Dólar canadiense', CHF: 'Franco suizo', CNY: 'Yuan chino', BTC: 'Bitcoin', ETH: 'Ethereum' };
 const FUSOS = [['Nueva York', 'America/New_York'], ['Los Ángeles', 'America/Los_Angeles'], ['Londres', 'Europe/London'], ['Lisboa', 'Europe/Lisbon'], ['París', 'Europe/Paris'], ['Dubái', 'Asia/Dubai'], ['Tokio', 'Asia/Tokyo'], ['Pekín', 'Asia/Shanghai'], ['Sídney', 'Australia/Sydney'], ['Buenos Aires', 'America/Argentina/Buenos_Aires'], ['Manaos', 'America/Manaus'], ['Fernando de Noronha', 'America/Noronha']];
 let tApp;
 const salvarApp = (m, rapido) => { clearTimeout(tApp); tApp = setTimeout(async () => { await enh.salvarApp(m); salvo(); }, rapido ? 0 : 350); };
@@ -330,6 +330,7 @@ function widgetsPainel(cfg) {
   });
   $('#wNota').value = cfg.nota || ''; $('#wNota').oninput = e => salvarApp({ nota: e.target.value });
   const nc = cfg.noticias_config || { pais: 'ES', temas: 'tecnología, inteligencia artificial, ciencia, economía', feeds: [] };
+  if (!cfg.noticias_config) salvarApp({ noticias_config: nc }, true);
   $('#newsPais').value = nc.pais || 'ES'; $('#newsTemas').value = nc.temas || ''; $('#newsFeeds').value = (nc.feeds || []).join('\n');
   const guardarNoticias = () => salvarApp({ noticias_config: { pais: $('#newsPais').value, temas: $('#newsTemas').value, feeds: $('#newsFeeds').value.split(/\r?\n/).map(x => x.trim()).filter(x => /^https:\/\//i.test(x)).slice(0,8) } });
   $('#newsPais').onchange = guardarNoticias; $('#newsTemas').onchange = guardarNoticias; $('#newsFeeds').onchange = guardarNoticias;
