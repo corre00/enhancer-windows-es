@@ -43,7 +43,7 @@ body.colorido .up{color:#d9ffe9}body.colorido .down{color:#ffe0e0}
 .medidor .b i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#22d3ee,#a855f7);transition:width .6s}
 .syssec{display:flex;justify-content:space-between;align-items:center;margin:12px 0 5px;padding-top:8px;border-top:1px solid rgba(255,255,255,.18);font-size:11px;letter-spacing:.35px}.syssec span{font-size:10px;font-weight:400;opacity:.8;text-align:right}.syscores{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}.syscores>div{display:grid;grid-template-columns:1fr auto;gap:2px;font-size:10px}.syscores i{grid-column:1/3;height:4px;border-radius:4px;background:rgba(255,255,255,.16);overflow:hidden}.syscores em{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#a855f7)}.sysrow{display:flex;justify-content:space-between;gap:8px;font-size:11px;padding:2px 0}.sysrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sysrow b{white-space:nowrap;font-size:10px}.fuso{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0}
 .fuso b{font-size:22px;font-weight:700}.fuso small{display:block;font-size:11px;opacity:.7}
-.nota{font-size:14px;line-height:1.4;word-break:break-word;max-height:250px;overflow:auto;white-space:normal}.nota p{margin:0 0 6px}.nota ul,.nota ol{margin:4px 0;padding-left:20px}.nota strong{font-weight:700}.task-list{max-height:320px;overflow:auto;padding-right:3px}.tarefa{display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:13px;line-height:1.3;cursor:pointer;border-top:1px solid rgba(255,255,255,.08)}.tarefa i{width:16px;height:16px;flex:0 0 16px;border:1px solid rgba(255,255,255,.65);border-radius:50%;font-style:normal;font-size:11px;display:flex;align-items:center;justify-content:center}.tarefa.feita{opacity:.55;text-decoration:line-through}.tarefa.feita i{background:#36a77b;border-color:#36a77b}.tarefa.proyecto{font-weight:700;border-top-color:rgba(255,255,255,.2)}.tarefa.subtarea{padding-left:22px}.prioridad{margin-left:auto;font-size:9px;opacity:.7;text-transform:uppercase;white-space:nowrap}
+.nota{font-size:14px;line-height:1.4;word-break:break-word;max-height:250px;overflow:auto;white-space:normal}.nota p{margin:0 0 6px}.nota ul,.nota ol{margin:4px 0;padding-left:20px}.nota strong{font-weight:700}.nota-titulo{font-weight:700;margin-top:5px!important}.nota-check,.nota-lista{padding-left:3px}.nota-check.hecha{opacity:.6;text-decoration:line-through}.nota-vacio{height:5px}.task-list{max-height:320px;overflow:auto;padding-right:3px}.tarefa{display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:13px;line-height:1.3;cursor:pointer;border-top:1px solid rgba(255,255,255,.08)}.tarefa i{width:16px;height:16px;flex:0 0 16px;border:1px solid rgba(255,255,255,.65);border-radius:50%;font-style:normal;font-size:11px;display:flex;align-items:center;justify-content:center}.tarefa.feita{opacity:.55;text-decoration:line-through}.tarefa.feita i{background:#36a77b;border-color:#36a77b}.tarefa.proyecto{font-weight:700;border-top-color:rgba(255,255,255,.2)}.tarefa.subtarea{padding-left:22px}.tarefa.vencida{border-left:2px solid #ff8a8a}.fecha-tarea{display:block;font-size:10px;opacity:.7;margin-top:2px}.prioridad{margin-left:auto;font-size:9px;opacity:.7;text-transform:uppercase;white-space:nowrap}
 .cont{font-size:40px;font-weight:700;line-height:1.05}
 .bat{display:flex;align-items:center;gap:14px}
 .pilha{width:58px;height:28px;border:2px solid rgba(255,255,255,.85);border-radius:7px;padding:2px;position:relative}
@@ -215,15 +215,19 @@ const W = {
   nota: { html: () => '<div class="rot"><span>RECORDATORIO</span></div><div class="nota" id="notaTxt"></div>', cada: 0, rodar() {
     const raw = String(cfg.nota || 'Escribe tu recordatorio en el panel de Enhancer WinOS.');
     const escapar = v => v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    const lineas = raw.split(/\r?\n/);
-    $('notaTxt').innerHTML = lineas.map(linea => {
-      let v = escapar(linea).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/`(.+?)`/g,'<code>$1</code>');
-      if (/^\s*[-*]\s+\[x\]\s+/i.test(linea)) return '<p>☑ ' + v.replace(/^\s*[-*]\s+\[x\]\s+/i,'') + '</p>';
-      if (/^\s*[-*]\s+\[ \]\s*/.test(linea)) return '<p>○ ' + v.replace(/^\s*[-*]\s+\[ \]\s*/,'') + '</p>';
-      if (/^\s*[-*]\s+/.test(linea)) return '<p>• ' + v.replace(/^\s*[-*]\s+/,'') + '</p>';
-      if (/^\s*\d+[.)]\s+/.test(linea)) return '<p>' + v + '</p>';
-      return linea ? '<p>' + v + '</p>' : '<p style="height:5px"></p>';
-    }).join('');
+    const inline = v => escapar(v).replace(/\\*\\*(.+?)\\*\\*/g,'<strong>$1</strong>').replace(/\\*(.+?)\\*/g,'<em>$1</em>').replace(/`(.+?)`/g,'<code>$1</code>');
+    const lineas = raw.split(/\\r?\\n/); const html = [];
+    lineas.forEach(linea => {
+      if (!linea.trim()) { html.push('<p class="nota-vacio"></p>'); return; }
+      let m;
+      if ((m = linea.match(/^\\s*[-*]\\s+\\[\\s*[xX]\\s*\\]\\s*(.*)$/))) { html.push('<p class="nota-check hecha">☑ ' + inline(m[1]) + '</p>'); return; }
+      if ((m = linea.match(/^\\s*[-*]\\s+\\[\\s*\\]\\s*(.*)$/))) { html.push('<p class="nota-check">○ ' + inline(m[1]) + '</p>'); return; }
+      if ((m = linea.match(/^\\s*[-*]\\s+(.*)$/))) { html.push('<p class="nota-lista">• ' + inline(m[1]) + '</p>'); return; }
+      if ((m = linea.match(/^\\s*(#{1,3})\\s+(.*)$/))) { html.push('<p class="nota-titulo">' + inline(m[2]) + '</p>'); return; }
+      if ((m = linea.match(/^\\s*(\\d+)[.)]\\s+(.*)$/))) { html.push('<p class="nota-lista">' + m[1] + '. ' + inline(m[2]) + '</p>'); return; }
+      html.push('<p>' + inline(linea) + '</p>');
+    });
+    $('notaTxt').innerHTML = html.join('');
   } },
   contagem: { html: () => '<div class="rot"><span id="contTit">CUENTA ATRÁS</span></div><div class="cont" id="contN">–</div><div class="sub" id="contSub"></div>', cada: 60000, rodar() {
     const c = cfg.contagem || {};
@@ -235,11 +239,13 @@ const W = {
     $('contSub').textContent = alvo.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   } },
   noticias: { html: () => { const nombres = { ES:'ESPAÑA', US:'ESTADOS UNIDOS', GB:'REINO UNIDO', FR:'FRANCIA', DE:'ALEMANIA', PT:'PORTUGAL', MX:'MÉXICO', AR:'ARGENTINA', BR:'BRASIL' }; return '<div class="rot"><span>NOTICIAS · ' + (nombres[(cfg.noticias_config || {}).pais] || 'ESPAÑA') + '</span><span id="notHora"></span></div><div id="nots"><div class="sub">Cargando noticias…</div></div>'; }, cada: 15 * 60000, async rodar() {
-    const l = await window.enh.noticias(cfg.noticias_config || {});
-    if (!l.length) { $('nots').innerHTML = '<div class="sub">Sin noticias disponibles. Revisa el país y las fuentes en Ajustes.</div>'; return; }
-    $('nots').innerHTML = l.slice(0, 5).map(n => '<div class="noticia" data-link="' + esc(n.link) + '">' + esc(n.titulo) + (n.fuente ? '<small class="sub" style="display:block">' + esc(n.fuente) + '</small>' : '') + '</div>').join('');
-    $('nots').querySelectorAll('[data-link]').forEach(d => d.onclick = () => window.enh.abrirLink(d.dataset.link));
-    const n = new Date(); $('notHora').textContent = p2(n.getHours()) + ':' + p2(n.getMinutes());
+    try {
+      const l = await window.enh.noticias(cfg.noticias_config || {});
+      if (!l.length) { $('nots').innerHTML = '<div class="sub">Sin noticias disponibles. Revisa país, temas y fuentes en Ajustes.</div>'; return; }
+      $('nots').innerHTML = l.slice(0, 5).map(n => '<div class="noticia" data-link="' + esc(n.link) + '">' + esc(n.titulo) + (n.fuente ? '<small class="sub" style="display:block">' + esc(n.fuente) + '</small>' : '') + '</div>').join('');
+      $('nots').querySelectorAll('[data-link]').forEach(d => d.onclick = () => window.enh.abrirLink(d.dataset.link));
+      const n = new Date(); $('notHora').textContent = p2(n.getHours()) + ':' + p2(n.getMinutes());
+    } catch { $('nots').innerHTML = '<div class="sub">No se han podido cargar las noticias. Comprueba la conexión y las fuentes.</div>'; }
   } },
   tocando: { html: () => '<div class="rot"><span>EN REPRODUCCIÓN</span></div><div class="toc"><div class="capa" id="tocCapa"></div><div class="txt"><b id="tocTit">Nada en reproducción</b><small id="tocArt">Abre una canción o un vídeo</small></div></div>' +
       '<div class="ctr"><span data-m="anterior">&#xE892;</span><span data-m="tocar" id="tocBt">&#xE768;</span><span data-m="proxima">&#xE893;</span></div>', cada: 3000, async rodar() {
@@ -255,18 +261,27 @@ const W = {
     const proyectos = l.filter(x => x.tipo === 'proyecto');
     const tareas = l.filter(x => x.tipo !== 'proyecto');
     const pendientes = tareas.filter(x => !x.feita).length;
-    $('tarN').textContent = pendientes + ' PENDIENTES';
+    const completadas = tareas.filter(x => x.feita).length;
+    $('tarN').textContent = pendientes + ' pendientes · ' + completadas + ' completadas';
     const filas = [];
-    l.filter(x => x.tipo === 'proyecto').forEach(p => {
+    proyectos.forEach(p => {
       filas.push({ x: p, proyecto: true });
-      l.filter(t => t.tipo !== 'proyecto' && t.proyecto === p.id).forEach(t => filas.push({ x: t, proyecto: false }));
+      tareas.filter(t => t.proyecto === p.id).forEach(t => filas.push({ x: t, proyecto: false }));
     });
-    l.filter(x => x.tipo !== 'proyecto' && !proyectos.some(p => p.id === x.proyecto)).forEach(t => filas.push({ x: t, proyecto: false }));
-    $('tars').innerHTML = filas.length ? filas.map(({x, proyecto}) => '<div class="tarefa ' + (x.feita ? 'feita' : '') + (proyecto ? ' proyecto' : ' subtarea') + '" data-i="' + l.indexOf(x) + '"><i>' + (x.feita ? '&#xE73E;' : '') + '</i><span>' + esc(x.texto) + '</span>' + (!proyecto ? '<small class="prioridad">' + esc(x.prioridad || 'media') + '</small>' : '') + '</div>').join('') : '<div class="sub">Añade proyectos y tareas desde el panel de configuración.</div>';
+    tareas.filter(t => !proyectos.some(p => p.id === t.proyecto)).forEach(t => filas.push({ x: t, proyecto: false }));
+    const hoy = new Date(); hoy.setHours(0,0,0,0);
+    $('tars').innerHTML = filas.length ? filas.map(({x, proyecto}) => {
+      const fecha = x.fecha ? new Date(x.fecha + 'T00:00:00') : null;
+      const vencida = fecha && !x.feita && fecha < hoy;
+      const fechaTxt = fecha && !Number.isNaN(fecha.getTime()) ? fecha.toLocaleDateString('es-ES',{day:'2-digit',month:'short'}) : '';
+      return '<div class="tarefa ' + (x.feita ? 'feita' : '') + (proyecto ? ' proyecto' : ' subtarea') + (vencida ? ' vencida' : '') + '" data-i="' + l.indexOf(x) + '"><i>' + (x.feita ? '&#xE73E;' : '') + '</i><span>' + esc(x.texto) + (fechaTxt ? '<small class="fecha-tarea">' + (vencida ? 'Vencida · ' : 'Fecha · ') + fechaTxt + '</small>' : '') + '</span>' + (!proyecto ? '<small class="prioridad prioridad-' + esc(x.prioridad || 'media') + '">' + esc(x.prioridad || 'media') + '</small>' : '') + '</div>';
+    }).join('') : '<div class="sub">Añade proyectos y tareas desde el panel de configuración.</div>';
     $('tars').querySelectorAll('.tarefa').forEach(d => d.onclick = () => {
       if (editando) return;
       const item = l[Number(d.dataset.i)]; if (!item) return;
-      item.feita = !item.feita; window.enh.salvarApp({ tarefas: l });
+      item.feita = !item.feita;
+      window.enh.salvarApp({ tarefas: l });
+      W.tarefas.rodar();
     });
   } },
   internet: { html: () => '<div class="rot"><span>INTERNET</span><span id="netRede"></span></div><div class="tempo"><div><div class="graus" id="netMs">–</div><div class="sub" id="netTxt">Midiendo…</div></div>' +
