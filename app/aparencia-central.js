@@ -89,7 +89,7 @@
     el.querySelectorAll('#aparEstilos [data-e]').forEach(d => d.onclick = () => { ap = { ...ap, ...ESTILOS[d.dataset.e], estilo: d.dataset.e }; mudou(); });
     $a('#aparTons').innerHTML = TONS.map(c => `<div data-c="${c}" class="${ap.tom === c ? 'sel' : ''}" style="background:${c}"></div>`).join('');
     el.querySelectorAll('#aparTons [data-c]').forEach(d => d.onclick = () => { ap.tom = d.dataset.c; if (ap.opac < 30 && ap.efeito !== 'solido') ap.opac = 45; ap.estilo = ''; mudou(); });
-    $a('#aparCores').innerHTML = `<div data-c="coloridas" class="multi ${ap.cores === 'coloridas' ? 'sel' : ''}" title="Cada botão com sua cor"></div><div data-c="sistema" class="sistema ${ap.cores === 'sistema' ? 'sel' : ''}" title="Cor do Windows"></div>`
+    $a('#aparCores').innerHTML = `<div data-c="coloridas" class="multi ${ap.cores === 'coloridas' ? 'sel' : ''}" title="Cada botón con su color"></div><div data-c="sistema" class="sistema ${ap.cores === 'sistema' ? 'sel' : ''}" title="Color de Windows"></div>`
       + CORES.map(c => `<div data-c="${c}" class="${ap.cores === c ? 'sel' : ''}" style="background:${c}"></div>`).join('');
     el.querySelectorAll('#aparCores [data-c]').forEach(d => d.onclick = () => { ap.cores = d.dataset.c; mudou(); });
     el.querySelectorAll('#aparEfeito [data-v]').forEach(d => { d.classList.toggle('sel', ap.efeito === d.dataset.v); d.onclick = () => { ap.efeito = d.dataset.v; ap.estilo = ''; mudou(); }; });
