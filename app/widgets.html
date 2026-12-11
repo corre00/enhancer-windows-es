@@ -137,10 +137,12 @@ const W = {
     try {
       const fiat = lista.filter(m => !['BTC','ETH'].includes(m) && m !== 'EUR');
       const codigos = fiat.join(',');
-      const [fx, crypto] = await Promise.all([
+      const [fxR, cryptoR] = await Promise.allSettled([
         codigos ? fetch('https://api.frankfurter.app/latest?from=EUR&to=' + codigos).then(r => { if (!r.ok) throw new Error('Cambio no disponible'); return r.json(); }) : Promise.resolve({ rates: {} }),
         lista.some(m => ['BTC','ETH'].includes(m)) ? fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=eur&include_24hr_change=true').then(r => { if (!r.ok) throw new Error('Cripto no disponible'); return r.json(); }) : Promise.resolve({})
       ]);
+      const fx = fxR.status === 'fulfilled' ? fxR.value : { rates: {} };
+      const crypto = cryptoR.status === 'fulfilled' ? cryptoR.value : {};
       const valores = { EUR: 1 };
       fiat.forEach(m => { if (fx.rates && fx.rates[m]) valores[m] = 1 / Number(fx.rates[m]); });
       if (crypto.bitcoin) valores.BTC = Number(crypto.bitcoin.eur);
