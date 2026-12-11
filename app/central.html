@@ -119,13 +119,13 @@ const liga = (id, v, txtOn = 'Activado', txtOff = 'Desactivado', txtEl) => {
 
 function mostrar(e) {
   Object.assign(est, e);
-  if ('wifi' in e) { liga('wifi', est.wifi); $('#rede').textContent = est.wifi === null ? 'Sem Wi‑Fi' : est.wifi ? (est.rede || 'Sem rede') : 'Desactivado'; }
+  if ('wifi' in e) { liga('wifi', est.wifi); $('#rede').textContent = est.wifi === null ? 'Sin Wi‑Fi' : est.wifi ? (est.rede || 'Sin red') : 'Desactivado'; }
   if ('bluetooth' in e) liga('bluetooth', est.bluetooth, 'Activado', 'Desactivado', '#btTxt');
   if ('escuro' in e) liga('escuro', est.escuro, 'Activado', 'Desactivado', '#escTxt');
   if ('desempenho' in e) { liga('desempenho', est.desempenho); $('#desempenho').style.display = est.desempenho === null ? 'none' : ''; }
   if ('aviao' in e) liga('aviao', est.aviao);
   if ('naoperturbe' in e) liga('naoperturbe', est.naoperturbe);
-  if ('saida' in e) $('#saidaNome').textContent = est.saida ? 'Saída: ' + est.saida : '';
+  if ('saida' in e) $('#saidaNome').textContent = est.saida ? 'Salida: ' + est.saida : '';
   if ('brilho' in e) {
     $('#blocoBrilho').style.display = est.brilho === null || est.brilho === undefined ? 'none' : '';
     if (est.brilho !== null && Date.now() - mexendo.brilho > 1500) faixa('brilho', est.brilho);
@@ -141,7 +141,7 @@ function mostrar(e) {
   }
   ajustarAltura();
 }
-const appNome = a => /spotify/i.test(a) ? 'Spotify' : /chrome/i.test(a) ? 'Google Chrome' : /edge/i.test(a) ? 'Microsoft Edge' : /zune|media/i.test(a) ? 'Reprodutor Multimídia' : '';
+const appNome = a => /spotify/i.test(a) ? 'Spotify' : /chrome/i.test(a) ? 'Google Chrome' : /edge/i.test(a) ? 'Microsoft Edge' : /zune|media/i.test(a) ? 'Reproductor multimedia' : '';
 
 function faixa(id, v) {
   const i = $('#' + id); i.value = v;
