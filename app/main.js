@@ -504,7 +504,7 @@ ipcMain.handle('noticias', async (_e, preferencias = {}) => {
   } else {
     urls.push({ url: 'https://news.google.com/rss?hl=' + region.hl + '&gl=' + region.gl + '&ceid=' + region.gl + ':' + region.lang, nombre: 'Noticias destacadas' });
   }
-  feeds.forEach(url => urls.push({ url, nombre: new URL(url).hostname.replace(/^www\./, '') }));
+  feeds.forEach(url => { try { const u = new URL(url); if (u.protocol === 'https:') urls.push({ url: u.href, nombre: u.hostname.replace(/^www\./, '') }); } catch {} });
   const respuestas = await Promise.allSettled(urls.map(async fuente => {
     const r = await net.fetch(fuente.url);
     if (!r.ok) throw new Error('Fuente no disponible: ' + fuente.nombre);
