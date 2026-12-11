@@ -86,7 +86,7 @@
   textarea, input[type=date] { background: rgba(255,255,255,.06); color: var(--texto); border: 1px solid rgba(255,255,255,.08); border-bottom-color: rgba(255,255,255,.4); border-radius: 4px; padding: 6px 10px; font: inherit; outline: none; color-scheme: dark; }
   textarea { display: block; width: 100%; margin-top: 8px; resize: vertical; }
   textarea { width:100%; min-height:72px; resize:vertical; background:rgba(255,255,255,.055); color:var(--texto); border:1px solid rgba(255,255,255,.18); border-radius:5px; padding:9px; font:13px "Segoe UI",sans-serif; margin-top:8px; }
-  .task-editor{width:100%;display:grid;gap:8px;margin-top:10px}.task-form{display:grid;grid-template-columns:minmax(160px,1fr) 120px 120px 110px auto;gap:6px;align-items:center}.task-form input,.task-form select,.task-row select{min-width:0;width:100%}.task-list-editor{display:grid;gap:5px;max-height:300px;overflow:auto;padding-right:4px}.task-row{display:grid;grid-template-columns:minmax(140px,1fr) 105px 150px 32px;gap:6px;align-items:center;padding:7px;background:rgba(255,255,255,.045);border-radius:5px}.task-row label{display:flex;gap:8px;align-items:center;min-width:0}.task-row label span{overflow-wrap:anywhere}.task-row .task-text{width:100%;min-width:0;background:rgba(255,255,255,.035);border:1px solid transparent;padding:5px 6px;font-size:12px}.task-row .task-text:focus{border-color:var(--acento)}.task-row input[type=checkbox]{accent-color:var(--acento)}.task-row.hecha label span{text-decoration:line-through;opacity:.55}.task-row.proyecto{border-left:3px solid var(--acento)}.task-row.subtarea{margin-left:18px}.task-row button{all:unset;text-align:center;cursor:pointer;padding:5px;border-radius:4px;background:rgba(255,255,255,.08)}.ayuda{font-size:12px;color:var(--sub);line-height:1.45;margin:6px 0 12px}.news-config{display:grid;gap:8px;width:100%;margin-top:8px}.news-config .fila{display:flex;gap:8px;align-items:center}.news-config .fila>*{flex:1;min-width:0}.news-config select{width:100%}
+  .task-editor{width:100%;display:grid;gap:8px;margin-top:10px}.task-form{display:grid;grid-template-columns:minmax(150px,1fr) 110px 110px 95px 135px auto;gap:6px;align-items:center}.task-form input,.task-form select,.task-row select{min-width:0;width:100%}.task-list-editor{display:grid;gap:5px;max-height:300px;overflow:auto;padding-right:4px}.task-row{display:grid;grid-template-columns:minmax(130px,1fr) 105px 145px 135px 32px;gap:6px;align-items:center;padding:7px;background:rgba(255,255,255,.045);border-radius:5px}.task-row label{display:flex;gap:8px;align-items:center;min-width:0}.task-row label span{overflow-wrap:anywhere}.task-row .task-text{width:100%;min-width:0;background:rgba(255,255,255,.035);border:1px solid transparent;padding:5px 6px;font-size:12px}.task-row .task-text:focus{border-color:var(--acento)}.task-row input[type=checkbox]{accent-color:var(--acento)}.task-row input[type=date]{min-width:0;width:100%;font-size:11px;padding:5px;background:rgba(255,255,255,.055);color:var(--texto);border:1px solid rgba(255,255,255,.18);border-radius:5px;color-scheme:dark}.task-row.hecha label span{text-decoration:line-through;opacity:.55}.task-row.proyecto{border-left:3px solid var(--acento)}.task-row.subtarea{margin-left:18px}.task-row button{all:unset;text-align:center;cursor:pointer;padding:5px;border-radius:4px;background:rgba(255,255,255,.08)}.ayuda{font-size:12px;color:var(--sub);line-height:1.45;margin:6px 0 12px}.news-config{display:grid;gap:8px;width:100%;margin-top:8px}.news-config .fila{display:flex;gap:8px;align-items:center}.news-config .fila>*{flex:1;min-width:0}.news-config select{width:100%}
 </style>
 </head>
 <body>
@@ -165,14 +165,24 @@
       <div class="item"><span class="ic">&#xE12A;</span><div class="txt">Fuentes de noticias<small>Elige país y temas. Añade direcciones RSS de medios o canales de YouTube (RSS por ID de canal).</small>
         <div class="news-config">
           <div class="fila"><select id="newsPais"><option value="ES">España</option><option value="US">Estados Unidos</option><option value="GB">Reino Unido</option><option value="FR">Francia</option><option value="DE">Alemania</option><option value="PT">Portugal</option><option value="MX">México</option><option value="AR">Argentina</option><option value="BR">Brasil</option></select><input type="text" id="newsTemas" placeholder="Tecnología, IA, ciencia, economía"></div>
+          <div class="ayuda">Medios disponibles: selecciona uno o varios. Si no marcas ninguno, se usarán las noticias generales del país.</div>
+          <div class="fichas" id="newsMedios">
+            <label><input type="checkbox" value="rtve.es">RTVE</label>
+            <label><input type="checkbox" value="elpais.com">El País</label>
+            <label><input type="checkbox" value="elmundo.es">El Mundo</label>
+            <label><input type="checkbox" value="bbc.com/mundo">BBC Mundo</label>
+            <label><input type="checkbox" value="dw.com/es">DW Español</label>
+            <label><input type="checkbox" value="euronews.com">Euronews</label>
+            <label><input type="checkbox" value="reuters.com">Reuters</label>
+          </div>
           <textarea id="newsFeeds" rows="4" placeholder="Una fuente RSS por línea. Ej.: https://www.youtube.com/feeds/videos.xml?channel_id=ID_DEL_CANAL"></textarea>
-          <div class="ayuda">Puedes añadir RSS de periódicos, blogs y canales de YouTube. X y Facebook requieren acceso a sus API y permisos de cada cuenta; no se simulará una integración que no esté autorizada.</div>
+          <div class="ayuda">Añade RSS de medios, blogs o canales de YouTube. Para YouTube utiliza el RSS del ID del canal. X y Facebook requieren integración oficial con API y autorización; no se mostrarán publicaciones si no existe acceso autorizado.</div>
         </div>
       </div></div>
       <div class="item"><span class="ic">&#xE774;</span><div class="txt">Ciudades del reloj mundial<div class="fichas" id="wFusos"></div></div></div>
       <div class="item"><span class="ic">&#xE73A;</span><div class="txt">Gestor de tareas y proyectos<small>Organiza proyectos principales, subtareas y prioridades. El estado se conserva al cerrar Enhancer.</small>
         <div class="task-editor">
-          <div class="task-form"><input type="text" id="wTareaTexto" placeholder="Nombre del proyecto o tarea"><select id="wTareaTipo"><option value="tarea">Tarea</option><option value="proyecto">Proyecto principal</option></select><select id="wTareaProyecto"><option value="">Sin proyecto</option></select><select id="wTareaPrioridad"><option value="alta">Alta</option><option value="media" selected>Media</option><option value="baja">Baja</option></select><button class="botao primario" id="wTareaAdd">Añadir</button></div>
+          <div class="task-form"><input type="text" id="wTareaTexto" placeholder="Nombre del proyecto o tarea"><select id="wTareaTipo"><option value="tarea">Tarea</option><option value="proyecto">Proyecto principal</option></select><select id="wTareaProyecto"><option value="">Sin proyecto</option></select><select id="wTareaPrioridad"><option value="alta">Alta</option><option value="media" selected>Media</option><option value="baja">Baja</option></select><input type="date" id="wTareaFecha" title="Fecha límite"><button class="botao primario" id="wTareaAdd">Añadir</button></div>
           <div class="task-list-editor" id="wTareasLista"></div>
         </div></div></div>
       <div class="item"><span class="ic">&#xE70B;</span><div class="txt">Texto del recordatorio<small>Admite títulos con **negrita**, listas con guiones y listas numeradas.</small><textarea id="wNota" rows="4" placeholder="**Próximos pasos**&#10;1. Revisar el proyecto&#10;- Preparar pruebas"></textarea></div></div>
@@ -291,7 +301,7 @@ function widgetsPainel(cfg) {
   $('#wFusos').onchange = () => salvarApp({ fusos: [...document.querySelectorAll('#wFusos input:checked')].map(i => ({ nome: i.dataset.n, tz: i.value })) });
   const normalizarTareas = lista => (Array.isArray(lista) ? lista : []).map((x, i) => {
     const item = typeof x === 'string' ? { texto: x } : { ...(x || {}) };
-    return { id: String(item.id || ('tarea-' + i + '-' + String(item.texto || '').slice(0,12))), texto: String(item.texto || '').trim(), feita: !!item.feita,
+    return { id: String(item.id || ('tarea-' + i + '-' + String(item.texto || '').slice(0,12))), texto: String(item.texto || '').trim(), feita: !!item.feita, fecha: /^\\d{4}-\\d{2}-\\d{2}$/.test(String(item.fecha || '')) ? String(item.fecha) : '',
       tipo: item.tipo === 'proyecto' ? 'proyecto' : 'tarea', prioridad: ['alta','media','baja'].includes(item.prioridad) ? item.prioridad : 'media', proyecto: String(item.proyecto || '') };
   }).filter(x => x.texto);
   let tareasCfg = normalizarTareas(cfg.tarefas);
@@ -305,6 +315,7 @@ function widgetsPainel(cfg) {
       const opcionesProyecto = '<option value="">Sin proyecto</option>' + proyectos.map(p => '<option value="' + encodeURIComponent(p.id) + '" ' + (x.proyecto===p.id?'selected':'') + '>' + p.texto.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</option>').join('');
       return '<div class="task-row ' + (x.feita ? 'hecha ' : '') + (esProyecto ? 'proyecto' : 'subtarea') + '" data-id="' + encodeURIComponent(x.id) + '"><label><input type="checkbox" data-task="hecha" ' + (x.feita ? 'checked' : '') + '><input class="task-text" type="text" data-task="texto" value="' + textoSeguro + '"></label>' +
         (esProyecto ? '<span>Proyecto principal</span><span></span>' : '<select data-task="prioridad"><option value="alta" ' + (x.prioridad==='alta'?'selected':'') + '>Prioridad alta</option><option value="media" ' + (x.prioridad==='media'?'selected':'') + '>Prioridad media</option><option value="baja" ' + (x.prioridad==='baja'?'selected':'') + '>Prioridad baja</option></select><select data-task="proyecto">' + opcionesProyecto + '</select>') +
+        '<input type="date" data-task="fecha" value="' + (x.fecha || '') + '" title="Fecha límite">' +
         '<button data-task="eliminar" title="Eliminar">×</button></div>';
     }).join('') || '<small class="ayuda">Todavía no hay proyectos ni tareas.</small>';
     $('#wTareasLista').querySelectorAll('[data-task]').forEach(el => {
@@ -313,6 +324,7 @@ function widgetsPainel(cfg) {
       if (el.dataset.task === 'hecha') el.onchange = () => { item.feita = el.checked; guardarTareas(); renderTareas(); };
       if (el.dataset.task === 'prioridad') el.onchange = () => { item.prioridad = el.value; guardarTareas(); };
       if (el.dataset.task === 'proyecto') el.onchange = () => { item.proyecto = decodeURIComponent(el.value || ''); guardarTareas(); renderTareas(); };
+      if (el.dataset.task === 'fecha') el.onchange = () => { item.fecha = el.value; guardarTareas(); renderTareas(); };
       if (el.dataset.task === 'texto') el.onchange = () => { item.texto = el.value.trim() || item.texto; guardarTareas(); renderTareas(); };
       if (el.dataset.task === 'eliminar') el.onclick = () => { tareasCfg = tareasCfg.filter(x => x.id !== id && x.proyecto !== id); guardarTareas(); renderTareas(); };
     });
@@ -321,8 +333,8 @@ function widgetsPainel(cfg) {
   $('#wTareaAdd').onclick = () => {
     const texto = $('#wTareaTexto').value.trim(); if (!texto) return;
     const tipo = $('#wTareaTipo').value, id = 't-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,7);
-    tareasCfg.push({ id, texto, tipo, proyecto: tipo === 'tarea' ? decodeURIComponent($('#wTareaProyecto').value || '') : '', prioridad: tipo === 'tarea' ? $('#wTareaPrioridad').value : 'media', feita: false });
-    $('#wTareaTexto').value = ''; guardarTareas(); renderTareas();
+    tareasCfg.push({ id, texto, tipo, proyecto: tipo === 'tarea' ? decodeURIComponent($('#wTareaProyecto').value || '') : '', prioridad: tipo === 'tarea' ? $('#wTareaPrioridad').value : 'media', fecha: $('#wTareaFecha').value || '', feita: false });
+    $('#wTareaTexto').value = ''; $('#wTareaFecha').value = ''; guardarTareas(); renderTareas();
   };
   $('#wTareaTexto').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('#wTareaAdd').click(); } };
   renderTareas();
@@ -336,8 +348,11 @@ function widgetsPainel(cfg) {
   const nc = cfg.noticias_config || { pais: 'ES', temas: 'tecnología, inteligencia artificial, ciencia, economía', feeds: [] };
   if (!cfg.noticias_config) salvarApp({ noticias_config: nc }, true);
   $('#newsPais').value = nc.pais || 'ES'; $('#newsTemas').value = nc.temas || ''; $('#newsFeeds').value = (nc.feeds || []).join('\n');
-  const guardarNoticias = () => salvarApp({ noticias_config: { pais: $('#newsPais').value, temas: $('#newsTemas').value, feeds: $('#newsFeeds').value.split(/\r?\n/).map(x => x.trim()).filter(x => /^https:\/\//i.test(x)).slice(0,8) } });
+  const medios = new Set(Array.isArray(nc.medios) ? nc.medios : []);
+  document.querySelectorAll('#newsMedios input').forEach(i => { i.checked = medios.has(i.value); });
+  const guardarNoticias = () => salvarApp({ noticias_config: { pais: $('#newsPais').value, temas: $('#newsTemas').value, medios: [...document.querySelectorAll('#newsMedios input:checked')].map(i => i.value), feeds: $('#newsFeeds').value.split(/\r?\n/).map(x => x.trim()).filter(x => /^https:\/\//i.test(x)).slice(0,8) } });
   $('#newsPais').onchange = guardarNoticias; $('#newsTemas').onchange = guardarNoticias; $('#newsFeeds').onchange = guardarNoticias;
+  document.querySelectorAll('#newsMedios input').forEach(i => i.onchange = guardarNoticias);
   const c = cfg.contagem || {};
   $('#wContTit').value = c.titulo || ''; $('#wContData').value = c.data || '';
   const cont = () => salvarApp({ contagem: { titulo: $('#wContTit').value, data: $('#wContData').value } });
