@@ -122,6 +122,25 @@ ipcMain.handle('restaurar', async () => {
 app.whenReady().then(() => {
   // Migración única: añade el monitor completo justo debajo de Cotizaciones.
   const cfgInicial = lerConfig();
+  // Migra las tareas antiguas con marcas Markdown a proyectos y subtareas reales.
+  if (!cfgInicial.tareas_estructura_v1 && Array.isArray(cfgInicial.tarefas)) {
+    let proyectoActual = '';
+    cfgInicial.tarefas = cfgInicial.tarefas.map((entrada, i) => {
+      const item = typeof entrada === 'string' ? { texto: entrada } : { ...(entrada || {}) };
+      const original = String(item.texto || '').trim();
+      const marca = original.match(/^[-*]\\s*\\[([ x])\\]\\s*/i);
+      const esProyecto = !marca && (/^\\d+[.)]\\s+/.test(original) || /lista de proyectos pendientes/i.test(original));
+      const texto = original.replace(/^[-*]\\s*\\[[ x]\\]\\s*/i, '').replace(/^\\d+[.)]\\s+/, '').replace(/^[-*]\\s+/, '').trim();
+      const id = String(item.id || ('legacy-' + i));
+      const tipo = item.tipo || (esProyecto ? 'proyecto' : 'tarea');
+      if (tipo === 'proyecto') proyectoActual = id;
+      return { ...item, id, texto, tipo, proyecto: item.proyecto || (tipo === 'tarea' ? proyectoActual : ''),
+        prioridad: ['alta','media','baja'].includes(item.prioridad) ? item.prioridad : 'media',
+        feita: item.feita !== undefined ? !!item.feita : !!(marca && marca[1].toLowerCase() === 'x') };
+    }).filter(x => x.texto);
+    cfgInicial.tareas_estructura_v1 = true;
+    fs.writeFileSync(CONFIG, JSON.stringify(cfgInicial, null, 2));
+  }
   if (!cfgInicial.sistema_completo_v1) {
     if (Array.isArray(cfgInicial.widgets_columnas_lista)) {
       const grupos = [0, 1, 2].map(i => Array.isArray(cfgInicial.widgets_columnas_lista[i]) ? cfgInicial.widgets_columnas_lista[i].slice() : []);
