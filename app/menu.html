@@ -262,13 +262,13 @@ $('#pasta').ondragover = e => { if (arrasto?.de === 'pasta' && !e.target.closest
 $('#nomeCarpeta').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
 
 // busca
-const AJUSTES = [['Wi-Fi y red', 'ms-settings:network-wifi'], ['Bluetooth e dispositivos', 'ms-settings:bluetooth'], ['Pantalla y resolución', 'ms-settings:display'], ['Sonido', 'ms-settings:sound'],
+const AJUSTES = [['Wi-Fi y red', 'ms-settings:network-wifi'], ['Bluetooth y dispositivos', 'ms-settings:bluetooth'], ['Pantalla y resolución', 'ms-settings:display'], ['Sonido', 'ms-settings:sound'],
   ['Notificaciones', 'ms-settings:notifications'], ['Energía y batería', 'ms-settings:powersleep'], ['Almacenamiento', 'ms-settings:storagesense'], ['Personalización', 'ms-settings:personalization'],
   ['Fondo de pantalla', 'ms-settings:personalization-background'], ['Colores y tema oscuro', 'ms-settings:colors'], ['Barra de tareas', 'ms-settings:taskbar'], ['Aplicaciones instaladas', 'ms-settings:appsfeatures'],
-  ['Aplicaciones predeterminadas', 'ms-settings:defaultapps'], ['Aplicaciones de inicio', 'ms-settings:startupapps'], ['Contas', 'ms-settings:yourinfo'], ['Fecha y hora', 'ms-settings:dateandtime'],
+  ['Aplicaciones predeterminadas', 'ms-settings:defaultapps'], ['Aplicaciones de inicio', 'ms-settings:startupapps'], ['Cuentas', 'ms-settings:yourinfo'], ['Fecha y hora', 'ms-settings:dateandtime'],
   ['Idioma e teclado', 'ms-settings:regionlanguage'], ['Juegos y modo de juego', 'ms-settings:gaming-gamemode'], ['Accesibilidad', 'ms-settings:easeofaccess'], ['Privacidade', 'ms-settings:privacy'],
   ['Windows Update', 'ms-settings:windowsupdate'], ['Seguridad de Windows', 'ms-settings:windowsdefender'], ['Impressoras', 'ms-settings:printers'], ['Mouse', 'ms-settings:mousetouchpad'],
-  ['Luz noturna', 'ms-settings:nightlight'], ['Projetar', 'ms-settings:project'], ['Sobre o PC', 'ms-settings:about'], ['VPN', 'ms-settings:network-vpn'], ['Modo avião', 'ms-settings:network-airplanemode']];
+  ['Luz nocturna', 'ms-settings:nightlight'], ['Proyectar', 'ms-settings:project'], ['Acerca del PC', 'ms-settings:about'], ['VPN', 'ms-settings:network-vpn'], ['Modo avión', 'ms-settings:network-airplanemode']];
 let recentes = [];
 function conta(q) {
   if (!/^[\d\s+\-*/().,%^x×÷]+$/.test(q) || !/\d/.test(q) || !/[+\-*/^x×÷%]/.test(q)) return null;
