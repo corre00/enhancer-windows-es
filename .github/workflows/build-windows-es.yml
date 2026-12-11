@@ -48,7 +48,7 @@ jobs:
           $files = Get-ChildItem app -Recurse -Filter *.html
           foreach ($file in $files) {
             $content = Get-Content $file.FullName -Raw
-            $matches = [regex]::Matches($content, '(?is)<script(?:\\s[^>]*)?>(.*?)</script>')
+            $matches = [regex]::Matches($content, '(?is)<script(?:\s[^>]*)?>(.*?)</script>')
             $index = 0
             foreach ($match in $matches) {
               $index++
