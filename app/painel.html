@@ -301,7 +301,7 @@ function widgetsPainel(cfg) {
   $('#wFusos').onchange = () => salvarApp({ fusos: [...document.querySelectorAll('#wFusos input:checked')].map(i => ({ nome: i.dataset.n, tz: i.value })) });
   const normalizarTareas = lista => (Array.isArray(lista) ? lista : []).map((x, i) => {
     const item = typeof x === 'string' ? { texto: x } : { ...(x || {}) };
-    return { id: String(item.id || ('tarea-' + i + '-' + String(item.texto || '').slice(0,12))), texto: String(item.texto || '').trim(), feita: !!item.feita, fecha: /^\\d{4}-\\d{2}-\\d{2}$/.test(String(item.fecha || '')) ? String(item.fecha) : '',
+    return { id: String(item.id || ('tarea-' + i + '-' + String(item.texto || '').slice(0,12))), texto: String(item.texto || '').trim(), feita: !!item.feita, fecha: /^\d{4}-\d{2}-\d{2}$/.test(String(item.fecha || '')) ? String(item.fecha) : '',
       tipo: item.tipo === 'proyecto' ? 'proyecto' : 'tarea', prioridad: ['alta','media','baja'].includes(item.prioridad) ? item.prioridad : 'media', proyecto: String(item.proyecto || '') };
   }).filter(x => x.texto);
   let tareasCfg = normalizarTareas(cfg.tarefas);
