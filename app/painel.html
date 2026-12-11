@@ -2,7 +2,7 @@
 <html lang="es-ES">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src https://geocoding-api.open-meteo.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src https://geocoding-api.open-meteo.com https://api.frankfurter.app https://api.coingecko.com https://news.google.com">
 <title>Enhancer WinOS</title>
 <style>
   :root { --acento: #4cc2ff; --texto: #ffffff; --sub: rgba(255,255,255,.62); --cartao: rgba(255,255,255,.045); --cartao-h: rgba(255,255,255,.075); --linha: rgba(255,255,255,.07); }
@@ -85,6 +85,8 @@
   .fichas input { display: none; } .fichas label:has(input:checked) { background: var(--acento); color: #000; border-color: var(--acento); }
   textarea, input[type=date] { background: rgba(255,255,255,.06); color: var(--texto); border: 1px solid rgba(255,255,255,.08); border-bottom-color: rgba(255,255,255,.4); border-radius: 4px; padding: 6px 10px; font: inherit; outline: none; color-scheme: dark; }
   textarea { display: block; width: 100%; margin-top: 8px; resize: vertical; }
+  textarea { width:100%; min-height:72px; resize:vertical; background:rgba(255,255,255,.055); color:var(--texto); border:1px solid rgba(255,255,255,.18); border-radius:5px; padding:9px; font:13px "Segoe UI",sans-serif; margin-top:8px; }
+  .task-editor{width:100%;display:grid;gap:8px;margin-top:10px}.task-form{display:grid;grid-template-columns:minmax(160px,1fr) 120px 120px 110px auto;gap:6px;align-items:center}.task-form input,.task-form select,.task-row select{min-width:0;width:100%}.task-list-editor{display:grid;gap:5px;max-height:300px;overflow:auto;padding-right:4px}.task-row{display:grid;grid-template-columns:minmax(140px,1fr) 105px 150px 32px;gap:6px;align-items:center;padding:7px;background:rgba(255,255,255,.045);border-radius:5px}.task-row label{display:flex;gap:8px;align-items:center;min-width:0}.task-row label span{overflow-wrap:anywhere}.task-row input[type=checkbox]{accent-color:var(--acento)}.task-row.hecha label span{text-decoration:line-through;opacity:.55}.task-row.proyecto{border-left:3px solid var(--acento)}.task-row.subtarea{margin-left:18px}.task-row button{all:unset;text-align:center;cursor:pointer;padding:5px;border-radius:4px;background:rgba(255,255,255,.08)}.ayuda{font-size:12px;color:var(--sub);line-height:1.45;margin:6px 0 12px}.news-config{display:grid;gap:8px;width:100%;margin-top:8px}.news-config .fila{display:flex;gap:8px;align-items:center}.news-config .fila>*{flex:1;min-width:0}.news-config select{width:100%}
 </style>
 </head>
 <body>
@@ -159,10 +161,21 @@
       <h2>Ajustes de los widgets</h2>
       <div class="item"><span class="ic">&#xE707;</span><div class="txt">Ciudad para el tiempo<small id="cidadeAtual"></small><div class="lista-cidades" id="cidades"></div></div>
         <input type="text" id="buscaCidade" placeholder="Escribe una ciudad"><button class="botao" id="btBuscar">Buscar</button></div>
-      <div class="item"><span class="ic">&#xE8C7;</span><div class="txt">Monedas de las cotizaciones<div class="fichas" id="wMoedas"></div></div></div>
+      <div class="item"><span class="ic">&#xE8C7;</span><div class="txt">Monedas de las cotizaciones<small>Los valores se muestran en euros (€), con datos de cambio europeos y criptomonedas.</small><div class="fichas" id="wMoedas"></div></div></div>
+      <div class="item"><span class="ic">&#xE12A;</span><div class="txt">Fuentes de noticias<small>Elige país y temas. Añade direcciones RSS de medios o canales de YouTube (RSS por ID de canal).</small>
+        <div class="news-config">
+          <div class="fila"><select id="newsPais"><option value="ES">España</option><option value="US">Estados Unidos</option><option value="GB">Reino Unido</option><option value="FR">Francia</option><option value="DE">Alemania</option><option value="PT">Portugal</option><option value="MX">México</option><option value="AR">Argentina</option><option value="BR">Brasil</option></select><input type="text" id="newsTemas" placeholder="Tecnología, IA, ciencia, economía"></div>
+          <textarea id="newsFeeds" rows="4" placeholder="Una fuente RSS por línea. Ej.: https://www.youtube.com/feeds/videos.xml?channel_id=ID_DEL_CANAL"></textarea>
+          <div class="ayuda">Puedes añadir RSS de periódicos, blogs y canales de YouTube. X y Facebook requieren acceso a sus API y permisos de cada cuenta; no se simulará una integración que no esté autorizada.</div>
+        </div>
+      </div></div>
       <div class="item"><span class="ic">&#xE774;</span><div class="txt">Ciudades del reloj mundial<div class="fichas" id="wFusos"></div></div></div>
-      <div class="item"><span class="ic">&#xE73A;</span><div class="txt">Tareas<small>Una por línea. En el widget, haz clic para marcarla como completada</small><textarea id="wTarefas" rows="4" placeholder="Grabar vídeo&#10;Responder comentarios"></textarea></div></div>
-      <div class="item"><span class="ic">&#xE70B;</span><div class="txt">Texto del recordatorio<textarea id="wNota" rows="3" placeholder="Ej.: Reunión a las 15:00"></textarea></div></div>
+      <div class="item"><span class="ic">&#xE73A;</span><div class="txt">Gestor de tareas y proyectos<small>Organiza proyectos principales, subtareas y prioridades. El estado se conserva al cerrar Enhancer.</small>
+        <div class="task-editor">
+          <div class="task-form"><input type="text" id="wTareaTexto" placeholder="Nombre del proyecto o tarea"><select id="wTareaTipo"><option value="tarea">Tarea</option><option value="proyecto">Proyecto principal</option></select><select id="wTareaProyecto"><option value="">Sin proyecto</option></select><select id="wTareaPrioridad"><option value="alta">Alta</option><option value="media" selected>Media</option><option value="baja">Baja</option></select><button class="botao primario" id="wTareaAdd">Añadir</button></div>
+          <div class="task-list-editor" id="wTareasLista"></div>
+        </div></div></div>
+      <div class="item"><span class="ic">&#xE70B;</span><div class="txt">Texto del recordatorio<small>Admite títulos con **negrita**, listas con guiones y listas numeradas.</small><textarea id="wNota" rows="4" placeholder="**Próximos pasos**&#10;1. Revisar el proyecto&#10;- Preparar pruebas"></textarea></div></div>
       <div class="item"><span class="ic">&#xE787;</span><div class="txt">Cuenta atrás<small>Nombre del evento y fecha</small></div>
         <input type="text" id="wContTit" placeholder="Ej.: Vacaciones" style="min-width:140px"><input type="date" id="wContData"></div>
     </section>
@@ -276,11 +289,50 @@ function widgetsPainel(cfg) {
   const fusos = new Set((cfg.fusos || [{ tz: 'America/New_York' }, { tz: 'Europe/London' }, { tz: 'Asia/Tokyo' }]).map(f => f.tz));
   $('#wFusos').innerHTML = FUSOS.map(([n, tz]) => `<label><input type="checkbox" value="${tz}" data-n="${n}" ${fusos.has(tz) ? 'checked' : ''}>${n}</label>`).join('');
   $('#wFusos').onchange = () => salvarApp({ fusos: [...document.querySelectorAll('#wFusos input:checked')].map(i => ({ nome: i.dataset.n, tz: i.value })) });
-  const tar = Array.isArray(cfg.tarefas) ? cfg.tarefas : [];
-  $('#wTarefas').value = tar.map(x => x.texto).join('\n');
-  $('#wTarefas').oninput = e => { const velhas = new Map(tar.map(x => [x.texto, x.feita])); salvarApp({ tarefas: e.target.value.split('\n').map(s => s.trim()).filter(Boolean).map(s => ({ texto: s, feita: !!velhas.get(s) })) }); };
-  enh.aoConfig(n => { if (JSON.stringify(n.widgets_columnas_lista) !== JSON.stringify(columnas)) { columnas = Array.isArray(n.widgets_columnas_lista) ? [0,1,2].map(i => Array.isArray(n.widgets_columnas_lista[i]) ? n.widgets_columnas_lista[i].filter(x => TIPOS[x]) : []) : columnas; dibujar(); } const l = $('#widgetsLiga'); if (l) { l.checked = n.widgets !== false; rotulo(l); } });
+  const normalizarTareas = lista => (Array.isArray(lista) ? lista : []).map((x, i) => {
+    const item = typeof x === 'string' ? { texto: x } : { ...(x || {}) };
+    return { id: String(item.id || ('tarea-' + i + '-' + String(item.texto || '').slice(0,12))), texto: String(item.texto || '').trim(), feita: !!item.feita,
+      tipo: item.tipo === 'proyecto' ? 'proyecto' : 'tarea', prioridad: ['alta','media','baja'].includes(item.prioridad) ? item.prioridad : 'media', proyecto: String(item.proyecto || '') };
+  }).filter(x => x.texto);
+  let tareasCfg = normalizarTareas(cfg.tarefas);
+  const guardarTareas = () => salvarApp({ tarefas: tareasCfg }, true);
+  const renderTareas = () => {
+    const proyectos = tareasCfg.filter(x => x.tipo === 'proyecto');
+    $('#wTareaProyecto').innerHTML = '<option value="">Sin proyecto</option>' + proyectos.map(x => '<option value="' + encodeURIComponent(x.id) + '">' + x.texto.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</option>').join('');
+    $('#wTareasLista').innerHTML = tareasCfg.map(x => {
+      const esProyecto = x.tipo === 'proyecto', proyecto = proyectos.find(p => p.id === x.proyecto);
+      return '<div class="task-row ' + (x.feita ? 'hecha ' : '') + (esProyecto ? 'proyecto' : 'subtarea') + '" data-id="' + encodeURIComponent(x.id) + '"><label><input type="checkbox" data-task="hecha" ' + (x.feita ? 'checked' : '') + '><span>' + x.texto.replace(/&/g,'&amp;').replace(/</g,'&lt;') + (proyecto ? ' <small>— ' + proyecto.texto.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</small>' : '') + '</span></label>' +
+        (esProyecto ? '<span>Proyecto</span><span></span>' : '<select data-task="prioridad"><option value="alta" ' + (x.prioridad==='alta'?'selected':'') + '>Prioridad alta</option><option value="media" ' + (x.prioridad==='media'?'selected':'') + '>Prioridad media</option><option value="baja" ' + (x.prioridad==='baja'?'selected':'') + '>Prioridad baja</option></select>') +
+        '<button data-task="eliminar" title="Eliminar">×</button></div>';
+    }).join('') || '<small class="ayuda">Todavía no hay proyectos ni tareas.</small>';
+    $('#wTareasLista').querySelectorAll('[data-task]').forEach(el => {
+      const fila = el.closest('.task-row'), id = decodeURIComponent(fila.dataset.id), item = tareasCfg.find(x => x.id === id);
+      if (!item) return;
+      if (el.dataset.task === 'hecha') el.onchange = () => { item.feita = el.checked; guardarTareas(); renderTareas(); };
+      if (el.dataset.task === 'prioridad') el.onchange = () => { item.prioridad = el.value; guardarTareas(); };
+      if (el.dataset.task === 'eliminar') el.onclick = () => { tareasCfg = tareasCfg.filter(x => x.id !== id && x.proyecto !== id); guardarTareas(); renderTareas(); };
+    });
+  };
+  $('#wTareaTipo').onchange = () => { const esProyecto = $('#wTareaTipo').value === 'proyecto'; $('#wTareaProyecto').disabled = esProyecto; $('#wTareaPrioridad').disabled = esProyecto; };
+  $('#wTareaAdd').onclick = () => {
+    const texto = $('#wTareaTexto').value.trim(); if (!texto) return;
+    const tipo = $('#wTareaTipo').value, id = 't-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,7);
+    tareasCfg.push({ id, texto, tipo, proyecto: tipo === 'tarea' ? decodeURIComponent($('#wTareaProyecto').value || '') : '', prioridad: tipo === 'tarea' ? $('#wTareaPrioridad').value : 'media', feita: false });
+    $('#wTareaTexto').value = ''; guardarTareas(); renderTareas();
+  };
+  $('#wTareaTexto').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('#wTareaAdd').click(); } };
+  renderTareas();
+  enh.aoConfig(n => {
+    if (JSON.stringify(n.widgets_columnas_lista) !== JSON.stringify(columnas)) { columnas = Array.isArray(n.widgets_columnas_lista) ? [0,1,2].map(i => Array.isArray(n.widgets_columnas_lista[i]) ? n.widgets_columnas_lista[i].filter(x => TIPOS[x]) : []) : columnas; dibujar(); }
+    const l = $('#widgetsLiga'); if (l) { l.checked = n.widgets !== false; rotulo(l); }
+    tareasCfg = normalizarTareas(n.tarefas); if (!$('#wTareaTexto').matches(':focus')) renderTareas();
+    if (!$('#wNota').matches(':focus')) $('#wNota').value = n.nota || '';
+  });
   $('#wNota').value = cfg.nota || ''; $('#wNota').oninput = e => salvarApp({ nota: e.target.value });
+  const nc = cfg.noticias_config || { pais: 'ES', temas: 'tecnología, inteligencia artificial, ciencia, economía', feeds: [] };
+  $('#newsPais').value = nc.pais || 'ES'; $('#newsTemas').value = nc.temas || ''; $('#newsFeeds').value = (nc.feeds || []).join('\n');
+  const guardarNoticias = () => salvarApp({ noticias_config: { pais: $('#newsPais').value, temas: $('#newsTemas').value, feeds: $('#newsFeeds').value.split(/\r?\n/).map(x => x.trim()).filter(x => /^https:\/\//i.test(x)).slice(0,8) } });
+  $('#newsPais').onchange = guardarNoticias; $('#newsTemas').onchange = guardarNoticias; $('#newsFeeds').onchange = guardarNoticias;
   const c = cfg.contagem || {};
   $('#wContTit').value = c.titulo || ''; $('#wContData').value = c.data || '';
   const cont = () => salvarApp({ contagem: { titulo: $('#wContTit').value, data: $('#wContData').value } });
