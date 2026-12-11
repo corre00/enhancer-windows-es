@@ -55,7 +55,7 @@
     <h3>Apariencia<span id="aparX">&#xE711;</span></h3>
     <div class="estilos" id="aparEstilos"></div>
     <div class="rot">Efecto del cristal</div>
-    <div class="seg" id="aparEfeito"><div data-v="acrilico">Desfocado</div><div data-v="mica">Suave</div><div data-v="solido">Sólido</div></div>
+    <div class="seg" id="aparEfeito"><div data-v="acrilico">Desenfocado</div><div data-v="mica">Suave</div><div data-v="solido">Sólido</div></div>
     <small id="aparDica"></small>
     <div class="rot">Tono del fondo</div>
     <div class="bolas" id="aparTons"></div>
