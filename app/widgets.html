@@ -2,7 +2,7 @@
 <html lang="es-ES">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src https://api.open-meteo.com https://economia.awesomeapi.com.br">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src https://api.open-meteo.com https://api.frankfurter.app https://api.coingecko.com">
 <title>Enhancer · Widgets</title>
 <style>
 html,body{margin:0;background:transparent;overflow:hidden;color:#fff;font-family:"Segoe UI Variable Text","Segoe UI",sans-serif;user-select:none}
@@ -43,7 +43,7 @@ body.colorido .up{color:#d9ffe9}body.colorido .down{color:#ffe0e0}
 .medidor .b i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#22d3ee,#a855f7);transition:width .6s}
 .syssec{display:flex;justify-content:space-between;align-items:center;margin:12px 0 5px;padding-top:8px;border-top:1px solid rgba(255,255,255,.18);font-size:11px;letter-spacing:.35px}.syssec span{font-size:10px;font-weight:400;opacity:.8;text-align:right}.syscores{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}.syscores>div{display:grid;grid-template-columns:1fr auto;gap:2px;font-size:10px}.syscores i{grid-column:1/3;height:4px;border-radius:4px;background:rgba(255,255,255,.16);overflow:hidden}.syscores em{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#a855f7)}.sysrow{display:flex;justify-content:space-between;gap:8px;font-size:11px;padding:2px 0}.sysrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sysrow b{white-space:nowrap;font-size:10px}.fuso{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0}
 .fuso b{font-size:22px;font-weight:700}.fuso small{display:block;font-size:11px;opacity:.7}
-.nota{font-size:15px;line-height:1.4;white-space:pre-wrap;word-break:break-word}
+.nota{font-size:14px;line-height:1.4;word-break:break-word;max-height:250px;overflow:auto;white-space:normal}.nota p{margin:0 0 6px}.nota ul,.nota ol{margin:4px 0;padding-left:20px}.nota strong{font-weight:700}.task-list{max-height:320px;overflow:auto;padding-right:3px}.tarefa{display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:13px;line-height:1.3;cursor:pointer;border-top:1px solid rgba(255,255,255,.08)}.tarefa i{width:16px;height:16px;flex:0 0 16px;border:1px solid rgba(255,255,255,.65);border-radius:50%;font-style:normal;font-size:11px;display:flex;align-items:center;justify-content:center}.tarefa.feita{opacity:.55;text-decoration:line-through}.tarefa.feita i{background:#36a77b;border-color:#36a77b}.tarefa.proyecto{font-weight:700;border-top-color:rgba(255,255,255,.2)}.tarefa.subtarea{padding-left:22px}.prioridad{margin-left:auto;font-size:9px;opacity:.7;text-transform:uppercase;white-space:nowrap}
 .cont{font-size:40px;font-weight:700;line-height:1.05}
 .bat{display:flex;align-items:center;gap:14px}
 .pilha{width:58px;height:28px;border:2px solid rgba(255,255,255,.85);border-radius:7px;padding:2px;position:relative}
@@ -132,18 +132,28 @@ const W = {
         $('horas').innerHTML = h;
       } catch (e) { $('cond').textContent = 'Sin conexión'; }
     } },
-  cotacoes: { html: () => '<div class="rot"><span>COTIZACIONES</span><span id="cotHora"></span></div><div id="cots"><div class="sub">Cargando…</div></div>', cada: 5 * 60000, async rodar() {
-    const lista = (cfg.moedas && cfg.moedas.length ? cfg.moedas : ['USD', 'EUR', 'BTC']).filter(m => MOEDAS[m]);
+  cotacoes: { html: () => '<div class="rot"><span>COTIZACIONES EN EUROS</span><span id="cotHora"></span></div><div id="cots"><div class="sub">Cargando cotizaciones…</div></div>', cada: 10 * 60000, async rodar() {
+    const lista = (cfg.moedas && cfg.moedas.length ? cfg.moedas : ['USD', 'GBP', 'BTC']).filter(m => MOEDAS[m]);
     try {
-      const j = await (await fetch('https://economia.awesomeapi.com.br/json/last/' + lista.map(m => m + '-BRL').join(','))).json();
+      const fiat = lista.filter(m => !['BTC','ETH'].includes(m) && m !== 'EUR');
+      const codigos = fiat.join(',');
+      const [fx, crypto] = await Promise.all([
+        codigos ? fetch('https://api.frankfurter.app/latest?from=EUR&to=' + codigos).then(r => { if (!r.ok) throw new Error('Cambio no disponible'); return r.json(); }) : Promise.resolve({ rates: {} }),
+        lista.some(m => ['BTC','ETH'].includes(m)) ? fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=eur&include_24hr_change=true').then(r => { if (!r.ok) throw new Error('Cripto no disponible'); return r.json(); }) : Promise.resolve({})
+      ]);
+      const valores = { EUR: 1 };
+      fiat.forEach(m => { if (fx.rates && fx.rates[m]) valores[m] = 1 / Number(fx.rates[m]); });
+      if (crypto.bitcoin) valores.BTC = Number(crypto.bitcoin.eur);
+      if (crypto.ethereum) valores.ETH = Number(crypto.ethereum.eur);
+      const formato = v => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: v >= 100 ? 2 : 4 }).format(v);
       $('cots').innerHTML = lista.map(m => {
-        const x = j[m + 'BRL']; if (!x) return '';
-        const [nome, d] = MOEDAS[m], v = Number(x.bid), p = Number(x.pctChange);
-        const val = d === 0 ? 'R$ ' + Math.round(v / 1000).toLocaleString('es-ES') + ' mil' : 'R$ ' + v.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
-        return '<div class="cot"><span style="font-weight:600">' + nome + '</span><span>' + val + ' <b class="' + (p >= 0 ? 'up' : 'down') + '">' + (p >= 0 ? '▲ ' : '▼ ') + Math.abs(p).toFixed(2).replace('.', ',') + '%</b></span></div>';
-      }).join('');
+        const v = valores[m]; if (!Number.isFinite(v)) return '';
+        const cambio = m === 'BTC' ? crypto.bitcoin?.eur_24h_change : m === 'ETH' ? crypto.ethereum?.eur_24h_change : null;
+        const variacion = Number.isFinite(cambio) ? ' <b class="' + (cambio >= 0 ? 'up' : 'down') + '">' + (cambio >= 0 ? '▲ ' : '▼ ') + Math.abs(cambio).toFixed(2).replace('.', ',') + '%</b>' : '';
+        return '<div class="cot"><span style="font-weight:600">' + MOEDAS[m][0] + '</span><span>' + formato(v) + variacion + '</span></div>';
+      }).join('') || '<div class="sub">No hay cotizaciones disponibles</div>';
       const n = new Date(); $('cotHora').textContent = p2(n.getHours()) + ':' + p2(n.getMinutes());
-    } catch (e) { $('cots').innerHTML = '<div class="sub">Sin conexión</div>'; }
+    } catch (e) { $('cots').innerHTML = '<div class="sub">No se han podido actualizar las cotizaciones</div>'; }
   } },
   sistema: { html: () => '<div class="rot"><span>RENDIMIENTO DEL PC</span><span id="sysUp"></span></div>' +
       '<div class="sub" id="sysHost">Consultando equipo…</div>' +
@@ -201,7 +211,17 @@ const W = {
     }).join('');
   } },
   nota: { html: () => '<div class="rot"><span>RECORDATORIO</span></div><div class="nota" id="notaTxt"></div>', cada: 0, rodar() {
-    $('notaTxt').textContent = cfg.nota || 'Escribe tu recordatorio en el panel de Enhancer WinOS.';
+    const raw = String(cfg.nota || 'Escribe tu recordatorio en el panel de Enhancer WinOS.');
+    const escapar = v => v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const lineas = raw.split(/\r?\n/);
+    $('notaTxt').innerHTML = lineas.map(linea => {
+      let v = escapar(linea).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/`(.+?)`/g,'<code>$1</code>');
+      if (/^\s*[-*]\s+\[x\]\s+/i.test(linea)) return '<p>☑ ' + v.replace(/^\s*[-*]\s+\[x\]\s+/i,'') + '</p>';
+      if (/^\s*[-*]\s+\[ \]\s*/.test(linea)) return '<p>○ ' + v.replace(/^\s*[-*]\s+\[ \]\s*/,'') + '</p>';
+      if (/^\s*[-*]\s+/.test(linea)) return '<p>• ' + v.replace(/^\s*[-*]\s+/,'') + '</p>';
+      if (/^\s*\d+[.)]\s+/.test(linea)) return '<p>' + v + '</p>';
+      return linea ? '<p>' + v + '</p>' : '<p style="height:5px"></p>';
+    }).join('');
   } },
   contagem: { html: () => '<div class="rot"><span id="contTit">CUENTA ATRÁS</span></div><div class="cont" id="contN">–</div><div class="sub" id="contSub"></div>', cada: 60000, rodar() {
     const c = cfg.contagem || {};
@@ -209,13 +229,13 @@ const W = {
     if (!c.data) { $('contN').textContent = '—'; $('contSub').textContent = 'Elige la fecha desde el panel'; return; }
     const alvo = new Date(c.data + 'T00:00:00'), hoje = new Date(); hoje.setHours(0, 0, 0, 0);
     const d = Math.round((alvo - hoje) / 864e5);
-    $('contN').textContent = d > 0 ? d + (d === 1 ? ' dia' : ' dias') : d === 0 ? 'É hoje!' : 'Passou';
+    $('contN').textContent = d > 0 ? d + (d === 1 ? ' día' : ' días') : d === 0 ? '¡Es hoy!' : 'Fecha pasada';
     $('contSub').textContent = alvo.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   } },
-  noticias: { html: () => '<div class="rot"><span>NOTICIAS</span><span id="notHora"></span></div><div id="nots"><div class="sub">Cargando…</div></div>', cada: 15 * 60000, async rodar() {
-    const l = await window.enh.noticias();
-    if (!l.length) { $('nots').innerHTML = '<div class="sub">Sin conexión</div>'; return; }
-    $('nots').innerHTML = l.slice(0, 4).map(n => '<div class="noticia" data-link="' + esc(n.link) + '">' + esc(n.titulo) + '</div>').join('');
+  noticias: { html: () => '<div class="rot"><span>NOTICIAS · ' + esc((cfg.noticias_config || {}).paisNombre || 'ESPAÑA') + '</span><span id="notHora"></span></div><div id="nots"><div class="sub">Cargando noticias…</div></div>', cada: 15 * 60000, async rodar() {
+    const l = await window.enh.noticias(cfg.noticias_config || {});
+    if (!l.length) { $('nots').innerHTML = '<div class="sub">Sin noticias disponibles. Revisa el país y las fuentes en Ajustes.</div>'; return; }
+    $('nots').innerHTML = l.slice(0, 5).map(n => '<div class="noticia" data-link="' + esc(n.link) + '">' + esc(n.titulo) + (n.fuente ? '<small class="sub" style="display:block">' + esc(n.fuente) + '</small>' : '') + '</div>').join('');
     $('nots').querySelectorAll('[data-link]').forEach(d => d.onclick = () => window.enh.abrirLink(d.dataset.link));
     const n = new Date(); $('notHora').textContent = p2(n.getHours()) + ':' + p2(n.getMinutes());
   } },
@@ -228,12 +248,24 @@ const W = {
     $('tocCapa').style.backgroundImage = m && m.capa ? 'url(data:image/jpeg;base64,' + m.capa + ')' : '';
     document.querySelectorAll('.ctr [data-m]').forEach(b => b.onclick = async () => { await window.enh.midia(b.dataset.m); W.tocando.rodar(); });
   } },
-  tarefas: { html: () => '<div class="rot"><span>TAREAS</span><span id="tarN"></span></div><div id="tars"></div>', cada: 0, rodar() {
+  tarefas: { html: () => '<div class="rot"><span>TAREAS</span><span id="tarN"></span></div><div class="task-list" id="tars"></div>', cada: 0, rodar() {
     const l = Array.isArray(cfg.tarefas) ? cfg.tarefas : [];
-    $('tars').innerHTML = l.length ? l.map((x, i) => '<div class="tarefa ' + (x.feita ? 'feita' : '') + '" data-i="' + i + '"><i>' + (x.feita ? '&#xE73E;' : '') + '</i>' + esc(x.texto) + '</div>').join('')
-      : '<div class="sub">Añade tareas en el panel (clic derecho → Más opciones).</div>';
-    $('tarN').textContent = l.length ? l.filter(x => !x.feita).length + ' PENDENTES' : '';
-    $('tars').querySelectorAll('.tarefa').forEach(d => d.onclick = () => { if (editando) return; l[+d.dataset.i].feita = !l[+d.dataset.i].feita; window.enh.salvarApp({ tarefas: l }); });
+    const proyectos = l.filter(x => x.tipo === 'proyecto');
+    const tareas = l.filter(x => x.tipo !== 'proyecto');
+    const pendientes = tareas.filter(x => !x.feita).length;
+    $('tarN').textContent = pendientes + ' PENDIENTES';
+    const filas = [];
+    l.filter(x => x.tipo === 'proyecto').forEach(p => {
+      filas.push({ x: p, proyecto: true });
+      l.filter(t => t.tipo !== 'proyecto' && t.proyecto === p.id).forEach(t => filas.push({ x: t, proyecto: false }));
+    });
+    l.filter(x => x.tipo !== 'proyecto' && !proyectos.some(p => p.id === x.proyecto)).forEach(t => filas.push({ x: t, proyecto: false }));
+    $('tars').innerHTML = filas.length ? filas.map(({x, proyecto}) => '<div class="tarefa ' + (x.feita ? 'feita' : '') + (proyecto ? ' proyecto' : ' subtarea') + '" data-id="' + esc(String(x.id)) + '"><i>' + (x.feita ? '&#xE73E;' : '') + '</i><span>' + esc(x.texto) + '</span>' + (!proyecto ? '<small class="prioridad">' + esc(x.prioridad || 'media') + '</small>' : '') + '</div>').join('') : '<div class="sub">Añade proyectos y tareas desde el panel de configuración.</div>';
+    $('tars').querySelectorAll('.tarefa').forEach(d => d.onclick = () => {
+      if (editando) return;
+      const item = l.find(x => String(x.id) === d.dataset.id); if (!item) return;
+      item.feita = !item.feita; window.enh.salvarApp({ tarefas: l });
+    });
   } },
   internet: { html: () => '<div class="rot"><span>INTERNET</span><span id="netRede"></span></div><div class="tempo"><div><div class="graus" id="netMs">–</div><div class="sub" id="netTxt">Midiendo…</div></div>' +
       '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1.2" fill="#fff"/></svg></div>', cada: 30000, async rodar() {
