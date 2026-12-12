@@ -1,6 +1,6 @@
 // Enhancer WinOS — widgets da área de trabalho + painel de configurações
 // (a barra de tarefas é a do próprio Windows, modificada pelo módulo em bin\)
-const { app, BrowserWindow, ipcMain, screen, nativeTheme, systemPreferences, Menu, net } = require('electron');
+const { app, BrowserWindow, ipcMain, screen, nativeTheme, systemPreferences, Menu, net, shell } = require('electron');
 const { spawn, execFile } = require('child_process');
 const os = require('os');
 const path = require('path');
@@ -372,7 +372,7 @@ ipcMain.on('central:fechar', () => fecharCentral());
 ipcMain.on('central:altura', (_e, h) => { if (central && h > 100) central.setBounds(posCentral(h)); });
 ipcMain.on('central:acao', (_e, a) => {
   switch (a) {
-    case 'captura': fecharCentral(); setTimeout(() => rodar('explorer.exe', ['ms-screenclip:']), 250); break;
+    case 'captura': fecharCentral(); setTimeout(() => shell.openExternal('ms-screenclip:').catch(err => console.error('No se pudo abrir Recortes:', err)), 250); break;
     case 'projetar': fecharCentral(); setTimeout(() => pedir({ c: 'teclas', v: [0x5B, 0x50] }), 200); break;
     case 'notificacoes': fecharCentral(); setTimeout(() => alternarNotif(), 150); break;
     case 'emoji': fecharCentral(); setTimeout(() => pedir({ c: 'teclas', v: [0x5B, 0xBE] }), 250); break;
