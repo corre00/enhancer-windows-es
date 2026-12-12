@@ -496,11 +496,13 @@ const decodificarXml = valor => String(valor || '').replace(/<!\[CDATA\[([\s\S]*
 function analizarFeed(xml, origen) {
   const bloques = [...String(xml).matchAll(/<(item|entry)\b[\s\S]*?<\/\1>/gi)].map(m => m[0]);
   return bloques.map(b => {
-    const titulo = decodificarXml((b.match(/<title(?:\s[^>]*)?>([\s\S]*?)<\/title>/i) || [])[1]);
-    const linkTexto = (b.match(/<link(?:\s[^>]*)?>([\s\S]*?)<\/link>/i) || [])[1];
-    const linkHref = (b.match(/<link[^>]+href=["']([^"']+)["']/i) || [])[1];
-    const link = decodificarXml(linkTexto || linkHref);
-    const fuente = decodificarXml((b.match(/<source(?:\s[^>]*)?>([\s\S]*?)<\/source>/i) || [])[1]) || origen;
+    const titulo = decodificarXml((b.match(/<(?:[\w.-]+:)?title(?:\s[^>]*)?>([\s\S]*?)<\/(?:[\w.-]+:)?title>/i) || [])[1]);
+    const links = [...b.matchAll(/<(?:[\w.-]+:)?link\b([^>]*)\/?\s*>/gi)];
+    const alternativo = links.find(m => /\brel=["']alternate["']/i.test(m[1])) || links.find(m => /\bhref=["']/i.test(m[1]));
+    const href = alternativo && (alternativo[1].match(/\bhref=["']([^"']+)["']/i) || [])[1];
+    const linkTexto = (b.match(/<(?:[\w.-]+:)?link(?:\s[^>]*)?>([\s\S]*?)<\/(?:[\w.-]+:)?link>/i) || [])[1];
+    const link = decodificarXml(href || linkTexto);
+    const fuente = decodificarXml((b.match(/<(?:[\w.-]+:)?source(?:\s[^>]*)?>([\s\S]*?)<\/(?:[\w.-]+:)?source>/i) || [])[1]) || origen;
     return titulo && /^https:\/\//i.test(link) ? { titulo, link, fuente } : null;
   }).filter(Boolean);
 }
@@ -513,16 +515,21 @@ ipcMain.handle('noticias', async (_e, preferencias = {}) => {
   const clave = JSON.stringify({ pais, temas, medios, feeds });
   if (Date.now() - noticiasCache.em < 10 * 60000 && noticiasCache.clave === clave) return noticiasCache.itens;
   const urls = [];
-  const consulta = [];
-  if (temas.length) consulta.push('(' + temas.map(x => '"' + x.replace(/"/g, '') + '"').join(' OR ') + ')');
-  if (medios.length) consulta.push('(' + medios.map(x => 'site:' + x).join(' OR ') + ')');
-  if (consulta.length) {
-    const q = consulta.join(' ');
-    urls.push({ url: 'https://news.google.com/rss/search?q=' + encodeURIComponent(q) + '&hl=' + region.hl + '&gl=' + region.gl + '&ceid=' + region.gl + ':' + region.lang, nombre: medios.length ? 'Medios seleccionados' : 'Noticias por temática' });
+  // Si el usuario añade RSS propios, se muestran exclusivamente esas fuentes.
+  // Las noticias generales de Google solo se usan cuando no hay RSS personalizados.
+  if (feeds.length) {
+    feeds.forEach(url => { try { const u = new URL(url); if (u.protocol === 'https:') urls.push({ url: u.href, nombre: u.hostname.replace(/^www\./, '') }); } catch {} });
   } else {
-    urls.push({ url: 'https://news.google.com/rss?hl=' + region.hl + '&gl=' + region.gl + '&ceid=' + region.gl + ':' + region.lang, nombre: 'Noticias destacadas' });
+    const consulta = [];
+    if (temas.length) consulta.push('(' + temas.map(x => '"' + x.replace(/"/g, '') + '"').join(' OR ') + ')');
+    if (medios.length) consulta.push('(' + medios.map(x => 'site:' + x).join(' OR ') + ')');
+    if (consulta.length) {
+      const q = consulta.join(' ');
+      urls.push({ url: 'https://news.google.com/rss/search?q=' + encodeURIComponent(q) + '&hl=' + region.hl + '&gl=' + region.gl + '&ceid=' + region.gl + ':' + region.lang, nombre: medios.length ? 'Medios seleccionados' : 'Noticias por temática' });
+    } else {
+      urls.push({ url: 'https://news.google.com/rss?hl=' + region.hl + '&gl=' + region.gl + '&ceid=' + region.gl + ':' + region.lang, nombre: 'Noticias destacadas' });
+    }
   }
-  feeds.forEach(url => { try { const u = new URL(url); if (u.protocol === 'https:') urls.push({ url: u.href, nombre: u.hostname.replace(/^www\./, '') }); } catch {} });
   const respuestas = await Promise.allSettled(urls.map(async fuente => {
     const r = await net.fetch(fuente.url);
     if (!r.ok) throw new Error('Fuente no disponible: ' + fuente.nombre);
